@@ -1,0 +1,245 @@
+{
+  "tool": "measure",
+  "tag": "rv-04",
+  "phase": "after",
+  "screen": "problem",
+  "state": "default",
+  "overlay": null,
+  "url": "/problem?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:24f448da49ba1033703b53e569c673d724a04b6f487fe50c31e8887f3243a0e4",
+  "measuredAt": "2026-11-04T17:12:20.854Z",
+  "screenshot": "design/04-build/evidence/rv-04--problem--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".timegap__label",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "text": "지금",
+      "disabled": false,
+      "rect": {
+        "x": 228.8,
+        "y": 858.5,
+        "width": 22.5,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 234.4,
+            "y": 867.5
+          },
+          "rgb": "rgb(246, 246, 246)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 224.8,
+            "y": 867.5
+          },
+          "rgb": "rgb(245, 246, 246)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "text": "기록하는 수고는 지금 들어요",
+      "disabled": false,
+      "rect": {
+        "x": 258.1,
+        "y": 496,
+        "width": 177,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 264.1,
+            "y": 507
+          },
+          "rgb": "rgb(26, 61, 145)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 254.1,
+            "y": 507
+          },
+          "rgb": "rgb(246, 246, 246)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 9.16
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 2,
+      "tag": "div.timegap__label.timegap__label--gap",
+      "text": "그 사이 돌아오는 게 없어 기록이 끊겨요",
+      "disabled": false,
+      "rect": {
+        "x": 683.1,
+        "y": 666.3,
+        "width": 159.1,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 689.1,
+            "y": 688.3
+          },
+          "rgb": "rgb(254, 243, 238)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 679.1,
+            "y": 688.3
+          },
+          "rgb": "rgb(224, 226, 230)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.19
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 3,
+      "tag": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "text": "쓸모는 6개월 뒤에 생겨요",
+      "disabled": false,
+      "rect": {
+        "x": 1077.5,
+        "y": 496,
+        "width": 159.7,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1083.5,
+            "y": 507
+          },
+          "rgb": "rgb(108, 109, 111)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1073.5,
+            "y": 507
+          },
+          "rgb": "rgb(246, 246, 246)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.79
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 4,
+      "tag": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "text": "6개월 뒤",
+      "disabled": false,
+      "rect": {
+        "x": 1177.5,
+        "y": 858.5,
+        "width": 45,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1183.5,
+            "y": 867.5
+          },
+          "rgb": "rgb(26, 28, 32)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1173.5,
+            "y": 867.5
+          },
+          "rgb": "rgb(246, 246, 247)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 15.8
+      }
+    }
+  ]
+}

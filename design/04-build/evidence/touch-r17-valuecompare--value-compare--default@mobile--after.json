@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "touch-r17-valuecompare",
+  "phase": "after",
+  "screen": "value-compare",
+  "state": "default",
+  "overlay": null,
+  "url": "/value-compare?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:f4f20be2ddd227805d29525a6211665cd651c3b45c07f533676ff451b76499a9",
+  "measuredAt": "2026-11-13T14:51:03.453Z",
+  "screenshot": "design/04-build/evidence/touch-r17-valuecompare--value-compare--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".word-swap__row[data-which=\"before\"]",
+      "index": 0,
+      "tag": "span.word-swap__row",
+      "text": "메뉴 고민이 그대로예요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 474.7,
+        "width": 236.7,
+        "height": 33.8
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.word-swap__row",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#value.scene-static.scene-white"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 491.6
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 491.6
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".word-swap__row[data-which=\"before\"]",
+      "index": 1,
+      "tag": "span.word-swap__row",
+      "text": "물어보면 기록을 뒤적여요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 828.8,
+        "width": 259.2,
+        "height": 33.8
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.word-swap__row",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#value.scene-static.scene-white"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 845.7
+          },
+          "rgb": "rgb(85, 93, 109)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 845.7
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 6.62
+      }
+    },
+    {
+      "selector": ".word-swap__row[data-which=\"after\"]",
+      "index": 0,
+      "tag": "span.word-swap__row",
+      "text": "메뉴 고민이 줄어요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 512.5,
+        "width": 236.7,
+        "height": 33.8
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.word-swap__row",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#value.scene-static.scene-white"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 529.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 529.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".word-swap__row[data-which=\"after\"]",
+      "index": 1,
+      "tag": "span.word-swap__row",
+      "text": "물어보면 기록을 꺼내요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 866.6,
+        "width": 259.2,
+        "height": 33.8
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.word-swap__row",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#value.scene-static.scene-white"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 883.5
+          },
+          "rgb": "rgb(26, 28, 32)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 883.5
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 17.06
+      }
+    }
+  ]
+}

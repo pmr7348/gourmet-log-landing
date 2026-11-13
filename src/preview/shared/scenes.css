@@ -1,0 +1,72 @@
+/* problem-gap 기록 카드 타일 3D (GapTiles) — CSS 3D(perspective + rotateX). 카드는 흰 면(어두운 장면 위에서 또렷), 글자는 gray 팔레트. 값은 SEED 토큰만 */
+.gt { --pw: min(var(--layout-content-max-width), 100% - 2 * var(--gutter)); --cw: calc(var(--seed-dimension-x16) * 3.8); position: absolute; inset: 0; }
+.gt__view { position: absolute; inset: 0 0 var(--seed-dimension-x14) 0; perspective: 1500px; perspective-origin: 50% 0%; }
+.gt__plane { position: absolute; left: 50%; bottom: 0; width: var(--pw); height: min(100%, calc(var(--seed-dimension-x16) * 10)); translate: -50% 0; transform-origin: 50% 100%; transform: rotateX(34deg); transform-style: preserve-3d; }
+.gt[data-tilt="b"] .gt__plane { transform: rotateX(22deg); }
+.gt-card { position: absolute; width: var(--cw); border-radius: var(--seed-radius-r3); background: var(--seed-color-palette-static-white); color: var(--seed-color-palette-static-black); box-shadow: var(--seed-shadow-s3); overflow: hidden; will-change: opacity, translate, scale; }
+.gt-card__img, .gt-card .imgfail { display: block; width: 100%; aspect-ratio: 5 / 3; height: auto; min-height: 0; object-fit: cover; }
+.gt-card__rows { margin: 0; padding: var(--seed-dimension-x1) var(--seed-dimension-x2_5) var(--seed-dimension-x2); }
+.gt-card__rows > div { display: grid; grid-template-columns: var(--seed-dimension-x8) minmax(0, 1fr); align-items: end; height: var(--seed-dimension-x7); border-bottom: 1px solid var(--seed-color-palette-static-black-alpha-200); }
+.gt-card__rows > div:last-child { border-bottom: 0; }
+.gt-card__rows dt { margin: 0; font-size: var(--seed-font-size-t3-static); color: var(--seed-color-palette-static-black-alpha-700); }
+.gt-card__rows dd { margin: 0; padding-bottom: 1px; font-size: var(--seed-font-size-t4-static); font-weight: var(--seed-font-weight-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gt-card__rows > div[data-empty] { border-bottom: 2px dashed var(--seed-color-palette-static-black-alpha-400); }
+.gt-card[data-back] .gt-card__rows { opacity: 0.3; }
+.gt-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--seed-dimension-x1); min-height: calc(var(--seed-dimension-x16) * 3.8); padding: var(--seed-dimension-x4); background: transparent; box-shadow: none; border: 3px dashed var(--seed-color-palette-static-white-alpha-600); color: var(--seed-color-palette-static-white-alpha-800); text-align: center; }
+.gt-slot__bell { width: var(--seed-dimension-x7); height: var(--seed-dimension-x7); margin-bottom: var(--seed-dimension-x1); border-radius: var(--seed-radius-full); border: 2px dashed currentColor; opacity: 0.8; }
+.gt-slot__t { font-size: var(--seed-font-size-t8-static); font-weight: var(--seed-font-weight-bold); }
+.gt-slot__c { font-size: var(--seed-font-size-t5-static); }
+.gt__axis { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--seed-color-palette-static-white-alpha-300); }
+.gt__axis--stop { left: 70%; right: 9%; height: 0; background: none; border-top: 3px dashed var(--seed-color-palette-static-white-alpha-700); }
+.gt__fill { position: absolute; left: 0; bottom: 0; height: 3px; max-width: 70%; border-radius: var(--seed-radius-full); background: var(--seed-color-palette-static-white); }
+.gt__ticks { position: absolute; left: 50%; translate: -50% 0; width: var(--pw); bottom: var(--seed-dimension-x2); height: var(--seed-dimension-x8); margin: 0; padding: 0; list-style: none; }
+.gt__ticks li { position: absolute; top: 0; translate: -50% 0; display: flex; align-items: center; gap: var(--seed-dimension-x2); white-space: nowrap; font-size: var(--seed-font-size-t5-static); font-weight: var(--seed-font-weight-bold); color: var(--seed-color-palette-static-white-alpha-600); transition: color var(--seed-duration-d5); }
+.gt__ticks li i { width: var(--seed-dimension-x2); height: var(--seed-dimension-x2); border-radius: var(--seed-radius-full); background: currentColor; }
+.gt__ticks li[data-on] { color: var(--seed-color-palette-static-white); }
+.gt__ticks li[data-last][data-on] { color: var(--seed-color-palette-carrot-500); }
+.gt__stop { position: absolute; right: calc(50% - var(--pw) / 2); bottom: calc(var(--seed-dimension-x14) + var(--seed-dimension-x7)); white-space: nowrap; font-size: var(--seed-font-size-t11-static); font-weight: var(--seed-font-weight-bold); line-height: 1.3; color: var(--seed-color-palette-static-white); }
+/* 세로(모바일 · 움직임 줄이기) — 시간이 위 → 아래로 읽힌다 */
+.gt--v { --cw: calc(var(--seed-dimension-x16) * 1.9); position: relative; inset: auto; display: flex; flex-direction: column; gap: var(--seed-dimension-x7); margin-top: var(--seed-dimension-x10); padding-left: var(--seed-dimension-x5); border-left: 2px solid var(--seed-color-palette-static-white-alpha-300); }
+.gt-row { position: relative; display: flex; flex-direction: column; gap: var(--seed-dimension-x2_5); }
+.gt-row::before { content: ""; position: absolute; left: calc(-1 * var(--seed-dimension-x5) - 6px); top: var(--seed-dimension-x2); width: 10px; height: 10px; border-radius: var(--seed-radius-full); background: var(--seed-color-palette-static-white); }
+.gt-row__lab { font-size: var(--seed-font-size-t6-static); font-weight: var(--seed-font-weight-bold); color: var(--seed-color-palette-static-white); }
+.gt-row[data-last] .gt-row__lab { color: var(--seed-color-palette-carrot-500); }
+.gt-row[data-last]::before { background: var(--seed-color-palette-carrot-500); }
+.gt-row__fan { position: relative; display: flex; align-items: center; gap: var(--seed-dimension-x4); }
+.gt--v .gt-card { position: relative; }
+.gt--v .gt-card[data-mini] + .gt-card[data-mini] { position: absolute; top: 0; left: calc(var(--i) * var(--step)); }
+.gt--v .gt-card__rows > div { height: var(--seed-dimension-x5); grid-template-columns: var(--seed-dimension-x7) minmax(0, 1fr); }
+.gt--v .gt-card__rows dt { font-size: var(--seed-font-size-t1-static); }
+.gt--v .gt-card__rows dd { font-size: var(--seed-font-size-t2-static); }
+.gt--v .gt-slot { min-height: 0; width: var(--cw); flex: none; padding: var(--seed-dimension-x3); }
+.gt-row__note { font-size: var(--seed-font-size-t3-static); color: var(--seed-color-palette-static-white-alpha-600); }
+
+/* closing 「밤의 내 지도」 (NightCity) — Blender 밤 도시 렌더 위에 핀 + 솔직한 한 줄 메모 카드. 방문 횟수 · 별점 · 리뷰 없음 */
+.nc { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.nc--wide { container-type: size; }
+.nc--tall { height: auto; aspect-ratio: 1170 / 1600; }
+.nc__plate { position: absolute; transform-origin: var(--ox, 50%) var(--oy, 50%); will-change: transform; }
+.nc--wide .nc__plate { left: 50%; top: 50%; translate: -50% -50%; width: max(100cqw, calc(100cqh * 16 / 9)); aspect-ratio: 16 / 9; }
+.nc--tall .nc__plate { inset: 0; width: 100%; height: 100%; }
+.nc__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nc__fail { position: absolute; inset: 0; display: grid; place-items: center; background: var(--seed-color-palette-blue-100); color: var(--seed-color-palette-static-white-alpha-600); font-size: var(--seed-font-size-t4-static); }
+.nc__pin { position: absolute; width: 0; height: 0; will-change: opacity, scale; }
+.nc__pin i { position: absolute; left: 0; top: 0; translate: -50% -50%; width: var(--seed-dimension-x3); height: var(--seed-dimension-x3); border-radius: var(--seed-radius-full); background: var(--seed-color-palette-static-white); box-shadow: 0 0 0 var(--seed-dimension-x1) color-mix(in srgb, var(--seed-color-palette-carrot-500) 70%, transparent), 0 0 var(--seed-dimension-x6) var(--seed-dimension-x3) color-mix(in srgb, var(--seed-color-palette-carrot-500) 55%, transparent), 0 0 var(--seed-dimension-x16) var(--seed-dimension-x6) color-mix(in srgb, var(--seed-color-palette-carrot-600) 28%, transparent); }
+.nc__pin i::after { content: ""; position: absolute; inset: calc(-1 * var(--seed-dimension-x3)); border-radius: var(--seed-radius-full); border: 1px solid var(--seed-color-palette-carrot-500); animation: nc-pulse 3.2s ease-out infinite; }
+@keyframes nc-pulse { from { scale: 0.5; opacity: 0.9; } to { scale: 1.8; opacity: 0; } }
+.nc__memo { position: absolute; left: var(--seed-dimension-x5); top: calc(-1 * var(--seed-dimension-x3)); width: max-content; max-width: calc(var(--seed-dimension-x16) * 3.2); padding: var(--seed-dimension-x2_5) var(--seed-dimension-x3_5); border-radius: var(--seed-radius-r3); border: 1px solid color-mix(in srgb, var(--seed-color-palette-carrot-500) 55%, transparent); background: color-mix(in srgb, var(--seed-color-palette-blue-100) 96%, transparent); backdrop-filter: blur(var(--seed-dimension-x4)); text-align: left; text-wrap: balance; color: var(--seed-color-palette-static-white); font-size: var(--seed-font-size-t4-static); line-height: 1.45; word-break: keep-all; box-shadow: var(--seed-shadow-s3); }
+.nc__pin[data-side="left"] .nc__memo { left: auto; right: var(--seed-dimension-x5); }
+.nc__pin[data-side="down"] .nc__memo { top: var(--seed-dimension-x4); }
+.nc--tall .nc__memo { max-width: calc(var(--seed-dimension-x16) * 2.7); padding: var(--seed-dimension-x2) var(--seed-dimension-x3); font-size: var(--seed-font-size-t3-static); }
+.nc__veil { position: absolute; inset: 0; pointer-events: none; }
+.nc__veil--bottom { background: linear-gradient(to bottom, var(--seed-color-palette-static-black-alpha-500) 0%, transparent 14%, transparent 24%, var(--seed-color-palette-static-black-alpha-600) 36%, var(--seed-color-palette-static-black-alpha-800) 48%, var(--seed-color-palette-static-black-alpha-900) 70%, var(--seed-color-palette-static-black-alpha-900) 100%); }
+.nc__veil--left { background: linear-gradient(to right, var(--seed-color-palette-static-black-alpha-800) 0%, var(--seed-color-palette-static-black-alpha-800) 50%, var(--seed-color-palette-static-black-alpha-500) 62%, transparent 76%), linear-gradient(to bottom, var(--seed-color-palette-static-black-alpha-500) 0%, transparent 16%); }
+.nc__veil--blue { background: linear-gradient(to bottom, var(--seed-color-palette-static-black-alpha-500) 0%, transparent 12%, transparent 50%, var(--seed-color-palette-blue-100) 100%); }
+.gt-slot__c { white-space: nowrap; }
+.gt--v .gt-slot__c { font-size: var(--seed-font-size-t2-static); }
+/* 시안 수정 회차 4 — pv-41 · pv-42: mobile 빈 알림 자리 제목이 낱말 가운데서 줄바꿈되지 않게, 결론 줄은 상자 아래 한 줄로 크게 */
+.gt-slot__t { white-space: nowrap; word-break: keep-all; }
+.gt--v .gt-slot { width: calc(var(--seed-dimension-x16) * 2.6); }
+.gt--v .gt-slot__t { font-size: var(--seed-font-size-t6-static); }
+.gt-row[data-last] .gt-row__fan { flex-direction: column; align-items: flex-start; gap: var(--seed-dimension-x3); }
+.gt--v .gt-row__note { font-size: var(--seed-font-size-t6-static); font-weight: var(--seed-font-weight-bold); line-height: 1.3; white-space: nowrap; color: var(--seed-color-palette-static-white); }

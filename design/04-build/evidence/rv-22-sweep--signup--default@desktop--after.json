@@ -1,0 +1,470 @@
+{
+  "tool": "measure",
+  "tag": "rv-22-sweep",
+  "phase": "after",
+  "screen": "signup",
+  "state": "default",
+  "overlay": null,
+  "url": "/signup?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "measuredAt": "2026-11-04T23:55:13.430Z",
+  "screenshot": "design/04-build/evidence/rv-22-sweep--signup--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": "button:visible",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "자세히 보기",
+      "disabled": false,
+      "rect": {
+        "x": 798,
+        "y": 278,
+        "width": 87.2,
+        "height": 44
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 804,
+            "y": 300
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 794,
+            "y": 300
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "button:visible",
+      "index": 1,
+      "tag": "button.seed-chip__root.seed-chip__root--variant_outlineWeak",
+      "text": "반복 방문형",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 460,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-chip__label.seed-chip__label--variant_outlineWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "button:visible",
+      "index": 2,
+      "tag": "button.seed-chip__root.seed-chip__root--variant_outlineWeak",
+      "text": "탐색 기록형",
+      "disabled": false,
+      "rect": {
+        "x": 887.9,
+        "y": 460,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-chip__label.seed-chip__label--variant_outlineWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 893.9,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 883.9,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "button:visible",
+      "index": 3,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "신청하기",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 550,
+        "width": 544,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(185, 57, 1)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(185, 57, 1)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 576
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 576
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 5.76,
+        "pixelSurfaceOnBackdrop": 5.76
+      }
+    },
+    {
+      "selector": "button:visible",
+      "index": 4,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "앱 다운로드",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 682,
+        "width": 544,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 708
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 708
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".seed-chip__root:visible",
+      "index": 0,
+      "tag": "button.seed-chip__root.seed-chip__root--variant_outlineWeak",
+      "text": "반복 방문형",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 460,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-chip__label.seed-chip__label--variant_outlineWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".seed-chip__root:visible",
+      "index": 1,
+      "tag": "button.seed-chip__root.seed-chip__root--variant_outlineWeak",
+      "text": "탐색 기록형",
+      "disabled": false,
+      "rect": {
+        "x": 887.9,
+        "y": 460,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-chip__label.seed-chip__label--variant_outlineWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 893.9,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 883.9,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".seed-checkbox__root:visible",
+      "index": 0,
+      "tag": "label.seed-checkbox__root.seed-checkbox__root--size_medium",
+      "text": "개인정보 수집·이용에 동의합니다 (필수)",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 230,
+        "width": 245.2,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-checkbox__label.seed-checkbox__label--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 252
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 252
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".seed-checkbox__root:visible",
+      "index": 1,
+      "tag": "label.seed-checkbox__root.seed-checkbox__root--size_medium",
+      "text": "사용자 테스트에도 참여할게요 (선택)",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 342,
+        "width": 544,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-checkbox__label.seed-checkbox__label--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 364
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 364
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "input:not([type=checkbox]):visible",
+      "index": 0,
+      "tag": "input#field:_r_0_:input.seed-text-input__value.seed-text-input__value--variant_outline",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 158,
+        "width": 544,
+        "height": 52
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "input#field:_r_0_:input.seed-text-input__value.seed-text-input__value--variant_outline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 184
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 184
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

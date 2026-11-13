@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-11",
+  "phase": "audit",
+  "screen": "hero",
+  "state": "image-missing",
+  "overlay": null,
+  "url": "/hero?state=image-missing",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:41778e4f13dc69c7de712868755994587c97695f3cbe12aea17c114b92699657",
+  "measuredAt": "2026-11-05T16:25:16.855Z",
+  "screenshot": "design/04-build/evidence/rv-11--hero--image-missing@mobile--audit.png",
+  "elements": [
+    {
+      "selector": ".hero__card h1.display",
+      "index": 0,
+      "tag": "h1.display",
+      "text": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 347.1,
+        "width": 310,
+        "height": 71.7
+      },
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "h1.display",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(243, 244, 245)",
+        "from": "div.scene-photo.hero__card"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 383
+          },
+          "rgb": "rgb(162, 162, 163)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 383
+          },
+          "rgb": "rgb(162, 162, 163)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1.1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "rv-19",
+  "phase": "after",
+  "screen": "value",
+  "state": "default",
+  "overlay": null,
+  "url": "/value?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:45.082Z",
+  "screenshot": "design/04-build/evidence/rv-19--value--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".value-tile__desc",
+      "index": 0,
+      "tag": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "text": "다시 간 식당에서 지난번 메뉴를 바로 알 수 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 297.3,
+        "width": 302,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.value-tile.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 319.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 319.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".value-tile__desc",
+      "index": 1,
+      "tag": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "text": "별로였다고 남겨 두면 다음에 다시 고르지 않게 돼요",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 516.3,
+        "width": 302,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.value-tile.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 538.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 538.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".value-tile__desc",
+      "index": 2,
+      "tag": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "text": "거기 어땠냐고 물으면 그 자리에서 기록을 보여줄 수 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 735.3,
+        "width": 302,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.value-tile.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 757.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 757.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".value-tile__desc",
+      "index": 3,
+      "tag": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "text": "흩어져 있던 선택이 모이면 좋아하는 쪽이 눈에 들어와요",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 954.3,
+        "width": 302,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "p.seed-text.seed-text--textStyle_t5StaticRegular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.value-tile.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 976.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 976.3
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

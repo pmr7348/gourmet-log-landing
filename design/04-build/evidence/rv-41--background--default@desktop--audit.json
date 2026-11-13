@@ -1,0 +1,290 @@
+{
+  "tool": "measure",
+  "tag": "rv-41",
+  "phase": "audit",
+  "screen": "background",
+  "state": "default",
+  "overlay": null,
+  "url": "/background?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d60235e286d3eb644ce6bc9a3d0000a113e735b1dc66bee4ec745f80a7f83c74",
+  "measuredAt": "2026-11-06T01:09:25.453Z",
+  "screenshot": "design/04-build/evidence/rv-41--background--default@desktop--audit.png",
+  "elements": [
+    {
+      "selector": ".bg__frag[data-i='2'] .frag",
+      "index": 0,
+      "tag": "div.frag.frag--saved",
+      "text": "저장한 게시물",
+      "disabled": false,
+      "rect": {
+        "x": 595.8,
+        "y": 288.5,
+        "width": 247.5,
+        "height": 296.3
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgba(0, 0, 0, 0.455)",
+      "textFrom": "p.frag__cap",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#background.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 601.8,
+            "y": 436.7
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 591.8,
+            "y": 436.7
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.37,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".bg__frag[data-i='2'] .bg__line",
+      "index": 0,
+      "tag": "p.bg__line",
+      "text": "마음에 든 곳은 인스타 저장에",
+      "disabled": false,
+      "rect": {
+        "x": 603.7,
+        "y": 590.5,
+        "width": 240.5,
+        "height": 29.5
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "p.bg__line",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#background.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 609.7,
+            "y": 605.2
+          },
+          "rgb": "rgb(220, 220, 222)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 599.7,
+            "y": 605.2
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.29
+      }
+    },
+    {
+      "selector": ".bg__frag[data-i='0'] .frag",
+      "index": 0,
+      "tag": "div.frag.frag--photo",
+      "text": "사진첩 · 8월 20일",
+      "disabled": false,
+      "rect": {
+        "x": 74.6,
+        "y": 286.5,
+        "width": 249.3,
+        "height": 228.4
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgba(0, 0, 0, 0.455)",
+      "textFrom": "p.frag__cap",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#background.scene-static.scene-gray"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 80.6,
+            "y": 400.7
+          },
+          "rgb": "rgb(227, 181, 117)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 70.6,
+            "y": 400.7
+          },
+          "rgb": "rgb(246, 247, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.41,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 1.76
+      }
+    },
+    {
+      "selector": ".bg__frag[data-i='0'] .bg__line",
+      "index": 0,
+      "tag": "p.bg__line",
+      "text": "사진은 사진첩에",
+      "disabled": false,
+      "rect": {
+        "x": 84.6,
+        "y": 516.4,
+        "width": 240.8,
+        "height": 33.6
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "p.bg__line",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#background.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 90.6,
+            "y": 533.3
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 80.6,
+            "y": 533.3
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".bg__frag[data-i='3'] .frag",
+      "index": 0,
+      "tag": "div.frag.frag--map",
+      "text": "별표한 장소",
+      "disabled": false,
+      "rect": {
+        "x": 856.6,
+        "y": 318.5,
+        "width": 248.2,
+        "height": 204.6
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgba(0, 0, 0, 0.455)",
+      "textFrom": "p.frag__cap",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#background.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 862.6,
+            "y": 420.8
+          },
+          "rgb": "rgb(246, 247, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 852.6,
+            "y": 420.8
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.37,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.01
+      }
+    },
+    {
+      "selector": ".bg__frag[data-i='3'] .bg__line",
+      "index": 0,
+      "tag": "p.bg__line",
+      "text": "위치는 지도 별표에",
+      "disabled": false,
+      "rect": {
+        "x": 855.1,
+        "y": 524.6,
+        "width": 240.8,
+        "height": 33.6
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "p.bg__line",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#background.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 861.1,
+            "y": 541.4
+          },
+          "rgb": "rgb(113, 115, 118)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 851.1,
+            "y": 541.4
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.47
+      }
+    }
+  ]
+}

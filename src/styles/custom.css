@@ -1,0 +1,621 @@
+/* 등록 Custom 부품 내부 (custom-registry.json). SEED 토큰만 */
+
+/* ── ValueCounterCard — 값이 시간으로 굴러간다 (≤ 600ms) ── */
+.vcc {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+  padding: var(--seed-dimension-x3) var(--seed-dimension-x4);
+  border-radius: var(--seed-radius-r4);
+  background: var(--seed-color-palette-static-white);
+  color: var(--seed-color-palette-static-black);
+  box-shadow: var(--seed-shadow-s2);
+  overflow: hidden;
+}
+
+.vcc__head {
+  font-size: var(--seed-font-size-t3-static);
+  color: var(--seed-color-palette-static-black-alpha-700);
+}
+
+.vcc__roll {
+  display: grid;
+  font-size: var(--seed-font-size-t8-static);
+  font-weight: var(--seed-font-weight-bold);
+  line-height: 1.35;
+}
+
+.vcc__from,
+.vcc__to {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition:
+    translate calc(var(--seed-duration-d6) * 2) var(--seed-timing-function-easing),
+    opacity calc(var(--seed-duration-d6) * 2) var(--seed-timing-function-easing);
+}
+
+.vcc__from {
+  color: var(--seed-color-palette-static-black-alpha-700);
+}
+
+.vcc__to {
+  translate: 0 120%;
+  opacity: 0;
+}
+
+.vcc[data-rolled] .vcc__from {
+  translate: 0 -120%;
+  opacity: 0;
+}
+
+.vcc[data-rolled] .vcc__to {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* 정적 배치: 시작값과 끝값을 함께 보인다 */
+.vcc[data-both] .vcc__roll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+}
+
+.vcc[data-both] .vcc__from,
+.vcc[data-both] .vcc__to {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* 시작값은 취소선 · 흐림 + 아래 화살표로 끝값 앞에 둔다 — 라벨 · 값 쌍으로 읽히지 않게(rv-07) */
+.vcc[data-both] .vcc__from {
+  font-size: var(--seed-font-size-t5-static);
+  font-weight: var(--seed-font-weight-medium);
+  text-decoration: line-through;
+  text-decoration-thickness: var(--seed-dimension-x0_5);
+}
+
+.vcc[data-both] .vcc__from:empty {
+  display: none;
+}
+
+.vcc[data-both] .vcc__from::after {
+  content: "";
+  display: block;
+  width: var(--seed-dimension-x2);
+  height: var(--seed-dimension-x2);
+  margin: var(--seed-dimension-x1) 0 0 var(--seed-dimension-x1);
+  border-right: var(--seed-dimension-x0_5) solid currentColor;
+  border-bottom: var(--seed-dimension-x0_5) solid currentColor;
+  rotate: 45deg;
+}
+
+.vcc-dots {
+  display: block;
+  overflow: hidden;
+}
+
+.vcc-dots__in {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--seed-dimension-x4));
+}
+
+.vcc-seg {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.vcc-seg::before {
+  content: "\00b7";
+  flex: none;
+  width: var(--seed-dimension-x4);
+  text-align: center;
+}
+
+.vcc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+  font-size: var(--seed-font-size-t5-static);
+  font-weight: var(--seed-font-weight-medium);
+  color: var(--seed-color-palette-static-black);
+}
+
+.vcc-menu__t {
+  font-size: var(--seed-font-size-t4-static);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-palette-static-black-alpha-700);
+}
+
+/* 두 메뉴가 같은 방문의 메뉴라 태그는 메뉴 줄이 아니라 제목 아래 메타 한 줄로 (rv-34) */
+.vcc-menu__meta {
+  font-size: var(--seed-font-size-t3-static);
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+/* ── PhoneMockup3D ── */
+.phone-mock {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1400 / 1800;
+}
+
+.phone-mock__stills {
+  position: absolute;
+  inset: 0;
+}
+
+.phone-mock__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.phone-mock__still.imgfail {
+  display: none;
+}
+
+.phone-mock__live,
+.phone-mock__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.phone-mock__missing {
+  position: absolute;
+  inset: 12% 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seed-dimension-x2);
+  padding: var(--seed-dimension-x6);
+  border-radius: var(--seed-radius-r6);
+  border: var(--seed-dimension-x0_5) dashed var(--seed-color-stroke-neutral-weak);
+  background: var(--seed-color-palette-gray-200);
+  color: var(--seed-color-fg-neutral-muted);
+  text-align: center;
+  font-size: var(--seed-font-size-t5-static);
+  text-wrap: balance;
+}
+
+.phone-mock__missing p:first-child {
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-fg-neutral);
+}
+
+/* ── 튀어나온 카드 (solution-steps) ── */
+.pop {
+  border-radius: var(--seed-radius-r4);
+  background: var(--seed-color-palette-static-white);
+  color: var(--seed-color-palette-static-black);
+  box-shadow: var(--seed-shadow-s3);
+}
+
+.pop--list {
+  padding: var(--seed-dimension-x4);
+}
+
+.pop__t {
+  font-size: var(--seed-font-size-t5-static);
+  font-weight: var(--seed-font-weight-bold);
+  line-height: 1.35;
+}
+
+.pop__s {
+  margin: var(--seed-dimension-x1) 0 var(--seed-dimension-x2);
+  font-size: var(--seed-font-size-t3-static);
+  line-height: 1.4;
+  color: var(--seed-color-palette-static-black-alpha-700);
+}
+
+.pop--list ul {
+  margin: 0;
+}
+
+.pop--list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x2) 0;
+  border-top: 1px solid var(--seed-color-palette-static-black-alpha-200);
+  font-size: var(--seed-font-size-t4-static);
+  line-height: 1.35;
+}
+
+.pop--list li span:first-child {
+  font-weight: var(--seed-font-weight-medium);
+}
+
+.pop--list li span:last-child {
+  white-space: nowrap;
+  font-size: var(--seed-font-size-t3-static);
+  color: var(--seed-color-palette-static-black-alpha-700);
+}
+
+.pop--pick {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x3);
+  padding: var(--seed-dimension-x4);
+  border: var(--seed-dimension-x0_5) solid var(--seed-color-palette-carrot-600);
+}
+
+.pop__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x8);
+  height: var(--seed-dimension-x8);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-palette-carrot-600);
+  color: var(--seed-color-palette-static-white);
+}
+
+.pop__check svg {
+  width: var(--seed-dimension-x5);
+  height: var(--seed-dimension-x5);
+}
+
+/* ── RecordTileTimeline — 기록 카드 타일 3D (CSS 3D: perspective + rotateX) ── */
+.rt {
+  position: absolute;
+  inset: 0;
+}
+
+.rt__view {
+  position: absolute;
+  inset: 0 0 var(--seed-dimension-x14) 0;
+  perspective: calc(var(--seed-dimension-x16) * 24);
+  perspective-origin: 50% 0%;
+}
+
+.rt__plane {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(var(--layout-content-max-width), calc(100% - var(--seed-dimension-x16)));
+  height: min(100%, calc(var(--seed-dimension-x16) * 10));
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotateX(34deg);
+  transform-style: preserve-3d;
+}
+
+.rt-card {
+  position: absolute;
+  width: 19%;
+  border-radius: var(--seed-radius-r3);
+  background: var(--seed-color-palette-static-white);
+  color: var(--seed-color-palette-static-black);
+  box-shadow: var(--seed-shadow-s3);
+  overflow: hidden;
+  will-change: opacity, translate, scale;
+}
+
+.rt-card__img,
+.rt-card .imgfail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  height: auto;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.rt-card__rows {
+  margin: 0;
+  padding: var(--seed-dimension-x1) var(--seed-dimension-x2_5) var(--seed-dimension-x2);
+}
+
+.rt-card__rows > div {
+  display: grid;
+  grid-template-columns: calc(var(--seed-dimension-x8) + var(--seed-dimension-x6)) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--seed-dimension-x2);
+  height: var(--seed-dimension-x7);
+  border-bottom: 1px solid var(--seed-color-palette-static-black-alpha-200);
+}
+
+.rt-card__rows > div:last-child {
+  border-bottom: 0;
+}
+
+.rt-card__rows dt {
+  margin: 0;
+  font-size: var(--seed-font-size-t3-static);
+  color: var(--seed-color-palette-static-black-alpha-700);
+  white-space: nowrap;
+}
+
+.rt-card__rows dd {
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.rt-bar {
+  display: block;
+  height: var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-palette-static-black-alpha-400);
+}
+
+.rt-hint {
+  font-size: var(--seed-font-size-t3-static);
+  color: var(--seed-color-palette-static-black-alpha-600);
+}
+
+.rt-card__rows > div[data-empty] {
+  border-bottom: var(--seed-dimension-x0_5) dashed var(--seed-color-palette-static-black-alpha-400);
+}
+
+/* 겹쳐 가려진 카드는 잘린 라벨 · 안내 글자만 감추고 칸 줄과 값 막대는 흐리게 남긴다 — 빈 흰 판이 아니라 칸 있는 카드로 읽히게(rv-06 · rv-24) */
+.rt-card[data-back] .rt-card__rows {
+  opacity: 0.3;
+}
+
+.rt-card[data-back] .rt-card__rows dt,
+.rt-card[data-back] .rt-hint {
+  visibility: hidden;
+}
+
+.rt-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seed-dimension-x1);
+  aspect-ratio: 1 / 1;
+  padding: var(--seed-dimension-x4);
+  background: transparent;
+  box-shadow: none;
+  border: var(--seed-dimension-x0_5) dashed var(--seed-color-palette-static-white-alpha-600);
+  color: var(--seed-color-palette-static-white-alpha-800);
+  text-align: center;
+}
+
+.rt-slot__bell {
+  width: var(--seed-dimension-x7);
+  height: var(--seed-dimension-x7);
+  margin-bottom: var(--seed-dimension-x1);
+  border-radius: var(--seed-radius-full);
+  border: var(--seed-dimension-x0_5) dashed currentColor;
+  opacity: 0.8;
+}
+
+.rt-slot__t {
+  font-size: var(--seed-font-size-t8-static);
+  font-weight: var(--seed-font-weight-bold);
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+.rt-slot__c {
+  font-size: var(--seed-font-size-t4-static);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.rt__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--seed-dimension-x0_5);
+  background: var(--seed-color-palette-static-white-alpha-300);
+}
+
+.rt__axis--stop {
+  left: 70%;
+  right: 9%;
+  height: 0;
+  background: none;
+  border-top: var(--seed-dimension-x0_5) dashed var(--seed-color-palette-static-white-alpha-700);
+}
+
+.rt__fill {
+  position: absolute;
+  left: 12%; /* 「1일」 눈금(TICK_X[0]) 자리 — 막대는 거기서 시작 */
+  bottom: 0;
+  height: var(--seed-dimension-x0_5);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-palette-static-white);
+}
+
+.rt__ticks {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  width: min(var(--layout-content-max-width), calc(100% - var(--seed-dimension-x16)));
+  bottom: var(--seed-dimension-x2);
+  height: var(--seed-dimension-x8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rt__ticks li {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  white-space: nowrap;
+  font-size: var(--seed-font-size-t6-static);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-palette-static-white-alpha-700);
+  transition: color var(--seed-duration-d5);
+}
+
+.rt__ticks li i {
+  width: var(--seed-dimension-x2);
+  height: var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-full);
+  background: currentColor;
+}
+
+.rt__ticks li[data-on] {
+  color: var(--seed-color-palette-static-white);
+}
+
+.rt__ticks li[data-last][data-on] {
+  color: var(--seed-color-palette-carrot-500);
+}
+
+.rt__stop {
+  position: absolute;
+  right: calc(50% - min(var(--layout-content-max-width), calc(100% - var(--seed-dimension-x16))) / 2);
+  bottom: calc(var(--seed-dimension-x14) + var(--seed-dimension-x7));
+  white-space: nowrap;
+  font-size: var(--seed-font-size-t11-static);
+  font-weight: var(--seed-font-weight-bold);
+  line-height: 1.3;
+  color: var(--seed-color-palette-static-white);
+}
+
+/* 세로(모바일 · 움직임 줄이기) — 시간이 위 → 아래로 읽힌다 */
+.rt--v {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x7);
+  padding-left: var(--seed-dimension-x5);
+  border-left: var(--seed-dimension-x0_5) solid var(--seed-color-palette-static-white-alpha-300);
+  text-align: left;
+}
+
+.rt-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2_5);
+}
+
+.rt-row::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--seed-dimension-x5) - var(--seed-dimension-x1_5));
+  top: var(--seed-dimension-x2);
+  width: var(--seed-dimension-x2_5);
+  height: var(--seed-dimension-x2_5);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-palette-static-white);
+}
+
+.rt-row__lab {
+  font-size: var(--seed-font-size-t6-static);
+  font-weight: var(--seed-font-weight-bold);
+  color: var(--seed-color-palette-static-white);
+}
+
+.rt-row[data-last] .rt-row__lab {
+  color: var(--seed-color-palette-carrot-500);
+}
+
+.rt-row[data-last]::before {
+  background: var(--seed-color-palette-carrot-500);
+}
+
+.rt-row__fan {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(var(--seed-dimension-x16) * 2.9);
+}
+
+.rt--v .rt-card {
+  position: relative;
+  width: calc(var(--seed-dimension-x16) * 2.1);
+}
+
+.rt--v .rt-card__rows {
+  padding-inline: var(--seed-dimension-x2);
+}
+
+.rt--v .rt-card__rows > div {
+  height: var(--seed-dimension-x5);
+  grid-template-columns: calc(var(--seed-dimension-x12) + var(--seed-dimension-x1)) minmax(0, 1fr);
+  column-gap: var(--seed-dimension-x1);
+}
+
+.rt--v .rt-card__rows dt {
+  font-size: var(--seed-font-size-t1-static);
+}
+
+.rt--v .rt-hint {
+  font-size: var(--seed-font-size-t1-static);
+}
+
+.rt--v .rt-bar {
+  height: var(--seed-dimension-x1_5);
+}
+
+.rt--v .rt-slot {
+  aspect-ratio: auto;
+  width: calc(var(--seed-dimension-x16) * 2.8);
+  flex: none;
+  padding: var(--seed-dimension-x3);
+}
+
+.rt--v .rt-slot__t {
+  font-size: var(--seed-font-size-t6-static);
+}
+
+.rt--v .rt-slot__c {
+  font-size: var(--seed-font-size-t3-static);
+}
+
+/* 「기록이 여기서 멈춰요」: 1개월 카드 묶음 아래 · 6개월 눈금 위 점선 구간에 둔다 (rv-19) */
+.rt-stop {
+  position: relative;
+  padding-block: var(--seed-dimension-x3);
+  font-size: var(--seed-font-size-t6-static);
+  font-weight: var(--seed-font-weight-bold);
+  line-height: 1.3;
+  color: var(--seed-color-palette-static-white);
+}
+
+.rt-stop::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--seed-dimension-x5) - var(--seed-dimension-x0_5));
+  top: calc(-1 * var(--seed-dimension-x7));
+  bottom: calc(-1 * var(--seed-dimension-x7));
+  border-left: var(--seed-dimension-x0_5) dashed var(--seed-color-palette-static-white-alpha-700);
+  background: var(--seed-color-bg-layer-default);
+}
+
+/* 세로 축: 앞 카드에 가려지는 뒤 카드는 안내 글자 조각(「직」 · 「직접」)이 겹침 가장자리에 남지 않게 감춘다 (rv-24) */
+.rt--v .rt-row__fan > .rt-card:not(:last-child) .rt-hint {
+  visibility: hidden;
+}
+
+/* 아주 좁은 화면(≤ 379)에서는 1일 카드 겹침을 3장으로 줄여 가로로 넘치지 않게 한다 */
+@media (max-width: 379px) {
+  .rt--v .rt-row__fan > .rt-card:nth-child(3) .rt-hint {
+    visibility: visible;
+  }
+
+  .rt--v .rt-row__fan > .rt-card:nth-child(4) {
+    display: none;
+  }
+}
+
+/* 768~1023(세로 시간 축 · 모바일 방식)에서는 묶음이 왼쪽 380 안에만 놓여 오른쪽 절반이 빈다 — 창 너비에 비례해 키운다 (rv-50) */
+@media (min-width: 768px) {
+  .rt--v {
+    zoom: 1.7;
+  }
+}

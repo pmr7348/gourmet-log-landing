@@ -1,0 +1,522 @@
+{
+  "round": 3,
+  "reviewedAt": "2026-11-05",
+  "captureHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "currentHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "reviewed": [
+    "nav.default",
+    "nav.scrolled",
+    "nav-mobile.default",
+    "nav-mobile.scrolled",
+    "hero.default",
+    "hero.image-missing",
+    "background.default",
+    "persona.default",
+    "problem.default",
+    "solution.default",
+    "solution.image-missing",
+    "value.default",
+    "signup.default",
+    "signup.form-invalid",
+    "signup.form-submitting",
+    "signup.form-success",
+    "signup.form-duplicate",
+    "signup.form-error",
+    "footer.default",
+    "nav-mobile.default.mobile-menu",
+    "signup.default.app-pending-dialog",
+    "signup.default.privacy-dialog",
+    "footer.default.privacy-dialog"
+  ],
+  "scores": {
+    "hierarchy": {
+      "score": 5,
+      "evidence": [
+        {
+          "at": "hero.default",
+          "where": "mobile 첫 화면 · 부제 아래 주황 버튼",
+          "observation": "주 행동 「출시 알림 받기」가 좌표 (20, 305.8) 350×52 로 첫 화면(844) 안에서 가장 큰 조작 요소, 흰 글자 대비 5.76:1 — 측정: design/04-build/evidence/rv-22-sweep--nav-mobile--default--after.json. 제목 → 부제 → CTA → 실사 카드 순서"
+        },
+        {
+          "at": "nav.scrolled",
+          "where": "desktop 상단 내비 오른쪽",
+          "observation": "히어로를 지나면 상단 버튼만 주황 주 모양이 되고 활성 앵커 「누구 얘기」에 바탕이 깔린다. nav.default 는 보조 모양이라 히어로 CTA 와 강조가 겹치지 않는다"
+        },
+        {
+          "at": "signup.form-invalid",
+          "where": "mobile 이메일 칸 · 동의 줄 아래",
+          "observation": "오류 안내가 각자 칸 바로 아래 붙고, 신청하기 버튼이 카드 안에서 가장 큰 조작 요소(302×52 · 5.76:1 — 측정: design/04-build/evidence/rv-22-sweep--signup--form-invalid@mobile--after.json)"
+        }
+      ]
+    },
+    "readability": {
+      "score": 4,
+      "evidence": [
+        {
+          "at": "value.default",
+          "where": "desktop · mobile 가치 칸 설명",
+          "observation": "4칸 모두 2줄 · 16px · 대비 6.62:1, 꼬리 줄 없음 — 측정: design/04-build/evidence/rv-19--value--default@mobile--audit.json (rv-19 해결)"
+        },
+        {
+          "at": "persona.default",
+          "where": "mobile 카드 유형 배지",
+          "observation": "배지 13px · 대비 5.25:1 — 측정: design/04-build/evidence/rv-20--persona--default@mobile--audit.json (rv-20 해결)"
+        },
+        {
+          "at": "hero.image-missing",
+          "where": "mobile 대체 폰 틀 안 안내 · 아래 튀어나온 카드",
+          "observation": "카드 (20, 836.8) · 안내 (185, 719.7) 132×32 로 겹치지 않는다 — 측정: design/04-build/evidence/rv-21--hero--image-missing@mobile--audit.json (rv-21 해결)"
+        },
+        {
+          "at": "persona.default",
+          "where": "desktop 왼쪽 카드 소개 · 개인정보 다이얼로그 desktop",
+          "observation": "「주 5회 / 먹어요」 「신청할 / 수 없습니다.」처럼 마지막 낱말만 넘어가는 줄이 남았다 (rv-23, Minor)"
+        }
+      ]
+    },
+    "density": {
+      "score": 5,
+      "evidence": [
+        {
+          "at": "value.default",
+          "where": "desktop 가치 4칸 · 전후 비교 2줄",
+          "observation": "1440 폭에서 4칸 한 줄 · 전후 비교 좌우 쌍, mobile 390 은 세로 1열이고 가로 넘김이 없다"
+        },
+        {
+          "at": "solution.default",
+          "where": "mobile 단계 1~3",
+          "observation": "번호 → 설명 → 폰 → 튀어나온 카드가 단계마다 한 묶음이고 카드가 폰 화면을 덮지 않는다"
+        },
+        {
+          "at": "background.default",
+          "where": "desktop 왼쪽 알약 5개",
+          "observation": "알약이 내용 폭이고 「기록 1개」 배지가 폰 상단 테두리에 걸려 왼쪽 문구와 폰 묶음 사이 빈 면이 크지 않다"
+        }
+      ]
+    },
+    "consistency": {
+      "score": 5,
+      "evidence": [
+        {
+          "at": "persona.default",
+          "where": "유형 배지 · solution 「가장 가까워요」 · background 알약",
+          "observation": "크림 면 배지 글자가 모두 13px · rgb(185, 57, 1) 같은 짝 — 측정: design/04-build/evidence/rv-20--persona--default@mobile--audit.json · rv-20--solution--default@desktop--audit.json"
+        },
+        {
+          "at": "signup.form-duplicate",
+          "where": "신청 버튼 위 안내 (form-error 포함)",
+          "observation": "PageBanner 모서리가 카드 · 입력칸 · 버튼과 같고, 회복 버튼이 둘 다 진한 회색 한 개"
+        },
+        {
+          "at": "nav-mobile.default.mobile-menu",
+          "where": "시트 · 다이얼로그 뒤 화면",
+          "observation": "메뉴 시트 · 개인정보 · 앱 준비중 다이얼로그 모두 같은 딤으로 뒤가 어두워진다(캡처 7장)"
+        }
+      ]
+    },
+    "usability": {
+      "score": 5,
+      "evidence": [
+        {
+          "at": "footer.default",
+          "where": "mobile · desktop 「문의」 옆 이메일 링크",
+          "observation": "134.9×44 — 측정: design/04-build/evidence/rv-22-sweep--footer--default@mobile--after.json (rv-22 해결)"
+        },
+        {
+          "at": "signup.default",
+          "where": "「나와 가까운 쪽이 있다면」 유형 칩 2개 · 동의 줄 · 「자세히 보기」",
+          "observation": "칩 95.9×44 · 동의 라벨 245.2×44 · 사용자 테스트 라벨 302×44 · 「자세히 보기」 87.2×44 — 측정: design/04-build/evidence/rv-22-sweep--signup--default@mobile--after.json. 전수 측정 31파일에서 44 미만 0개"
+        },
+        {
+          "at": "signup.form-error",
+          "where": "신청 카드 · 안내 아래 버튼",
+          "observation": "「입력한 내용은 그대로 있어요. 잠시 후 다시 시도해 주세요」 + 「다시 시도」 하나로 회복 행동이 분명하다. form-duplicate 도 「다른 이메일로 신청」 하나"
+        },
+        {
+          "at": "nav-mobile.default.mobile-menu",
+          "where": "시트 제목 「메뉴」 오른쪽 닫기",
+          "observation": "닫기 44×44 · 메뉴 항목 358×48 — 측정: design/04-build/evidence/rv-22-sweep--nav-mobile--default--mobile-menu--after.json"
+        }
+      ]
+    },
+    "writing": {
+      "score": 5,
+      "evidence": [
+        {
+          "at": "solution.default",
+          "where": "desktop · mobile 2단계 튀어나온 카드",
+          "observation": "「가장 가까워요 · 꿈결국수 · 42m · 1번 방문」이 폰 목록 꿈결국수 줄 「1번 방문」과 같다"
+        },
+        {
+          "at": "signup.form-invalid",
+          "where": "이메일 칸 아래 · 동의 줄 아래",
+          "observation": "「이메일 형식이 맞지 않아요. name@example.com처럼 입력해 주세요」 「신청하려면 개인정보 수집·이용에 동의해 주세요」가 각 칸 아래에 붙는다"
+        },
+        {
+          "at": "signup.default.app-pending-dialog",
+          "where": "desktop · mobile 다이얼로그",
+          "observation": "「앱 출시 준비 중이에요 · 아직 내려받을 수 있는 앱이 없어요. 이메일을 남기면 출시할 때 알려줘요」 + 「출시 알림 받기」 / 「닫기」 두 선택지"
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "rv-01",
+      "at": "solution.default",
+      "where": "desktop 폰 오른쪽 위 튀어나온 카드 자리 (solution.image-missing desktop 도 같음)",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "usability:이해가능성",
+        "law:프래그난츠 법칙",
+        "ui-detail:H"
+      ],
+      "observation": "라운드 1: 2단계 · 3단계 카드가 같은 자리에 겹쳐 글자가 덮였다. 라운드 2: 정지 상태에서 2단계 카드 하나(x 1217.1 · y 253.4 · 111.1×92, 불투명도 1)만 있고 1·3단계 카드는 요소가 없다 — 측정: design/04-build/evidence/rv-01--solution--default@desktop--after.json. solution.default · image-missing desktop 캡처 모두 카드 한 장만 보인다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-02",
+      "at": "background.default",
+      "where": "mobile 「기록 1개로 모여요」 폰 · 둘레 점토 조각 4개",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "usability:이해가능성",
+        "usability:정확성"
+      ],
+      "observation": "라운드 1: 점토 조각이 폰 화면 글자(「확인 필요 1건」 「전체 11건」 「2026년 7월」)를 잘랐다. 라운드 2 캡처: 사진 · 지도핀 조각은 폰 왼쪽 바깥, 말풍선 · 북마크 · 영수증 조각은 폰 오른쪽 바깥에 있고 「확인 필요 1건」 「전체 11건」 「2026년 7월」이 모두 온전히 읽힌다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-03",
+      "at": "solution.default",
+      "where": "mobile 1단계 · 2단계 폰 아래쪽 튀어나온 카드",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "usability:이해가능성"
+      ],
+      "observation": "라운드 1: 튀어나온 카드가 폰 속 설명 줄 · 목록 · 「다른 식당 찾기」를 덮었다. 라운드 2 캡처: 세 단계 모두 카드가 폰 아래 흐름 안에 따로 놓여 폰 화면을 덮지 않는다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-04",
+      "at": "problem.default",
+      "where": "mobile 시간차 도식 카드 위쪽 · 가운데 (desktop 가운데 「그 사이」 도 같음)",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:J",
+        "usability:이해가능성"
+      ],
+      "observation": "라운드 1: 라벨이 아이콘 · 막대 위에 겹치고 「그 사이」 위에 점이 겹쳤다. 라운드 2: mobile 라벨 「기록하는 수고는 지금 들어요」 x 98 · y 429.8 · 177×22 로 막대 묶음 위 줄에 따로 있고 아이콘은 막대 오른쪽 칸, 「그 사이」 라벨은 y 776.8 로 점 장식 아래에 있다 — 측정: design/04-build/evidence/rv-04--problem--default@mobile--after.json. desktop 도식도 라벨 · 아이콘 · 점이 분리되고 카드 밖 흐린 원이 없다 — 측정: design/04-build/evidence/rv-04--problem--default@desktop--after.json",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-05",
+      "at": "signup.default.privacy-dialog",
+      "where": "desktop · mobile 다이얼로그 본문 (signup.default.app-pending-dialog · footer.default.privacy-dialog 도 같음)",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "observation": "라운드 1: 다이얼로그 · 시트 안에서 단어 중간 줄바꿈. 라운드 2 캡처 6장(개인정보 signup · footer, 앱 준비중 — 각 desktop · mobile): 모든 줄이 단어 단위로 바뀐다(「지체 없이」 「(선택한 경우)」 「수집합니다.」 「끝날 때까지」 「알려줘요」)",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-06",
+      "at": "nav-mobile.default.mobile-menu",
+      "where": "시트 제목 「메뉴」 오른쪽 닫기 자리 · 시트 뒤 화면",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:행동유도성",
+        "law:피츠의 법칙"
+      ],
+      "observation": "라운드 1: 닫기 28×28 · 아이콘 없음 · 딤 없음. 라운드 2: 닫기 버튼 44×44(x 334 · y 466) · 딤 rgba(0, 0, 0, 0.455) 390×844, 딤 픽셀 rgb(139, 132, 129) — 측정: design/04-build/evidence/rv-06--nav-mobile--default--mobile-menu--after.json. 캡처에서 X 아이콘이 보이고 시트 뒤 히어로가 어두워졌다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-07",
+      "at": "signup.default",
+      "where": "mobile 동의 줄 · 「자세히 보기」 (nav-mobile 메뉴 · 상단 신청 버튼 · footer 개인정보처리방침 · nav desktop 앵커 포함)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "law:피츠의 법칙",
+        "usability:행동유도성"
+      ],
+      "observation": "라운드 2: 동의 라벨 245.2×44 · 사용자 테스트 라벨 302×44 · 「자세히 보기」 87.2×44 — 측정: design/04-build/evidence/rv-07--signup--default@mobile--after.json / 메뉴 버튼 44×44 · 상단 신청 111.1×44 — 측정: design/04-build/evidence/rv-07--nav-mobile--default--after.json / 푸터 「개인정보처리방침」 124.8×44 — 측정: design/04-build/evidence/rv-07--footer--default@mobile--after.json / desktop 앵커 5개 높이 44 · 신청 버튼 107.1×44 — 측정: design/04-build/evidence/rv-07--nav--default--after.json. 라운드 1 에 짚은 요소는 모두 44 이상. 이번에 새로 잰 다른 요소(이메일 링크 · 유형 칩)는 rv-22 로 따로 올린다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-08",
+      "at": "background.default",
+      "where": "mobile · desktop 흩어진 조각 알약 5개 (persona · value 의 유형 배지 포함)",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "usability:이해가능성",
+        "ui-detail:A"
+      ],
+      "observation": "라운드 2 (설계 변경: 크림 면 위 주황 글자 carrot-800): 알약 글자 rgb(185, 57, 1) · 면 rgb(255, 242, 236) 대비 5.25:1 — 측정: design/04-build/evidence/rv-08--background--default@mobile--after.json. 페르소나 배지 같은 짝 5.25:1 — 측정: design/04-build/evidence/rv-08--persona--default@mobile--after.json. 사용자 기준 4.5:1 이상",
+      "suggestion": "해결됨",
+      "owner": "rules-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-09",
+      "at": "hero.default",
+      "where": "주 행동 버튼 「출시 알림 받기」 (모든 brandSolid 버튼 공통)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "llm-inferred"
+      ],
+      "observation": "라운드 2 (설계 변경: SEED 예외 ③ 주 버튼 바탕 carrot-800): 버튼 바탕 rgb(185, 57, 1) · 흰 글자 대비(textOnSurface) 5.76:1 — 측정: design/04-build/evidence/rv-09--hero--default@mobile--after.json. 같은 파일의 5.25:1 은 버튼 면 ↔ 크림 바탕(pixelSurfaceOnBackdrop) 값이라 흰 글자 대비가 아니다 — build-log 의 「흰 글자 대비 5.25:1」 표기는 칸을 잘못 옮긴 것으로 보이며, 실측 두 값 모두 4.5:1 이상이라 판정은 같다. design-rules §3 표의 5.76:1 은 실측 흰 글자 대비와 일치한다",
+      "suggestion": "해결됨. build-log 의 대비 수치 설명만 바로잡기를 권한다(판정에는 영향 없음)",
+      "owner": "rules-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-10",
+      "at": "problem.default",
+      "where": "「그러면 이런 일이 생겨요」 아래 결과 칩 3개 (desktop · mobile)",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:A",
+        "ui-detail:H"
+      ],
+      "observation": "라운드 2: 칩 글자 16px · 흰 글자 · 바탕 rgba(255, 255, 255, 0.125) · 대비 11.68:1 — 측정: design/04-build/evidence/rv-04--problem--default@mobile--after.json. 캡처에서 흰 채움 알약이 아닌 어두운 면 위 반투명 묶음이라 버튼처럼 보이지 않는다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-11",
+      "at": "persona.default",
+      "where": "카드 아래 「자주 겪는 장면」 본문 (hero 버튼 아래 안내 · signup 안내 줄 · value 버튼 옆 안내 포함)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A",
+        "prd"
+      ],
+      "observation": "라운드 2: 13px 캡션은 그대로이고, design-rules §2 에 「캡션 t3(13px)은 보조 안내(버튼 아래 안내 · 페르소나 장면 · 메타)용으로 그대로 둔다 — 본문 최소 t5 와 별개 (사용자 결정 2026-11-05)」가 적혔다. 규칙이 명시해 사용자 결정으로 닫는다",
+      "suggestion": "해결됨 (규칙 결정 · G3 재승인 2026-11-05)",
+      "owner": "rules-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-12",
+      "at": "signup.form-invalid",
+      "where": "mobile 동의 줄 아래 (signup.default · 모든 form-* mobile 공통)",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "law:근접의 법칙"
+      ],
+      "observation": "라운드 2: 순서가 체크 줄 → 오류 안내 → 「자세히 보기」로 바뀌었고 「자세히 보기」 x 58 이 체크박스 글자 시작선에 맞는다 — 측정: design/04-build/evidence/rv-07--signup--default@mobile--after.json. form-invalid 캡처에서 오류 안내가 체크 줄 바로 아래 붙는다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-13",
+      "at": "hero.image-missing",
+      "where": "desktop · mobile 오른쪽(아래) 실사 카드 자리",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "writing:원칙5"
+      ],
+      "observation": "라운드 2 캡처: 안내가 폰 틀 안 한 벌(「앱 화면을 불러오지 못했어요 · 새로고침하면 다시 볼 수 있어요」)만 남았고, 점토 회색 원 · 빈 사진 칸 · 「화면은 예시예요」가 사라졌고, mobile 틀이 기울어지지 않는다. 남은 겹침은 rv-21 로 따로 올린다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-14",
+      "at": "solution.default",
+      "where": "mobile 2단계 · desktop 폰 오른쪽 위 튀어나온 카드",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:I",
+        "writing:원칙8"
+      ],
+      "observation": "라운드 2: 카드 문구 「가장 가까워요 꿈결국수 42m · 1번 방문」 — 측정: design/04-build/evidence/rv-01--solution--default@desktop--after.json. mobile · desktop · image-missing 캡처 모두 폰 목록의 「1번 방문」과 같다",
+      "suggestion": "해결됨",
+      "owner": "ux-writer",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-15",
+      "at": "signup.form-submitting",
+      "where": "desktop · mobile 이메일 칸",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:L",
+        "usability:반응성"
+      ],
+      "observation": "라운드 2: 이메일 칸에 입력값 「hello@example.com」이 들어 있고 칸이 비활성(글자 rgb(209, 211, 216)) — 측정: design/04-build/evidence/rv-15--signup--form-submitting@mobile--audit.json. 체크박스 · 칩과 같은 흐린 모양이라 무엇이 잠겼는지 한 가지로 읽힌다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-16",
+      "at": "signup.form-duplicate",
+      "where": "신청 버튼 위 노란 안내 (signup.form-error 빨간 안내 포함)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "observation": "라운드 2 (설계 변경: PageBanner): form-duplicate · form-error 안내가 모서리 둥근 PageBanner 로 바뀌어 카드 · 입력칸 · 버튼과 모서리가 맞는다 (desktop · mobile 캡처 4장)",
+      "suggestion": "해결됨",
+      "owner": "rules-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-17",
+      "at": "hero.default",
+      "where": "mobile 실사 카드 안 폰",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "ref:toss"
+      ],
+      "observation": "라운드 2 캡처: hero mobile 폰이 기울임 없이 똑바로 서 있어 background · solution mobile 폰과 같다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-18",
+      "at": "background.default",
+      "where": "desktop 왼쪽 알약 5개",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:근접의 법칙"
+      ],
+      "observation": "라운드 2 캡처: desktop 알약이 문구 길이에 맞는 내용 폭으로 줄었고 「기록 1개」 배지가 폰 상단 테두리에 걸쳐 있다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-19",
+      "at": "value.default",
+      "where": "desktop · mobile 가치 칸 설명",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "라운드 2: 「바로 알 / 수 있어요」 「보여줄 / 수 있어요」 꼬리 줄. 라운드 3 (text-wrap: balance): 가치 칸 설명 4개 모두 높이 44(2줄) · 16px — 측정: design/04-build/evidence/rv-19--value--default@mobile--audit.json (코드 해시 608838db…). 캡처: mobile 「다시 간 식당에서 지난번 / 메뉴를 바로 알 수 있어요」 「거기 어땠냐고 물으면 그 자리에서 / 기록을 보여줄 수 있어요」, desktop 1440 도 같은 줄 나눔 — 꼬리만 남는 줄 없음",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-20",
+      "at": "persona.default",
+      "where": "카드 「반복 방문형」 「탐색 기록형」 배지 (solution 튀어나온 카드 「가장 가까워요」 배지 포함)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A",
+        "prd"
+      ],
+      "observation": "라운드 3: design-rules §2 에 「배지 · 칩 · 라벨 배지 글자 13px(t3) 이상」 규칙이 들어갔다(status: confirmed). 페르소나 배지 「반복 방문형」 「탐색 기록형」 13px · 글자 rgb(185, 57, 1) · 대비 5.25:1 — 측정: design/04-build/evidence/rv-20--persona--default@mobile--audit.json / 솔루션 튀어나온 카드 「가장 가까워요」 13px · 5.25:1 — 측정: design/04-build/evidence/rv-20--solution--default@desktop--audit.json / 가치 전후 비교 회색 배지 13px · 6.01:1 — 측정: design/04-build/evidence/rv-19--value--default@mobile--audit.json / 문제 결과 칩은 16px · 11.68:1 로 그대로 — 측정: design/04-build/evidence/rv-20--problem--default@mobile--after.json (모두 코드 해시 608838db…)",
+      "suggestion": "해결됨 (design-rules §2 「배지 글자 크기」 규칙 승인 반영)",
+      "owner": "rules-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-21",
+      "at": "hero.image-missing",
+      "where": "mobile 대체 폰 틀 안 안내 · 왼쪽 아래 튀어나온 카드 (solution.image-missing mobile 안내 줄바꿈 포함)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "ui-detail:G"
+      ],
+      "observation": "라운드 2: 튀어나온 카드가 안내 「새로고침하면 다시 볼 수 있어요」 앞머리를 덮었다. 라운드 3: 카드 「지난 방문 기록」 좌표 (20, 836.8) 158.2×68 · 안내 (185, 719.7) 132×32 — 카드 위쪽(836.8)이 안내 아래쪽(751.7)보다 85.1 아래라 겹침 없음 — 측정: design/04-build/evidence/rv-21--hero--image-missing@mobile--audit.json (코드 해시 608838db…). 캡처에서 카드가 실사 카드 틀 아래 바깥에 놓이고 안내는 「새로고침하면 / 다시 볼 수 있어요」 두 줄. solution.image-missing mobile 세 칸도 「단계 설명은 그대로 / 볼 수 있어요」로 꼬리 줄이 없다. 참고: build-log 의 카드 y 868.8 은 이번 측정값 836.8 과 다르다(판정 영향 없음)",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-22",
+      "at": "footer.default",
+      "where": "mobile 푸터 「문의」 옆 이메일 링크 · signup 「나와 가까운 쪽이 있다면」 유형 칩 2개 (모든 signup 상태 공통)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "law:피츠의 법칙",
+        "usability:행동유도성",
+        "prd"
+      ],
+      "observation": "라운드 2: 푸터 이메일 링크 134.9×19 · 유형 칩 95.9×40. 라운드 3: 이메일 링크 134.9×44(mobile · desktop) — 측정: design/04-build/evidence/rv-22-sweep--footer--default@mobile--after.json · rv-22-sweep--footer--default@desktop--after.json / 유형 칩 2개 95.9×44 — 측정: design/04-build/evidence/rv-22-sweep--signup--default@mobile--after.json · rv-22-sweep--signup--default@desktop--after.json / 로고 링크 88.7×44 — 측정: design/04-build/evidence/rv-22-sweep--nav-mobile--default--after.json · rv-22-sweep--nav--default--after.json. 전수 측정 31개 파일(코드 해시 608838db… = 캡처 해시)을 열어 a[href] · button · Chip · Checkbox · 입력 요소 중 너비 또는 높이 44 미만이 0개임을 확인했다. 캡처에서 이메일 링크 · 칩 글자 크기는 그대로다",
+      "suggestion": "해결됨",
+      "owner": "prototype-builder",
+      "status": "resolved"
+    },
+    {
+      "id": "rv-23",
+      "at": "persona.default",
+      "where": "desktop 1440 왼쪽 카드 소개 문단 (signup.default.privacy-dialog · footer.default.privacy-dialog desktop 본문 포함)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "observation": "캡처에서 마지막 낱말만 다음 줄로 넘어간다: persona desktop 「…주 5회 / 먹어요」, 개인정보 다이얼로그 desktop 「…출시 알림을 신청할 / 수 없습니다.」 · 「…보관하고, 이후 / 지체 없이 파기합니다.」. 단어 단위 줄바꿈이라 뜻은 읽히고 mobile 은 해당 없음 — 과업에 영향 없는 다듬기",
+      "suggestion": "rv-19 와 같은 방식으로 persona 소개 문단 · 다이얼로그 본문에 text-wrap: balance(또는 pretty)를 건다. 다음 작업 때 함께 반영하면 된다(이번 판정을 막지 않음)",
+      "owner": "prototype-builder",
+      "status": "open"
+    }
+  ],
+  "verdict": "PASS",
+  "notes": "라운드 3 (마지막 라운드). 캡처 해시 = 현재 해시(sha256:608838db3b02…, code-hash 재계산 일치). index.json 화면×필수 상태 19칸 + 겹침 화면 4종(크기별 7장) = 23키가 라운드 2 와 같고, 41장 모두 직접 열었다. 라운드 2 open 4건(rv-19 · rv-20 · rv-21 · rv-22) 모두 해결. 새 지적 rv-23(Minor, desktop 꼬리 줄 — persona 소개 · 개인정보 다이얼로그 본문)은 판정을 막지 않는다. 미해결 Critical 0 · Major 0 · Minor 1. 증거 메모: build-log 가 든 rv-19 · rv-20 · rv-21 · rv-22 after 파일 일부는 이전 코드 해시(d70fa371… · 7d47cb2c…)에서 잰 것이라, 이번 검수에서 현재 코드(608838db…)로 rv-19(value mobile) · rv-20(persona mobile · solution desktop) · rv-21(hero.image-missing mobile)을 measure --phase audit 로 다시 쟀고 값은 build-log 와 같았다(단 rv-21 카드 y 는 build-log 868.8 ↔ 실측 836.8 — 겹침 없음이라 판정 같음). rv-22 는 현재 해시 전수 측정(rv-22-sweep-- 31파일)으로 판정했다. 사용자 기준 대조: 모바일 첫 화면 주 CTA 통과 · 누르는 영역 44×44 전수 통과 · 대비 4.5:1 통과(배지 5.25 · 회색 배지 6.01 · 주 버튼 흰 글자 5.76 · 어두운 면 칩 11.68). 전체 페이지 캡처라 겹침 화면 딤이 844 · 900 밖 아래쪽을 덮지 않은 띠와 nav-mobile.scrolled 하단 고정 버튼이 캡처 중간에 찍힌 모습은 캡처 방식 탓으로 보고 화면 문제로 보지 않았다. 방향(A 점토 무대)은 막히지 않았다."
+}

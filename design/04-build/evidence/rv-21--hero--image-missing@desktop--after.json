@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-21",
+  "phase": "after",
+  "screen": "hero",
+  "state": "image-missing",
+  "overlay": null,
+  "url": "/hero?state=image-missing",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:25.764Z",
+  "screenshot": "design/04-build/evidence/rv-21--hero--image-missing@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".hero__popout",
+      "index": 0,
+      "tag": "div.popout.hero__popout",
+      "text": "지난 방문 기록 8월 20일 · 들기름막국수",
+      "disabled": false,
+      "rect": {
+        "x": 780.9,
+        "y": 609,
+        "width": 158.2,
+        "height": 68
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 786.9,
+            "y": 643
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 776.9,
+            "y": 643
+          },
+          "rgb": "rgb(246, 233, 227)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.19
+      }
+    },
+    {
+      "selector": ".phone3d__missing-desc",
+      "index": 0,
+      "tag": "span.phone3d__missing-desc",
+      "text": "새로고침하면 다시 볼 수 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 1064,
+        "y": 612.5,
+        "width": 171.4,
+        "height": 16
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.phone3d__missing-desc",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(243, 244, 245)",
+        "from": "div.phone3d__missing"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1070,
+            "y": 620.5
+          },
+          "rgb": "rgb(243, 244, 245)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1060,
+            "y": 620.5
+          },
+          "rgb": "rgb(243, 244, 245)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.01,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

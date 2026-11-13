@@ -1,0 +1,380 @@
+{
+  "tool": "measure",
+  "tag": "rv-22-sweep",
+  "phase": "after",
+  "screen": "nav",
+  "state": "default",
+  "overlay": null,
+  "url": "/nav?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "measuredAt": "2026-11-04T23:54:48.381Z",
+  "screenshot": "design/04-build/evidence/rv-22-sweep--nav--default--after.png",
+  "elements": [
+    {
+      "selector": "a[href]:visible",
+      "index": 0,
+      "tag": "a.logo",
+      "text": "먹었지",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 14,
+        "width": 88.7,
+        "height": 44
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t6StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 36
+          },
+          "rgb": "rgb(252, 242, 235)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.01
+      }
+    },
+    {
+      "selector": "a[href]:visible",
+      "index": 1,
+      "tag": "a.nav__anchor",
+      "text": "시작한 이유",
+      "disabled": false,
+      "rect": {
+        "x": 805.4,
+        "y": 14,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 811.4,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 801.4,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "a[href]:visible",
+      "index": 2,
+      "tag": "a.nav__anchor",
+      "text": "누구 얘기",
+      "disabled": false,
+      "rect": {
+        "x": 905.3,
+        "y": 14,
+        "width": 83.8,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 911.3,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 901.3,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "a[href]:visible",
+      "index": 3,
+      "tag": "a.nav__anchor",
+      "text": "문제",
+      "disabled": false,
+      "rect": {
+        "x": 993.2,
+        "y": 14,
+        "width": 56.2,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 999.2,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 989.2,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "a[href]:visible",
+      "index": 4,
+      "tag": "a.nav__anchor",
+      "text": "해결 방법",
+      "disabled": false,
+      "rect": {
+        "x": 1053.4,
+        "y": 14,
+        "width": 83.8,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1059.4,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1049.4,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "a[href]:visible",
+      "index": 5,
+      "tag": "a.nav__anchor",
+      "text": "남는 것",
+      "disabled": false,
+      "rect": {
+        "x": 1141.2,
+        "y": 14,
+        "width": 71.7,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1147.2,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1137.2,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "button:visible",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralWeak",
+      "text": "출시 알림 받기",
+      "disabled": false,
+      "rect": {
+        "x": 1252.9,
+        "y": 14,
+        "width": 107.1,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralWeak",
+      "backgroundColor": "rgb(243, 244, 245)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1258.9,
+            "y": 36
+          },
+          "rgb": "rgb(243, 244, 245)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1248.9,
+            "y": 36
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 15.49,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "button:visible",
+      "index": 1,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "출시 알림 받기",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 560,
+        "width": 141.7,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(185, 57, 1)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(185, 57, 1)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 586
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 586
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 5.76,
+        "pixelSurfaceOnBackdrop": 5.25
+      }
+    }
+  ]
+}

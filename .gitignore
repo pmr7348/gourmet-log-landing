@@ -1,0 +1,16 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# GitHub 업로드 제외 (2026-11-14 사용자 결정: 코드 + 설계 문서만)
+.vercel
+.env*
+design/01-research/raw/
+design/01-research/inbox/
+design/assets-src/
+design/04-build/captures/**/*.png
+design/04-build/evidence/**/*.png
+design/04-build/evidence/**/*.jpg
+design/04-build/evidence/**/*.webm
+design/05-review/preview/**/*.png

@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-22",
+  "phase": "after",
+  "screen": "signup",
+  "state": "default",
+  "overlay": null,
+  "url": "/signup?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:15.892Z",
+  "screenshot": "design/04-build/evidence/rv-22--signup--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".signup-form__chips .seed-chip__root",
+      "index": 0,
+      "tag": "button.seed-chip__root.seed-chip__root--variant_outlineWeak",
+      "text": "반복 방문형",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 460,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-chip__label.seed-chip__label--variant_outlineWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".signup-form__chips .seed-chip__root",
+      "index": 1,
+      "tag": "button.seed-chip__root.seed-chip__root--variant_outlineWeak",
+      "text": "탐색 기록형",
+      "disabled": false,
+      "rect": {
+        "x": 887.9,
+        "y": 460,
+        "width": 95.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-chip__label.seed-chip__label--variant_outlineWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 893.9,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 883.9,
+            "y": 482
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

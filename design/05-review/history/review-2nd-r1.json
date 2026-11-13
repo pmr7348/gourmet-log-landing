@@ -1,0 +1,378 @@
+{
+  "round": 1,
+  "reviewedAt": "2026-11-06",
+  "cycle": "2차 리디자인 (1차 랜딩 review 라운드 3 PASS 는 history/review-1st-r3.json 으로 보관)",
+  "captureHash": "sha256:41778e4f13dc69c7de712868755994587c97695f3cbe12aea17c114b92699657",
+  "currentHash": "sha256:41778e4f13dc69c7de712868755994587c97695f3cbe12aea17c114b92699657",
+  "viewports": {
+    "desktop": { "width": 1440, "height": 900 },
+    "mobile": { "width": 390, "height": 844 }
+  },
+  "reviewed": [
+    "nav.default",
+    "nav.scrolled",
+    "nav.scrolled-dark",
+    "nav-mobile.default",
+    "nav-mobile.default.mobile-menu",
+    "nav-mobile.scrolled",
+    "nav-mobile.scrolled-dark",
+    "hero.default",
+    "hero.image-missing",
+    "hero-alert.default",
+    "hero-alert.image-missing",
+    "background.default",
+    "persona.default",
+    "problem-gap.default",
+    "problem-effects.default",
+    "solution-steps.default",
+    "solution-steps.image-missing",
+    "solution-principles.default",
+    "solution-records.default",
+    "solution-records.image-missing",
+    "value-compare.default",
+    "value-gains.default",
+    "closing.default",
+    "closing.image-missing",
+    "signup.default",
+    "signup.default.app-pending-dialog",
+    "signup.default.privacy-dialog",
+    "signup.form-invalid",
+    "signup.form-submitting",
+    "signup.form-success",
+    "signup.form-duplicate",
+    "signup.form-error",
+    "footer.default",
+    "footer.default.privacy-dialog"
+  ],
+  "scores": {
+    "hierarchy": {
+      "score": 3,
+      "evidence": [
+        { "at": "solution-steps.default", "where": "desktop 실제 스크롤(고정 장면) · 오른쪽 3D 폰", "observation": "세 단계 모두 폰 화면 위쪽 약 1/5 이 새까만 띠라 꺼진 화면처럼 먼저 눈에 들어오고, 앱 화면은 그 아래에서 시작한다. 장면의 주인공(바뀌는 앱 화면)보다 결함이 먼저 보인다 (rv-02)" },
+        { "at": "hero-alert.default", "where": "desktop 왼쪽 「알림이 오기 전」 실사 · mobile 첫 실사", "observation": "손에 든 폰 화면이 아무것도 없는 검정 사각형이라 '아직 안 그려진 자리'로 읽힌다. 전 → 후 비교의 '전'이 아무 말도 하지 않는다 (rv-09)" },
+        { "at": "hero.default", "where": "desktop 첫 화면 · 제목 아래 실사 카드 아래 줄", "observation": "제목 64px(1190.2 폭) → 실사 카드 → 보조 문장 · 주황 CTA 141.7×52 가 y 751.6 에 놓여 첫 화면(900) 안. 제목 우세는 design-rules 예외 ①(확정)대로라 지적하지 않음 — 측정: design/04-build/evidence/rv-01--hero--default@desktop--audit.json" },
+        { "at": "closing.default", "where": "desktop · 밤 지도 아래 가운데", "observation": "4줄 문장 → 주황 CTA → 안내 줄 순서가 또렷하고, 메모 카드 4장과 핀은 문장 자리 밖에 있다. 좋은 장면" }
+      ]
+    },
+    "readability": {
+      "score": 3,
+      "evidence": [
+        { "at": "problem-gap.default", "where": "mobile 1개월 두 번째 카드 · 1주 카드", "observation": "입력 칸 라벨과 값 자리가 겹쳐 「식당 이름직접 입력」 「메뉴__직접 입력」처럼 글자가 붙거나 겹친다 (rv-06)" },
+        { "at": "hero.image-missing", "where": "mobile 사진 대체 카드 아랫단 제목 2줄", "observation": "흰 제목 바로 옆 픽셀 바탕이 rgb(162, 162, 163) 회색이라 제목이 흐리게 묻힌다 — 측정: design/04-build/evidence/rv-11--hero--image-missing@mobile--audit.json (rv-11)" },
+        { "at": "solution-steps.default", "where": "desktop 실제 스크롤 · 3단계 폰 화면 「근처에서 가본 곳」 목록", "observation": "폰 화면 글자가 번지고 크게 기울어 식당 이름 · 거리 숫자를 읽기 어렵다 (rv-02)" }
+      ]
+    },
+    "density": {
+      "score": 4,
+      "evidence": [
+        { "at": "solution-steps.default", "where": "desktop 3단계 폰 아래 1/3 · mobile 3단계 앱 화면 카드", "observation": "「근처에서 가본 곳」 목록이 6줄에서 끝나 폰 화면 아래가 비어 있다 (pv-45 미해결 · rv-13)" },
+        { "at": "background.default", "where": "mobile 조각 카드 2열 격자 마지막 줄", "observation": "조각 5장이 2열이라 영수증 카드 한 장만 왼쪽에 남고 오른쪽이 빈다 (rv-10)" },
+        { "at": "signup.default", "where": "desktop · mobile 신청 카드 「자세히 보기」 위아래", "observation": "필수 동의 체크와 「자세히 보기」, 다음 체크 사이 간격이 커서 링크가 어느 항목 소속인지 흐리다 (rv-18)" }
+      ]
+    },
+    "consistency": {
+      "score": 3,
+      "evidence": [
+        { "at": "background.default", "where": "desktop 조각 카드 3 · 4 · 5번째", "observation": "지도 별표 조각 = solution-records 지도 카드와 같은 /assets/app/map.webp(핀 1·3·2·1 그대로), 영수증 조각 = solution-records 영수증 카드와 같은 /assets/app/receipt.webp(물냉면·편육·만두 46,000원 · 「읽은 값이 흐릿해요」 그대로), 인스타 저장 사진 = solution-records 장소 상세 사진과 같은 냉면·편육 접시. 6장면 떨어진 두 장면이 같은 그림을 다시 쓴다 (rv-05)" },
+        { "at": "value-compare.default", "where": "desktop 반복 방문형 후 타일", "observation": "「꿈결국수 · 지난번엔 들기름막국수를 드셨어요」 알림이 hero 캡션 · hero-alert · solution-principles · solution-steps 카드에 이어 다섯 번째로 같은 그림·문장으로 나온다 (rv-23)" }
+      ]
+    },
+    "usability": {
+      "score": 2,
+      "evidence": [
+        { "at": "problem-effects.default", "where": "실제 페이지(/) desktop 1440 · mobile 390 끝까지 휠 스크롤", "observation": "lazy 이미지가 끝까지 로드되지 않는다 — desktop 42장 중 16장(배경 조각 4 · persona 2 · problem-effects ②③ · solution-records 4 · value-compare 4), mobile 14장(problem-effects 3 · solution-steps 폰 3 · solution-records 4 · value-compare 4). 보조 자료 tablet-768 · laptop-1280 전체 캡처에서도 같은 자리가 회색 빈 상자. 정식 캡처는 정적 배치라 가려졌다 (rv-01)" },
+        { "at": "value-compare.default", "where": "desktop · mobile 「지금은」 사진 4장", "observation": "전 사진이 윤기 나는 음식 클로즈업(물냉면 · 군만두 · 육회 · 곰탕)이라 '고민 · 기억 못 함'이 아니라 '맛있는 음식'으로 읽힌다. flows.md 그림 기준(식탁 위 알림 없는 꺼진 폰)과 다르다 (rv-03)" },
+        { "at": "persona.default", "where": "desktop 반복 방문형 카드 사진", "observation": "세로 사진을 가로로 긴 카드에 잘라 넣어 뒤통수만 보이고 폰·그릇은 아랫변에 걸려 잘린다. 사원증 · 점심 식당이 보이지 않아 '누구인지'가 읽히지 않는다 (rv-04)" },
+        { "at": "solution-principles.default", "where": "desktop · mobile 세 번째 카드 안 흰 판", "observation": "「꿈결국수에서 먹은 메뉴 / 들기름막국수」가 두 번 반복되고 그 아래 감자전 · 지난 메뉴가 붙어 데이터가 중복된 것처럼 보인다 (rv-07)" }
+      ]
+    },
+    "writing": {
+      "score": 3,
+      "evidence": [
+        { "at": "problem-effects.default", "where": "② 실사 대체 텍스트", "observation": "alt 는 「예전에 갔던 식당 간판 앞에 다시 선 발」인데 사진은 식탁 위 국그릇이다. value-compare 전 사진 alt(「꺼져 있는 폰」)와 persona 반복 방문형 alt(「식당 앞 줄 · 사원증」)도 사진과 다르다 (rv-08)" },
+        { "at": "signup.form-success", "where": "desktop · mobile 성공 안내 상자", "observation": "「출시하면 이메일로 가장 먼저 알려줄게요  사용자 테스트도 함께 신청했어요.」 — 두 문장이 마침표 없이 빈칸 두 개로 붙는다 (rv-17)" },
+        { "at": "signup.form-error", "where": "신청 카드 오류 안내 · 다시 시도 버튼", "observation": "content.json 문구 그대로 · 이유와 다음 행동(입력 유지 · 다시 시도)이 함께 있다" }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "rv-01",
+      "at": "problem-effects.default",
+      "where": "실제 페이지(/) 전체 — desktop 1440×900 · mobile 390×844 (정적 캡처 밖)",
+      "dimension": "usability",
+      "severity": "Critical",
+      "tags": ["pyramid-2", "prd", "usability:정확성"],
+      "observation": "끝까지 휠 스크롤(600px 간격 · 300px/0.5초 느린 스크롤 둘 다)해도 loading=lazy 이미지가 로드되지 않는다. desktop 42장 중 16장: background 조각 4(app-makguksu · app-naengmyeon · map · receipt — map · receipt 는 높이 3~4px 로 접힘) · persona 2 · problem-effects effect-2 · effect-3 · solution-records home · map · place · receipt(높이 0) · value-compare compare-1~4. mobile 14장: problem-effects effect-1~3 · solution-steps phone-step1~3 · solution-records 4 · value-compare 4. src 속성은 있으나 끝내 요청되지 않는다 — 고정(sticky/clip)·투명·가로 이동 컨테이너 안이거나 높이 0 이라 브라우저 lazy 판정에 걸리지 않는 것으로 보인다. 보조 자료 tablet-768 · laptop-1280 전체 캡처에서도 같은 자리가 회색 빈 상자. 사진이 장면의 주 소스인 장면 5곳이 실제 방문에서 비어 보인다",
+      "suggestion": "장면 이미지는 lazy 를 빼고(또는 장면 진입 전 IntersectionObserver 로 직접 src 주입 · decode) 미리 받는다. 높이 0/3px 로 접히는 이미지는 width/height(또는 aspect-ratio)로 자리를 먼저 잡는다. 고친 뒤 desktop 1440 · 1024 · mobile 390 · tablet 768 에서 휠 스크롤 후 document.images 미로드 0 을 build-log 에 남긴다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-02",
+      "at": "solution-steps.default",
+      "where": "desktop 실제 스크롤 고정 장면 · 오른쪽 3D 폰(three.js glb) · 1~3단계",
+      "dimension": "hierarchy",
+      "severity": "Major",
+      "tags": ["prd", "usability:이해가능성", "ui-detail:A"],
+      "observation": "직접 확인(진행 0.3 · 0.55 · 0.8 스크린샷): ① 세 단계 모두 화면 위쪽 약 1/5 이 새까만 띠(아일랜드 자리 UV 띠가 검정) — 꺼진 화면처럼 보이고 다이내믹 아일랜드도 안 보인다 ② 1단계 폰 오른쪽 측면이 흰 판지처럼 두껍게 보인다(금속에 환경 반사 없음) ③ 2단계 폰 왼쪽 측면 버튼이 몸체에서 떨어져 떠 있다 ④ 화면 글자가 번진다(3단계 「근처에서 가본 곳」 목록이 특히) ⑤ 단계 전환 중(0.55) 다음 단계 화면 · 카드(「꿈결국수 · 지난 방문」)가 반투명으로 겹쳐 두 화면이 동시에 보인다 ⑥ 기울기가 커서 화면 글자를 읽기 어렵다. 코디네이터 보고(사용자 지적): 튀어나온 카드가 화면 왼쪽 끝에서 잘림(「월 20일」) · 2단계에 내용 없는 주황 테두리 카드가 걸침 · 폰 아랫모서리 회색 쐐기 깨짐 — 이번 세 프레임에서는 카드 잘림 · 빈 주황 카드를 보지 못했으니 수정 뒤 같은 구간을 다시 본다. 좋은 점: 1단계 사진 9장 중 3장 체크 격자로 '사진 고르기'가 읽힌다(pv-18 해소)",
+      "suggestion": "화면 텍스처: 아일랜드 띠까지 앱 배경색 + 상태바로 채우고 colorSpace=SRGB · anisotropy 최대 · 텍스처 해상도 2배. 재질: PMREM + RoomEnvironment 환경맵으로 금속 측면 반사. 측면 버튼을 몸체에 붙이고 아랫모서리 메쉬 확인. 기울기(rotateY/X)를 줄여 화면 글자가 읽히게. 크로스페이드는 이전 화면이 사라진 뒤 다음 카드가 나오게 구간을 나눈다. 카드는 폰 밖 빈 자리 안에서 잘리지 않게(design-rules 5.8). 고친 뒤 진행값 0.3 · 0.55 · 0.8 프레임을 build-log 에 남긴다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-03",
+      "at": "value-compare.default",
+      "where": "desktop · mobile 「지금은」 사진 4장 · problem-effects ② 실사",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": ["prd", "usability:이해가능성", "pyramid-3"],
+      "observation": "flows.md 「장면 그림 기준」 — 그림만 보고 문장이 읽혀야 한다. value-compare 전 사진 4장은 윤기 나는 음식 클로즈업(물냉면 · 군만두 · 육회 · 곰탕)이라 '메뉴 고민이 그대로 · 기록을 뒤적여요'가 아니라 '맛있는 음식'을 말한다(그림 기준: 접시가 놓인 식탁 위 알림 없는 꺼진 폰). problem-effects ② 「별로였던 집에 또 가요 · 같은 간판 앞에 다시 서요」의 사진은 어두운 식탁 위 국그릇이다(순간 배정: 같은 간판 앞에 다시 선 발, 접시 없음) — 그림이 '별로였던 집 재방문'을 말하지 않는다. build-log 라운드 4 반송 ①②와 같은 문제",
+      "suggestion": "value-compare 전 사진을 그림 기준(식탁 위 꺼진 폰 · 사람마다 다른 가게 · 접시)으로, problem-effects ② 를 간판 앞 발로 새로 만들어 design-rules 7절 에셋 표를 갱신한다(생성은 코디네이터). 교체 뒤 alt 는 rv-08 로 맞춘다",
+      "owner": "rules-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-04",
+      "at": "persona.default",
+      "where": "desktop 두 카드 사진(가로로 긴 카드) · mobile 반복 방문형 사진",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": ["prd", "usability:이해가능성", "ui-detail:M"],
+      "observation": "세로 구도 사진을 가로로 긴 카드에 잘라 넣어 desktop 반복 방문형은 뒤통수만 보이고 폰은 아랫변에 걸려 잘린다(사용자 지적). 사진 내용도 소개 줄 장면(점심시간 식당 줄 · 사원증 멘 뒷모습)이 아니라 빈 카페 벽 앞 뒷모습이다. 가로 구도 사진이 준비됐다: design/assets-src/codex/persona-repeat-photo-wide.webp(사원증 멘 직장인이 점심 국수 앞에서 폰을 든 뒷모습) · persona-explore-photo-wide.webp(새 가게 앞 테라스에서 빙수를 가로로 찍는 손) — 둘 다 3:2 라 카드 비율에 맞춰 자리를 다시 잡아야 한다",
+      "suggestion": "두 카드 사진을 *-wide.webp 로 바꾸고(public 쪽 이름 규칙대로 복사), desktop 카드 비율을 사진에 가깝게 키우거나 object-position 으로 사람 · 폰 · 그릇이 모두 카드 안에 들게 한다(반복 방문형 ≈ 35% 55%, 탐색 기록형 ≈ 45% 55% 에서 시작해 확인). mobile 카드도 같은 사진. 반복 방문형 사진은 '식당 줄'이 아니라 '점심 식당 자리'라 alt 는 rv-08 로 맞춘다. 고친 뒤 desktop · mobile 사진 카드 캡처를 build-log 에",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-05",
+      "at": "background.default",
+      "where": "desktop · mobile 조각 카드(인스타 저장 · 지도 별표 · 영수증)",
+      "dimension": "consistency",
+      "severity": "Major",
+      "tags": ["prd", "usability:이해가능성"],
+      "observation": "background 조각과 solution-records 가 같은 그림을 다시 쓴다: 지도 별표 = /assets/app/map.webp(핀 1·3·2·1), 영수증 = /assets/app/receipt.webp(물냉면 · 편육 · 만두 46,000원 · 「읽은 값이 흐릿해요」 · X 표시까지 그대로), 인스타 저장 사진 = solution-records 장소 상세의 냉면·편육 접시. design-rules 7절 「같은 앱 캡처는 장면 사이에서 겹치지 않게」 · PRD 소스 다양 요구와 어긋나고, '흩어진 남의 앱 조각'(background)과 '우리 앱 화면'(records)이 같은 그림이라 둘의 대비가 사라진다. 또 지도 별표 조각은 별표가 아니라 번호 핀이라 '지도 별표'로 읽히지 않는다",
+      "suggestion": "background 조각은 '남의 앱 · 흩어진 저장'으로 다르게 그린다 — 지도 별표 = 별 아이콘이 찍힌 일반 지도 조각(코드 카드) · 영수증 = 종이 영수증 사진 또는 코드 카드(우리 앱 OCR 화면 아님) · 인스타 저장 = 저장 표시가 있는 게시물 틀 + records 와 다른 음식 사진. design-rules 7절 에셋 표를 고쳐 정한다",
+      "owner": "rules-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-06",
+      "at": "problem-gap.default",
+      "where": "mobile 1주 · 1개월 카드 입력 칸 · desktop 1일 더미 카드",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": ["ui-detail:B", "usability:이해가능성"],
+      "observation": "mobile 1개월 두 번째 카드에서 라벨과 빈 칸 안내가 겹쳐 「식당 이름직접 입력」으로 붙고, 「메뉴__직접 입력」처럼 라벨이 점선 위로 내려앉아 기준선이 어긋난다. 「식당 이름」 라벨 끝이 값 막대에 닿는다(1일 · 1주 첫 카드). desktop 1일 더미는 겹친 카드 사이로 「이름」 「뉴」 같은 잘린 라벨 조각이 보여 지저분하다. 장면 문장 '손으로 적는 수고'의 주인공인 입력 칸이 깨져 보인다",
+      "suggestion": "카드 안 라벨 열 폭을 고정(가장 긴 「식당 이름」 기준 + 간격)하고 값 막대 · 「직접 입력」은 그 오른쪽 열에서 시작, 라벨과 점선 기준선을 맞춘다. desktop 더미 뒤 카드는 라벨 줄을 감추거나 카드 윗부분(사진)만 보이게 겹친다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-07",
+      "at": "solution-principles.default",
+      "where": "desktop · mobile 카드 3장 안 흰 판 · 제목 아래 칩 줄",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": ["usability:이해가능성", "ui-detail:H", "writing:원칙8"],
+      "observation": "정적 배치(움직임 줄이기 · 캡처)에서 시작값과 끝값을 그냥 위아래로 쌓았다: 세 번째 카드는 「꿈결국수에서 먹은 메뉴 / 들기름막국수」가 두 번 나온 뒤 감자전 · 지난 메뉴가 붙어 데이터가 중복된 오류처럼 보이고, 첫 카드 「입력 칸 4개 / 입력 칸 0개」는 바뀜 표시 없이 라벨 · 값처럼 읽힌다. 제목 아래 칩 줄 「입력은 0에 가깝게 · 먼저 말을 걸어요 · 메뉴 단위로 기억해요」는 카드 제목과 같은 말을 한 번 더 보이고(H: 같은 정보 두 번), 바탕 없는 굵은 글자라 제목 기준선보다 안쪽에서 떠 있다",
+      "suggestion": "정적 배치에서 '전 → 후'를 보이려면 시작값을 취소선 · 흐림 + 화살표로 끝값 앞에 두고, 세 번째 카드는 끝 상태(제목 1번 + 들기름막국수 · 감자전 + 지난 메뉴 태그)만 그린다. 칩 줄은 빼거나 카드로 가는 다른 말(예: 숫자 1·2·3)로 바꾸고 제목 기준선에 맞춘다(design-rules 5.10 해석은 rules-builder 확인)",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-08",
+      "at": "problem-effects.default",
+      "where": "이미지 대체 텍스트 — problem-effects ② · value-compare 전 사진 4장 · persona 반복 방문형",
+      "dimension": "writing",
+      "severity": "Major",
+      "tags": ["writing:원칙8", "prd"],
+      "observation": "대체 텍스트가 실제 그림과 다르다: effect-2-alt 「예전에 갔던 식당 간판 앞에 다시 선 발」 ↔ 사진은 식탁 위 국그릇 · value-compare repeat/explore-before-alt 「접시가 놓인 식탁 위에 알림 없이 꺼져 있는 폰」 ↔ 사진은 폰 없는 음식 클로즈업 · persona repeat-alt 「점심시간 회사 근처 식당 앞 줄에서 사원증을 … 서 있는」 ↔ 지금 사진은 카페 벽 앞 뒷모습(교체할 wide 사진도 줄이 아니라 식당 자리). 화면 낭독기 사용자는 없는 그림을 듣는다",
+      "suggestion": "rv-03 · rv-04 의 사진 교체가 정해진 뒤 그 사진 내용대로 alt 를 다시 쓴다(교체하지 않는 사진은 지금 그림대로). 순간 배정 표와 달라지는 부분은 structure-builder 에 알린다",
+      "owner": "ux-writer",
+      "status": "open"
+    },
+    {
+      "id": "rv-09",
+      "at": "hero-alert.default",
+      "where": "desktop 왼쪽 「알림이 오기 전」 · mobile 첫 실사 카드 속 폰",
+      "dimension": "hierarchy",
+      "severity": "Major",
+      "tags": ["usability:이해가능성", "ui-detail:M", "prd"],
+      "observation": "'전' 상태의 폰 화면이 반사 · 시계 · 잠금화면 없는 순수 검정 사각형이라 합성이 빠진 자리로 읽힌다. 바로 옆 '후' 폰은 잠금화면 + 알림이 있어 대비는 되지만, '전'이 '식당 앞에 섰는데 아무것도 안 알려 줌'을 말하지 못한다. 후 폰 안 알림 썸네일 글자는 읽을 수 없는 크기(바깥 큰 알림 카드가 대신 읽힌다)",
+      "suggestion": "'전' 폰에 같은 잠금화면(시각 · 날짜 · 배경)만 알림 없이 합성한다. 그러면 전 → 후 차이가 '알림 한 장'으로 좁혀져 장면 문장이 그림으로 읽힌다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-10",
+      "at": "background.default",
+      "where": "desktop · mobile 조각 카드",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": ["ui-detail:M", "ui-detail:G", "usability:이해가능성"],
+      "observation": "카드 문자 조각의 앱 아이콘 자리가 빈 연회색 원이고 카드 아래 반이 비어 있다 · 영수증 조각 위쪽 글자가 반쯤 잘려 보인다 · mobile 2열 격자에서 영수증 카드 한 장만 왼쪽에 남는다 · mobile 「마음에 든 곳은 인스타 / 저장에」 끝 단어만 넘어간다",
+      "suggestion": "빈 원에 문자 앱 아이콘(코드) · 카드 높이를 내용에 맞춤 · 영수증 잘린 윗줄을 빼고 자르기 · mobile 마지막 카드는 2열 전체 폭 또는 가운데 · 캡션 폭/줄바꿈 조정",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-11",
+      "at": "hero.image-missing",
+      "where": "mobile 사진 대체 카드 아랫단 흰 제목 2줄",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": ["usability:이해가능성", "ui-detail:A", "pyramid-2"],
+      "observation": "사진이 없을 때 대체 면이 연회색 → 회색 그라데이션인데 흰 제목을 그대로 얹어 제목이 묻힌다. 흰 글자 rgb(255, 255, 255) 옆 픽셀 바탕 rgb(162, 162, 163) — 측정: design/04-build/evidence/rv-11--hero--image-missing@mobile--audit.json. 이 장면의 핵심 문장(헤드라인)이 이미지 실패 때 읽히지 않는다",
+      "suggestion": "대체 상태에서는 스크림을 static-black-alpha-700 끝까지 진하게 깔거나, 제목을 카드 밖(아래) 어두운 글자로 옮긴다. 고친 뒤 같은 선택자로 measure after",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-12",
+      "at": "problem-effects.default",
+      "where": "mobile ③ 실사 아랫단 제목 「누가 물어봐도 바로 꺼내지 못해요」",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": ["usability:이해가능성", "llm-inferred"],
+      "observation": "mobile 세로 자르기에서 ③ 제목 · 설명 두 줄이 밝은 폰 사진첩 화면 위에 겹쳐 글자 뒤가 얼룩덜룩하다(①② 는 어두운 바탕 위). 수치는 measure 가 글자 뒤 픽셀을 잡지 못해 적지 않음",
+      "suggestion": "mobile ③ 사진 object-position 을 올려 폰이 글자 위로 가게 하거나 스크림 높이를 키운다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-13",
+      "at": "solution-steps.default",
+      "where": "desktop 3단계 폰 · mobile 3단계 앱 화면 카드",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": ["ui-detail:M"],
+      "observation": "pv-45 미해결 — 「근처에서 가본 곳」 목록이 6줄에서 끝나 폰 화면 아래 약 1/3 이 비어 있다(정적 · 실제 스크롤 둘 다). build-log 반송: 캡처가 6줄뿐",
+      "suggestion": "더 긴 nearby 캡처(8~9줄)를 만들거나 3단계 화면을 지난 방문 상세로 바꾼다(design-rules 5.8 · 7절)",
+      "owner": "rules-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-14",
+      "at": "solution-steps.default",
+      "where": "desktop · mobile 장면 전체 세로 격자선",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": ["ui-detail:D", "llm-inferred"],
+      "observation": "격자선 6칸이 제목 「사진만 고르면, 나머지는 먹었지가 해요」와 단계 설명 글자 위를 그대로 지나간다(desktop x ≈ 콘텐츠 1/6 · 2/6 지점). 글자 뒤 세로선이 읽기를 끊는다",
+      "suggestion": "격자선을 글자 블록 뒤에서는 끊거나(글자 영역 배경) 문구 열 밖에만 둔다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-15",
+      "at": "solution-records.default",
+      "where": "desktop 장소 상세 설명 · 영수증 카드",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": ["ui-detail:G", "writing:원칙8"],
+      "observation": "「그 식당에서 먹은 메뉴를 한눈에 볼 / 수 있어요」 꼬리 줄바꿈. 영수증 카드는 「읽은 값이 흐릿해요 · 흐린 줄은 지울 수 있어요」 오류 안내 화면이라 캡션 「영수증에서 읽은 메뉴가 기록에 붙어요」(성공)와 말이 다르다",
+      "suggestion": "설명 폭 조정 또는 문구 단축(ux-writer). 영수증 카드는 흐림 경고 없는 정상 결과 화면(receipt-default 등)으로",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-16",
+      "at": "value-gains.default",
+      "where": "desktop 오른쪽 설명 열 · mobile 세 번째 줄 · 맨 위 소제목",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": ["ui-detail:G", "usability:이해가능성"],
+      "observation": "desktop 설명 4줄이 「바로 알 수 / 있어요」 「고르지 / 않게 돼요」 「보여줄 수 / 있어요」로 꼬리만 넘어간다(1차 rv-19 와 같은 증상). mobile 「기록을 보여줄 수 / 있어요」. 소제목 「쓰면 이런 게 남아요」는 그라데이션 중간톤 위 — 글자 rgba(255, 255, 255, 0.87) · 픽셀 바탕 rgb(89, 110, 140) — 측정: design/04-build/evidence/rv-16--value-gains--default@desktop--audit.json",
+      "suggestion": "설명 열 폭을 넓히거나 max-width 를 문장 길이에 맞추고 text-wrap: balance. 소제목은 남색이 충분히 짙어진 아래로 내리거나 그라데이션 시작을 앞당긴다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-17",
+      "at": "signup.form-success",
+      "where": "desktop · mobile 성공 안내 상자",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": ["writing:원칙7", "usability:이해가능성"],
+      "observation": "success-desc 와 success-desc-test 를 한 줄에 이어 붙여 「…알려줄게요  사용자 테스트도 함께 신청했어요.」 — 문장 사이 마침표 없이 빈칸 두 개, 앞 문장만 마침표가 없다",
+      "suggestion": "두 키를 줄을 나눠 보이거나(문단) 이어 붙일 때 문장부호 규칙을 ux-writer 와 맞춘다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-18",
+      "at": "signup.default",
+      "where": "desktop · mobile 신청 카드 동의 체크 아래 「자세히 보기」",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": ["law:근접의 법칙"],
+      "observation": "「자세히 보기」가 필수 동의 줄과 다음 선택 체크 사이 가운데쯤 홀로 떠 있어 어느 항목의 링크인지 흐리다(누르는 영역 44 확보 때문으로 보임)",
+      "suggestion": "링크 누르는 영역은 유지하되 시각 글자를 동의 줄에 바짝 붙이고(같은 줄 오른쪽 또는 바로 아래) 다음 체크와의 간격을 더 둔다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-19",
+      "at": "problem-gap.default",
+      "where": "mobile 세로 시간 축 끝 「기록이 여기서 멈춰요」",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": ["law:근접의 법칙", "usability:이해가능성"],
+      "observation": "mobile 에서 「기록이 여기서 멈춰요」가 6개월 빈 알림 상자 아래에 놓여 '6개월에서 멈춘다'로 읽힌다. 실제 뜻은 1개월 뒤로 기록이 끊김(desktop 은 1개월 → 6개월 점선 위라 맞게 읽힘)",
+      "suggestion": "mobile 은 1개월 카드 아래 · 6개월 눈금 위 점선 구간에 둔다(design-rules 5.8 의 '상자 아래' 위치를 rules-builder 가 고침)",
+      "owner": "rules-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-20",
+      "at": "hero-alert.image-missing",
+      "where": "mobile 「알림이 온 뒤」 대체 카드",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": ["ui-detail:B", "usability:이해가능성"],
+      "observation": "대체 문구 「사진을 불러오지 못했어요」가 「2번째 / 3번째」 카드 바로 오른쪽 아래에 닿아 겹쳐 보인다. 정적 배치의 「2번째 / 3번째」는 바뀜 표시 없이 위아래로 쌓여 '2번째'가 라벨처럼 읽힌다",
+      "suggestion": "대체 문구를 카드 아래 빈 자리 가운데로 · 2번째는 취소선/흐림 + 화살표로 3번째 앞에",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-21",
+      "at": "nav-mobile.default.mobile-menu",
+      "where": "mobile 메뉴 시트 열림 · 상단 바 「출시 알림 받기」",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": ["law:폰 레스토르프 효과"],
+      "observation": "시트가 열려도 상단 바의 「출시 알림 받기」 버튼만 딤 위에 밝게 남아, 시트 맨 아래 주황 「출시 알림 받기」와 같은 행동이 두 곳에서 강조된다",
+      "suggestion": "시트가 열려 있는 동안 상단 바도 딤 아래로 두거나 상단 버튼을 숨긴다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-22",
+      "at": "solution-steps.image-missing",
+      "where": "desktop · mobile 앱 화면 대체 패널",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": ["usability:이해가능성", "llm-inferred"],
+      "observation": "대체 패널 면이 장면 바탕과 거의 같은 연회색이라 패널 경계가 거의 보이지 않고 「앱 화면을 불러오지 못했어요」만 떠 있다(hero · hero-alert 대체는 면이 보임)",
+      "suggestion": "대체 면을 한 단계 진한 회색 또는 점선 테두리로 자리를 보인다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-23",
+      "at": "value-compare.default",
+      "where": "desktop · mobile 반복 방문형 후 알림 타일",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": ["law:폰 레스토르프 효과", "llm-inferred"],
+      "observation": "「꿈결국수 · 지난번엔 들기름막국수를 드셨어요」가 hero 캡션 · hero-alert 알림 · solution-principles 2번 카드 · solution-steps 3단계 카드에 이어 다섯 번째로 같은 알림 모양 · 같은 문장으로 나와, 결과 장면에서 새로 보여 주는 것이 없다",
+      "suggestion": "value-compare 후 타일은 '고민이 줄어든 결과'(예: 메뉴판 앞에서 지난 메뉴 2개 비교 · 별로였던 메뉴 표시)처럼 다른 순간을 보이게 rules-builder 가 타일 내용을 다시 정한다",
+      "owner": "rules-builder",
+      "status": "open"
+    }
+  ],
+  "verdict": "FAIL",
+  "notes": "2차 리디자인 첫 검수. 1차 review.json(라운드 3 PASS)은 history/review-1st-r3.json, 1차 fix-list 는 history/fix-list-1st-r2.md 로 보관. 캡처 61장(겹침 7) 모두 열어 봄 · 해시 일치. 정식 캡처 밖에서 확인한 것: (1) 이미지 미로드 — 코디네이터 스크립트와 별도 탐침(scratchpad audit-img.mjs)으로 desktop 1440 · mobile 390 재현(rv-01) (2) solution-steps 3D 폰 — desktop 실제 스크롤 진행 0.3 · 0.55 · 0.8 스크린샷(scratchpad/audit/live-solution-*.png)으로 rv-02 확인 (3) 반응형 보조 자료 tablet-768 · laptop-1280 전체 캡처: 가로 넘침은 보이지 않고, 768 은 1단 모바일 배치(design-rules 1024 전환 그대로)라 그 자체는 지적하지 않음 — 빈 상자는 rv-01 과 같은 원인. laptop-1024 · desktop-1920 은 세로 길이가 커서 이번에 자세히 보지 못했다(1024 히어로 제목 줄 수 · 1920 여백은 다음 라운드에 measure 로 확인). 수정 3라운드 중 1. fix-list 는 Critical 1 + 사용자 직접 지적 Major 2(rv-02 · rv-04)만 넣었다. rv-03 · rv-05 · rv-13 · rv-19 · rv-23 은 에셋 · 규칙(design-rules 7절) 변경이라 rules-builder + 코디네이터 에셋 생성이 필요하다 — 설계 파일 변경이므로 사용자 재승인 대상. 방향 자체는 맞다(closing · hero · problem-gap desktop · hero-alert 후 화면은 그림이 문장을 말한다)고 보아 P3 되돌림은 제안하지 않는다."
+}

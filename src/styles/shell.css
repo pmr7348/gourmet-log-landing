@@ -1,0 +1,495 @@
+/* 내비 · 하단 고정 버튼 · 진행 눈금 · 신청 폼 · 푸터 (L-00 · L-07 · L-08). 값은 SEED 토큰만 */
+
+/* ── 내비 ── 어두운 장면에서는 헤더에 data-seed-color-mode="dark-only" 가 걸려 같은 토큰이 다크 값으로 뒤집힌다 */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--seed-dimension-x14);
+  color: var(--seed-color-fg-neutral);
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--seed-duration-d4) var(--seed-timing-function-enter),
+    border-color var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+
+.nav[data-scrolled] {
+  background: color-mix(in srgb, var(--seed-color-bg-layer-default) 88%, transparent);
+  border-bottom-color: var(--seed-color-stroke-neutral-muted);
+  backdrop-filter: blur(var(--seed-dimension-x4)) saturate(1.4);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    height: var(--seed-dimension-x16);
+  }
+}
+
+.nav__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x6);
+  height: 100%;
+}
+
+.nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--seed-dimension-x1);
+  margin-left: auto;
+}
+
+@media (min-width: 1024px) {
+  .nav__links {
+    display: flex;
+  }
+}
+
+.nav__anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  padding-inline: var(--seed-dimension-x4);
+  border-radius: var(--seed-radius-full);
+  color: var(--seed-color-fg-neutral-muted);
+  text-decoration: none;
+  transition:
+    background var(--seed-duration-d4) var(--seed-timing-function-enter),
+    color var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+
+.nav__anchor:hover {
+  color: var(--seed-color-fg-neutral);
+}
+
+.nav__anchor[data-active] {
+  background: var(--seed-color-bg-neutral-weak);
+  color: var(--seed-color-fg-neutral);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1);
+}
+
+[class].nav__signup,
+[class].nav__menu {
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+}
+
+/* 어두운 장면 · 사진 위에서는 내비 뒤에 위에서 아래로 사라지는 어두운 띠를 깔아 로고 · 앵커 글자가 밝은 사진 위에서도 읽히게 한다 */
+.nav[data-tone="dark"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--seed-dimension-x6)) 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--seed-color-palette-static-black-alpha-700), transparent);
+}
+
+.nav[data-tone="dark"][data-scrolled]::before {
+  display: none;
+}
+
+.nav[data-tone="dark"] .logo,
+.nav[data-tone="dark"] .nav__anchor:not([data-active]) {
+  color: var(--seed-color-palette-static-white);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2_5);
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--seed-radius-r2);
+}
+
+.logo:focus-visible {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-bg-brand-solid);
+  outline-offset: var(--seed-dimension-x0_5);
+}
+
+.logo__mark {
+  width: var(--seed-dimension-x8);
+  height: var(--seed-dimension-x8);
+  border-radius: var(--seed-radius-r2_5);
+}
+
+/* 모바일 하단 고정 신청 버튼 (<1024 · 태블릿 포함) — hero CTA 가 화면 밖일 때 나타나고 closing CTA · 폼이 보이면 숨는다 */
+.bottom-cta {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 60;
+  display: flex;
+  padding: var(--seed-dimension-x6) var(--seed-dimension-x5) calc(var(--seed-dimension-x3) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--seed-color-bg-layer-default) 52%, transparent);
+  transition:
+    transform var(--seed-duration-d6) var(--seed-timing-function-enter),
+    opacity var(--seed-duration-d6) var(--seed-timing-function-enter);
+}
+
+.bottom-cta[data-on="0"] {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[class].bottom-cta__button {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .bottom-cta {
+    display: none;
+  }
+}
+
+.mobile-menu__list {
+  display: grid;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--seed-dimension-x12);
+  text-decoration: none;
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+.mobile-menu__signup {
+  width: 100%;
+}
+
+[class].seed-bottom-sheet__closeButton {
+  top: var(--seed-dimension-x3);
+  right: var(--seed-dimension-x3);
+  width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+}
+
+[class].seed-bottom-sheet__closeButton::after {
+  inset: 0;
+}
+
+/* ── 고정 장면 진행 눈금 (PC 만 · 비조작 · 테두리 · 그림자 · 눌림 없음) ── */
+.ruler {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ruler {
+    position: absolute;
+    z-index: 40;
+    left: var(--seed-dimension-x3);
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--seed-dimension-x2);
+    pointer-events: none;
+    color: var(--seed-color-fg-neutral);
+  }
+
+  .ruler__tick {
+    position: relative;
+    display: block;
+    width: var(--seed-dimension-x2);
+    height: var(--seed-dimension-x0_5);
+    transition: width var(--seed-duration-d5) var(--seed-timing-function-enter);
+  }
+
+  .ruler__tick::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--seed-radius-full);
+    background: currentColor;
+    opacity: 0.32;
+  }
+
+  .ruler__tick[data-past]::before {
+    opacity: 0.64;
+  }
+
+  .ruler__tick[data-on] {
+    width: var(--seed-dimension-x5);
+  }
+
+  .ruler__tick b {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--seed-radius-full);
+    background: currentColor;
+    transform-origin: left;
+  }
+}
+
+/* ── L-07 신청 폼 — closing 남색 밤에서 이어지는 같은 남색 그라데이션(다크 값 blue-100 → blue-200) ── */
+.signup {
+  background: linear-gradient(180deg, var(--seed-color-palette-blue-100) 0%, var(--seed-color-palette-blue-200) 100%);
+  padding-block: var(--seed-dimension-x16);
+}
+
+@media (min-width: 1024px) {
+  .signup {
+    padding-block: calc(var(--seed-dimension-x16) * 1.5);
+  }
+}
+
+.signup__grid {
+  display: grid;
+  gap: var(--seed-dimension-x8);
+}
+
+@media (min-width: 1024px) {
+  .signup__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--seed-dimension-x16);
+    align-items: center;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+[class].signup__lead {
+  margin-top: var(--seed-dimension-x4);
+  text-wrap: balance;
+  word-break: keep-all;
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.signup__card {
+  padding: var(--seed-dimension-x6);
+  border-radius: var(--seed-radius-r6);
+  background: var(--seed-color-bg-layer-default);
+  color: var(--seed-color-fg-neutral);
+  box-shadow: var(--seed-shadow-s3);
+}
+
+@media (min-width: 768px) {
+  .signup__card {
+    padding: var(--seed-dimension-x8);
+  }
+}
+
+.signup-form {
+  display: grid;
+  gap: var(--seed-dimension-x5);
+}
+
+.signup-form__consent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--seed-dimension-x1);
+}
+
+[class].signup-form__detail {
+  margin-left: calc(var(--seed-dimension-x7) - var(--seed-dimension-x3_5));
+  /* 누르는 영역(44)은 그대로 두고 글자만 동의 줄에 바짝 붙인다 — 위로 당긴 만큼 아래 간격을 더 둔다 (rv-18) */
+  margin-top: calc(-1 * var(--seed-dimension-x3));
+  margin-bottom: calc(-1 * var(--seed-dimension-x3));
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+}
+
+[class].signup-form__consent .seed-checkbox__root,
+[class].signup-form__test .seed-checkbox__root {
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  align-items: center;
+}
+
+.signup-form__test,
+.signup-form__persona {
+  display: grid;
+  gap: var(--seed-dimension-x2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.signup-form__legend {
+  padding: 0;
+  margin-bottom: var(--seed-dimension-x2);
+}
+
+.signup-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seed-dimension-x2);
+}
+
+.signup-form__chips [class].seed-chip__root {
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+}
+
+[class].signup-form__hint {
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.signup-form__submit {
+  width: 100%;
+}
+
+.signup-form__pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seed-dimension-x2);
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+[class].signup-form__banner {
+  border-radius: var(--seed-radius-r4);
+}
+
+.signup__app {
+  display: grid;
+  gap: var(--seed-dimension-x3);
+  margin-top: var(--seed-dimension-x6);
+  padding-top: var(--seed-dimension-x6);
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+[class].signup__app-lead {
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.signup__app > button {
+  width: 100%;
+}
+
+.signup-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--seed-dimension-x4);
+}
+
+.signup-success__callout {
+  width: 100%;
+}
+
+/* 성공 안내 두 문장은 줄을 나눠 보인다 (rv-17) */
+.signup-success__callout .signup-success__line {
+  display: block;
+}
+
+.signup-success__callout .signup-success__line + .signup-success__line {
+  margin-top: var(--seed-dimension-x2);
+}
+
+.app-pending__footer,
+.privacy .privacy__list {
+  display: grid;
+  gap: var(--seed-dimension-x2);
+}
+
+.app-pending__primary,
+.app-pending__secondary {
+  width: 100%;
+}
+
+.privacy__list {
+  gap: var(--seed-dimension-x4);
+}
+
+.privacy__row {
+  display: grid;
+  gap: var(--seed-dimension-x1);
+}
+
+[class].privacy__body {
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.spinner {
+  width: var(--seed-dimension-x5);
+  height: var(--seed-dimension-x5);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── L-08 푸터 — 신청 폼과 같은 남색 ── */
+.footer {
+  padding-block: var(--seed-dimension-x10);
+  background: var(--seed-color-palette-blue-200);
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--seed-dimension-x4);
+}
+
+.footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--seed-dimension-x2);
+}
+
+[class].footer__name {
+  color: var(--seed-color-fg-neutral);
+}
+
+[class].footer__tagline {
+  flex-basis: 100%;
+}
+
+.footer__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--seed-dimension-x2) var(--seed-dimension-x4);
+}
+
+[class].footer__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+}
+
+.footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+}
+
+[class].footer__privacy {
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+}
+
+@media (min-width: 1024px) {
+  .footer__inner {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  [class].footer__copy {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 메뉴 시트가 열려 있는 동안은 상단 바의 신청 버튼을 감춘다 — 시트 아래 신청 버튼과 같은 행동이 두 곳에서 강조되지 않게 (rv-21) */
+.nav--mobile[data-menu-open] .nav__signup {
+  visibility: hidden;
+}

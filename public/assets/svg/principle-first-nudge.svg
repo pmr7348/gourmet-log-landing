@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 먼저 말을 걸어요: 가게 지붕 + 위치 반경 + 알림 점 -->
+  <path d="M9 21l3-8h20l3 8"/>
+  <path d="M9 21c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4"/>
+  <path d="M11 25v14h22V25"/>
+  <path d="M19 39v-7h6v7"/>
+  <circle cx="37" cy="11" r="4.5" fill="currentColor" stroke="none"/>
+  <path d="M41.5 18.5a10 10 0 0 0 0-15" opacity=".55"/>
+</svg>

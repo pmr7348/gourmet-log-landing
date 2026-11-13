@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-22-sweep",
+  "phase": "after",
+  "screen": "signup",
+  "state": "form-success",
+  "overlay": null,
+  "url": "/signup?state=form-success",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "measuredAt": "2026-11-04T23:55:37.401Z",
+  "screenshot": "design/04-build/evidence/rv-22-sweep--signup--form-success@desktop--after.png",
+  "elements": [
+    {
+      "selector": "button:visible",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "앱 다운로드",
+      "disabled": false,
+      "rect": {
+        "x": 784,
+        "y": 411.4,
+        "width": 544,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 790,
+            "y": 437.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 780,
+            "y": 437.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

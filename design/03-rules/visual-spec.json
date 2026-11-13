@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "screens": {
+    "nav": {
+      "rulesApplied": [
+        "C",
+        "D",
+        "F",
+        "L"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "LogoLockup": {
+          "kind": "custom",
+          "spacing": {
+            "logo-to-text": {
+              "value": "--seed-dimension-x2_5",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "pc-06": {
+          "value": "본문 CTA(hero · closing)가 보이면 상단 버튼 = neutralWeak(보조). 보이지 않는 구간 = neutralSolid(그 화면의 유일한 신청 버튼). 어두운 장면 = 헤더에 SEED 다크 모드를 걸어 같은 neutralSolid 가 밝게 뒤집힘",
+          "source": "prd"
+        },
+        "pc-28": {
+          "value": "고정 장면 진행 눈금(SceneProgressRuler) — PC 만 · 비조작",
+          "source": "llm-inferred"
+        }
+      }
+    },
+    "nav-mobile": {
+      "rulesApplied": [
+        "C",
+        "F",
+        "L"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "LogoLockup": {
+          "kind": "custom"
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "pc-06": {
+          "value": "상단 신청 버튼 = neutralWeak 고정(보조). 하단 고정 버튼 = neutralSolid(어두운 면에서는 밝게 뒤집힘). hero · closing CTA 가 보이는 동안 하단 버튼 숨김",
+          "source": "prd"
+        },
+        "touch-bottom-cta": {
+          "value": "하단 고정 버튼(S·M): show zone(background · persona · problem-gap · problem-effects · solution-principles · value-compare · value-gains)에서만, 스크롤 ≥ 1.0×100svh 뒤. 나타남 translateY --seed-dimension-x6→0 + opacity · --seed-duration-d6 · --seed-timing-function-enter-expressive / 숨김 역방향 · --seed-timing-function-exit. 높이 --seed-dimension-x14 · S 폭 콘텐츠 · M 폭 calc(--seed-dimension-x16*6) 가운데 · 스크림 높이 --seed-dimension-x6 · 그림자 --seed-shadow-s3 · show zone 장면 아래 여백 ≥ calc(--seed-dimension-x14 + --seed-dimension-x6). 켜지면 상단 신청 버튼 숨김(opacity · translateY -x2 · d6) → 첫 화면 이후 보이는 신청 버튼 1개",
+          "source": "ui-detail:F"
+        },
+        "touch-press": {
+          "value": "누를 수 있는 요소 :active scale .97 + SEED pressed 색 · 들어감 --seed-duration-d3 · 나옴 --seed-duration-d6 · --seed-timing-function-easing · 눌림 영역 높이 ≥ --seed-dimension-x12",
+          "source": "ui-detail:H"
+        }
+      }
+    },
+    "signup": {
+      "rulesApplied": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "TextField": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Checkbox": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ResponsiveDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PageBanner": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "touch-motion": {
+          "value": "touch: M 폼 폭 calc(--seed-dimension-x16*8) 가운데 · 진입 폼 카드 올라옴 1회 · 포커스 테두리 색 전환 --seed-duration-d3",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "footer": {
+      "rulesApplied": [
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "touch-motion": {
+          "value": "touch: M 2단(로고 ║ 링크)",
+          "source": "llm-inferred"
+        }
+      }
+    },
+    "hero": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScenePhoto": {
+          "kind": "custom",
+          "spacing": {
+            "card-top": {
+              "value": "--seed-dimension-x10",
+              "source": "custom-spec"
+            },
+            "card-radius": {
+              "value": "--seed-radius-r6",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "MaskExpandScene": {
+          "kind": "custom",
+          "spacing": {
+            "card-to-fullbleed": {
+              "value": "--seed-radius-r6",
+              "source": "custom-spec"
+            }
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "what": "제목 64px(PC ≥1280) — SEED 최대 t14(48) 밖",
+          "reason": "5초 테스트 제목 위계(ref:toss · ui-detail:A). 1차 SEED 예외 ① 승인 · 2차 재승인 필요",
+          "needsUserConfirm": true
+        }
+      ],
+      "hierarchy": {
+        "1": {
+          "slot": "headline",
+          "value": "--seed-font-size-t14-static",
+          "source": "ui-detail:A"
+        },
+        "2": {
+          "slot": "sub",
+          "value": "--seed-font-size-t7-static",
+          "source": "ui-detail:A"
+        },
+        "3": {
+          "slot": "cta-note",
+          "value": "--seed-font-size-t3-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "mobile-order": {
+          "value": "사진 카드 최대 340px 위 → 제목은 카드 아랫단에 겹침(스크림) → 보조 → CTA(첫 화면 안). PRD 가정 로그 항목",
+          "source": "prd"
+        },
+        "primary-action": {
+          "value": "CTA brandSolid 하나 · 상단 버튼은 보조 모양",
+          "source": "ui-detail:F"
+        },
+        "touch-motion": {
+          "value": "touch: 진입 reveal: 윗변 88% 선 · opacity .16→1 · blur --seed-dimension-x2→0 · translateY --seed-dimension-x4→0 · --seed-duration-d6 · --seed-timing-function-enter-expressive · 시차 calc(--seed-duration-d3*0.5) 순서 라벨→제목→부제→CTA · 스크롤 스크럽(카드 윗변 0%→-60%) 카드 scale 1→0.94 · translateY 0→--seed-dimension-x6 · 사진 translateY 0→--seed-dimension-x4 · 보간 ≤ 0.3s",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "hero-alert": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ScenePhoto": {
+          "kind": "custom"
+        },
+        "AppCard": {
+          "kind": "custom",
+          "spacing": {
+            "card-radius": {
+              "value": "--seed-radius-r4",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "ValueCounterCard": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "hierarchy": {
+        "1": {
+          "slot": "title",
+          "value": "--seed-font-size-t12-static",
+          "source": "ui-detail:A"
+        },
+        "2": {
+          "slot": "desc",
+          "value": "--seed-font-size-t6-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "primary-action": {
+          "value": "주 행동 없음(none) — 신청 버튼은 고정 내비 버튼 하나",
+          "source": "prd"
+        },
+        "alert-sentence": {
+          "value": "잠금 화면 큰 알림 카드(app-capture/notify.webp · 같은 파일 이름으로 다시 찍음) 문장 = 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」(pc-42 · 2026-11-12 사용자 결정). 첫 줄 = 방문 횟수 + 가게 이름, 둘째 줄 = 지난 메뉴 + 그때 남긴 평가. 폰 속 글자와 content.json 알림 키(notify-place · notify-body · 방문 횟수 3번째)와 같은 값이어야 한다. 앱은 현재 알림에 평가를 보여 주지 않음 — 사용자가 앱에서 검토 중(앱 출시 뒤 기능으로 보여 주는 장면이라 「앱에서 만나요」 시점 유지)",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: sticky 1.2화면(100svh) · p0~.3 사진 scale 1→1.06 · .25~.55 알림 카드 translateY -x8→0 + opacity(--seed-dimension-x8) · 횟수 롤링 ≤600ms 1회 · .55~1 문장 reveal: 윗변 88% 선 · opacity .16→1 · blur --seed-dimension-x2→0 · translateY --seed-dimension-x4→0 · --seed-duration-d6 · --seed-timing-function-enter-expressive · 시차 calc(--seed-duration-d3*0.5)",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "background": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "H",
+        "M"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "Chip": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ChipSentence": {
+          "kind": "custom"
+        },
+        "AppCard": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "hierarchy": {
+        "1": {
+          "slot": "chip-sentence",
+          "value": "--seed-font-size-t12-static",
+          "source": "ui-detail:A"
+        },
+        "3": {
+          "slot": "contrast-line",
+          "value": "--seed-font-size-t7-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "chip": {
+          "value": "칩은 정보성 — 테두리 · 그림자 · 눌림 없음",
+          "source": "ui-detail:H"
+        },
+        "assets": {
+          "value": "조각 5장은 solution-records 와 같은 앱 캡처 · 음식 사진을 쓰지 않는다: 지도 별표 = claude/background-fragment-map-star.svg · 영수증 = codex/background-fragment-receipt.webp · 사진 = codex/tiles/tile-06-jjamppong.webp · 카드 문자 · 인스타 저장 = 기존 코드 카드 (design-rules 7절)",
+          "source": "ui-detail:M"
+        },
+        "saved-frame": {
+          "value": "인스타 저장 조각 = claude/background-fragment-saved.svg 틀(게시물 머리줄 · 하트 · 말풍선 · 채워진 저장 아이콘 · 글자 자리 막대) + 사진 자리(x20 y64 260×220 · rx14)에 codex/tiles/tile-13-hotteok.webp 를 코드로 채운다. 사진첩 조각(4:3 사진 + 아래 캡션)과 틀이 다르다. 사진 대체 텍스트 있음(card-bookmark-alt)",
+          "source": "ui-detail:H"
+        },
+        "receipt-piece": {
+          "value": "영수증 조각 = codex/background-fragment-receipt.webp(구겨진 영수증 실사, 흐림 태그 · X 없음) 그대로 확정 — 「메뉴는 버려진 영수증에」와 맞는 그림",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 고정 없음 · 진입 칩 5·조각 카드 5 시차 올라옴: opacity 0→1 · translateY --seed-dimension-x6→0 · --seed-duration-d6 · --seed-timing-function-enter · 사진 scale 1.06→1 · 스크럽 조각 3겹 translateY ±--seed-dimension-x3",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "persona": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PersonaCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "persona-title",
+              "value": "--seed-font-size-t8-static",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "photo-to-meta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "title-to-quote": {
+              "value": "--seed-dimension-x1_5",
+              "source": "ui-detail:B"
+            }
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "badge-size": {
+          "value": "배지 글자 --seed-font-size-t3-static(13px) 이상",
+          "source": "prd"
+        },
+        "assets": {
+          "value": "사진 = codex/persona-*-photo-wide.webp (3:2) — 사람 · 폰 · 그릇이 카드 안에 들게 object-position 조정은 prototype-builder",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 고정 없음 · M 2단 동시 시작 · 사진 올라옴: opacity 0→1 · translateY --seed-dimension-x6→0 · --seed-duration-d6 · --seed-timing-function-enter · 사진 scale 1.06→1 · 글 reveal: 윗변 88% 선 · opacity .16→1 · blur --seed-dimension-x2→0 · translateY --seed-dimension-x4→0 · --seed-duration-d6 · --seed-timing-function-enter-expressive · 시차 calc(--seed-duration-d3*0.5)",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "problem-gap": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "H",
+        "M"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "RevealLines": {
+          "kind": "custom"
+        },
+        "MaskExpandScene": {
+          "kind": "custom"
+        },
+        "RecordTileTimeline": {
+          "kind": "custom",
+          "spacing": {
+            "card-row": {
+              "value": "--seed-dimension-x6",
+              "source": "custom-spec"
+            },
+            "axis-label-gap": {
+              "value": "--seed-dimension-x2",
+              "source": "custom-spec"
+            }
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "what": "어두운 장면에 SEED 다크 모드(data-seed-color-mode=dark-only) 적용",
+          "reason": "1차 예외 ②(palette 직접 지정)를 SEED 의 다크 토큰 세트로 대체 — 사용자 확인",
+          "needsUserConfirm": true
+        },
+        {
+          "what": "카드 면 흰색 · 글자 검정을 palette static 토큰으로 지정",
+          "reason": "어두운 장면의 다크 모드에서 palette-gray 가 뒤집혀 카드 글자가 흐려져 static 토큰을 직접 지정 — 사용자 확인",
+          "needsUserConfirm": true
+        }
+      ],
+      "hierarchy": {
+        "1": {
+          "slot": "statement",
+          "value": "--seed-font-size-t14-static",
+          "source": "ui-detail:A"
+        },
+        "2": {
+          "slot": "axis-label",
+          "value": "--seed-font-size-t6-static",
+          "source": "ui-detail:A"
+        },
+        "3": {
+          "slot": "card-field",
+          "value": "--seed-font-size-t3-static",
+          "source": "custom-spec"
+        }
+      },
+      "notes": {
+        "orange": {
+          "value": "주황은 6개월 눈금 라벨 한 점만. 카드의 빛남 · 보상 표현 없음(그림이 수고 · 끊김 · 빈 쓸모를 말함)",
+          "source": "prd"
+        },
+        "stop-note-mobile": {
+          "value": "mobile 세로 축의 「기록이 여기서 멈춰요」는 1개월 카드 묶음 아래 · 6개월 눈금 위 점선 구간에 둔다(PC 는 1개월 → 6개월 점선 위 그대로). 6개월 빈 알림 상자 아래에는 결론 줄만 둔다",
+          "source": "ui-detail:H"
+        },
+        "touch-motion": {
+          "value": "touch: 고정 없음 · 구간(1일·1주·1개월·6개월)마다 라벨 reveal → 카드 쌓임(translateY --seed-dimension-x8→0 · rotate ±2°→본래 · opacity · 시차 calc(--seed-duration-d3*0.5)) · 시간 축 선 scaleY 0→1 스크럽(p 축 윗변 80%→아랫변 40% · 1개월에서 멈춤) · 멈춤 문구 → 6개월 빈 자리 → 결론 순서 reveal",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "problem-effects": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ScenePhoto": {
+          "kind": "custom"
+        },
+        "RevealLines": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "hierarchy": {
+        "1": {
+          "slot": "effect-title",
+          "value": "--seed-font-size-t12-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "text-on-photo": {
+          "value": "실사 위 글자는 하단 스크림(static-black-alpha-700) + 흰 글자 4.5:1 — P5 measure 로 확인",
+          "source": "ui-detail:A"
+        },
+        "assets": {
+          "value": "② = codex/problem-effect-2-revisit-sign.webp (간판 앞 운동화 · 접시 없음). 어두운 톤 실사 3장 모두 스크림 규칙 동일",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 고정 없음 · 사진 올라옴: opacity 0→1 · translateY --seed-dimension-x6→0 · --seed-duration-d6 · --seed-timing-function-enter · 사진 scale 1.06→1 · 스크럽 사진 translateY ±--seed-dimension-x4 · scale 1.08→1(화면 가운데에서 1) · 문장 reveal: 윗변 88% 선 · opacity .16→1 · blur --seed-dimension-x2→0 · translateY --seed-dimension-x4→0 · --seed-duration-d6 · --seed-timing-function-enter-expressive · 시차 calc(--seed-duration-d3*0.5) · M: 사진 1 폭 가득 · 2·3 2단",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "solution-steps": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "StepList": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "step-title",
+              "value": "--seed-font-size-t8-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "step-desc",
+              "value": "--seed-font-size-t5-static",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "step-gap": {
+              "value": "--seed-dimension-x10",
+              "source": "custom-spec"
+            },
+            "n-to-text": {
+              "value": "--seed-dimension-x4",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "PhoneMockup3D": {
+          "kind": "custom"
+        },
+        "AppCard": {
+          "kind": "custom"
+        },
+        "MaskExpandScene": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "popout": {
+          "value": "튀어나온 카드는 폰 화면의 글자 영역을 가리지 않는 가장자리 쪽(폰 가장자리에 걸침)",
+          "source": "llm-inferred"
+        },
+        "mobile-pill": {
+          "value": "알약 버튼 없음 — 단계 이름은 누를 수 없는 라벨",
+          "source": "prd"
+        },
+        "phone1-receipt": {
+          "value": "1단계 폰 화면 = 찍은 영수증 썸네일 + 읽은 결과 표 4줄(8월 20일 꿈결국수 · 들기름막국수 1 11,000원 · 감자전 1 15,000원 · 메밀전병 1 9,000원 · 사이다 1 3,000원 · 합계 38,000원 · 2026-11-12 최신 앱 quality-r1 · 썸네일이 작아 2줄이면 폰 아래가 비어 4줄). 렌더 blender/v2/solution-phone-step1-receipt-two.webp ← app-capture/receipt-two-photo.webp. 튀어나온 카드는 다른 정보 = 사진 고르기(사진 9장에서 방문 3건 · 코드 카드). 웹 프로토타입 문구(기록은 이 브라우저에만 저장돼요) 없음 · 영수증만으로 식당이 자동 등록된다고 말하지 않음 · 인증 개념 없음. 모바일 단계 카드 화면도 같은 캡처. step1-saved 는 쓰지 않는다",
+          "source": "prd"
+        },
+        "phone2-place": {
+          "value": "2단계 폰 화면 = 최신 앱 「식당 정하기」(찍은 사진 · 8월 20일 12:40 촬영 · 삼청동 근처 · 후보 목록 맨 위 꿈결국수 42m 「가장 가까워요」 1번 방문 · 소담손만두 328m · 카페 오후 451m · 「다른 식당 찾기」). 렌더 blender/v2/solution-phone-step2.webp ← app-capture/register.webp (2026-11-12 재렌더). 튀어나온 카드 pick 「꿈결국수로 저장했어요」와 후보 맨 위 식당이 같은 곳. 모바일 단계 카드 화면도 같은 캡처",
+          "source": "prd"
+        },
+        "phone3-banner": {
+          "value": "3단계 폰 화면 = 앱을 열지 않은 홈 화면 위쪽 재방문 알림 배너. 알림 문장(pc-42 · 2026-11-12 사용자 결정) = 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 — 지난 메뉴와 그때 남긴 평가(8월 20일 방문 · 좋았어요)를 함께 보여 준다. hero-alert 알림과 같은 문장. 렌더 blender/v2/solution-phone-step3-home-banner.webp ← app-capture/home-alert-banner.webp (둘 다 같은 파일 이름으로 다시 만듦 · 경로 변경 없음). 폰 밖 카드 = 「꿈결국수 · 지난 방문 8월 20일」 + 메뉴 상세만 — 평가 줄을 두지 않는다(평가는 폰 안 알림 문장에 이미 있음 · 같은 말을 두 곳에 되풀이하지 않음). 메뉴 줄은 1단계 영수증 4줄에서 온 값(줄 수 · 「외 n개」는 ux-writer · 영수증과 어긋나지 않게). 평가 · 알림 기능은 앱 출시 뒤 기능이다(앱은 현재 알림에 평가를 보여 주지 않음 — 사용자가 앱에서 검토 중). step3-nearby-long 은 쓰지 않는다(앱 안 목록은 「먼저 알려줘요」를 전하지 못함). hero-alert 잠금 화면 큰 카드와 홈 화면 작은 배너로 구분",
+          "source": "prd"
+        },
+        "story-link": {
+          "value": "이야기 연결: 1단계 영수증 4줄(들기름막국수 1 · 감자전 1 · 메밀전병 1 · 사이다 1)의 메뉴 · 수량 = 3단계 카드 메뉴 줄의 출처(같은 날짜 8월 20일 · 카드에 4줄 모두 또는 「외 n개」)",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: sticky 2.4화면 · 단계 구간 .33씩 · 교체 = 폰 화면 크로스페이드 opacity d6 · 제목·설명 translateY ±--seed-dimension-x4 + opacity d6 · 확대 카드 scale .92→1 · translateY --seed-dimension-x6→0 d6 enter-expressive · 단계 점 scaleX(지금 단계 폭 --seed-dimension-x5, 비조작) · S: 폰 폭 ≥92%(최대 calc(--seed-dimension-x16*5.5)) 아래 ≤22% 흘림 허용 · 핵심 구간 확대(환산 글자 ≥12px) · 확대 카드 글자 --seed-font-size-t5-static 이상 · 폭 ≥80% · M: 글 40% ║ 폰 60% · 폰 높이 ≤76svh",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "solution-principles": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "H",
+        "M"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ValueCounterCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "principle-title",
+              "value": "--seed-font-size-t8-static",
+              "source": "ui-detail:A"
+            }
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "panel": {
+          "value": "파스텔 패널은 이 장면 한 곳 (틀 겹침 점검)",
+          "source": "prd"
+        },
+        "no-chip-row": {
+          "value": "제목 아래 칩 줄 없음 — 카드 제목이 원칙 이름이다(카드 제목과 같은 말을 한 번 더 보이지 않는다). Chip · ChipSentence 를 이 장면에서 쓰지 않는다",
+          "source": "ui-detail:H"
+        },
+        "card3-tag": {
+          "value": "세 번째 카드 「지난 메뉴」 태그는 메뉴 줄(들기름막국수 · 감자전)에 붙이지 않는다 — 두 메뉴 모두 같은 지난 방문(8월 20일)의 메뉴라 한 줄에만 붙으면 그 줄만 지난 메뉴로 읽힌다. 태그는 카드 제목 줄 바로 아래 한 줄 메타로 옮겨 「지난 방문 8월 20일」(--seed-font-size-t3-static · --seed-color-fg-neutral-muted · 바탕 없는 글자)로 두고, 메뉴 두 줄은 태그 없이 같은 모양으로 나열한다. 정적 배치도 같다(끝 상태만, 제목 1번)",
+          "source": "llm-inferred"
+        },
+        "card2-expression": {
+          "value": "원칙 2 카드 값 바뀜은 hero-alert 알림 문장(「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」)을 되풀이하지 않는다. 시작값 취소선은 「없어지는 불편」이어야 한다 — 「앱을 열어야 보여요」(「앱을 열기 전」 취소선은 반대 뜻으로 읽혀 쓰지 않는다) → 끝값 = 알림이라는 말 + 도착 시각 + 식당까지 거리(예: 알림 도착 11:52 · 식당 앞 42m · 시각은 hero-alert 와 같은 11:52). 값 롤링 · 글자 크기 · 모양은 다른 두 카드와 같다. 문구는 ux-writer",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 진입 원칙 reveal → 카드 올라옴 → 값 롤링 ≤600ms(카드가 화면 가운데에 든 순간 1회) · M: 원칙 한 줄 = [글 ║ 값 바뀜 카드]",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "solution-records": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "CardRow": {
+          "kind": "custom",
+          "spacing": {
+            "card-gap": {
+              "value": "--seed-dimension-x5",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "AppCard": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "hierarchy": {
+        "1": {
+          "slot": "record-name",
+          "value": "--seed-font-size-t8-static",
+          "source": "ui-detail:A"
+        },
+        "3": {
+          "slot": "record-desc",
+          "value": "--seed-font-size-t5-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "horizontal": {
+          "value": "가로 흐름은 이 장면 한 곳 · 모바일 세로, 번호 없음",
+          "source": "prd"
+        },
+        "card-order": {
+          "value": "카드 4장 순서 = 기록 목록(app-capture/home.webp · 최근 방문 타임라인) → 지도(map.webp · 방문 횟수 핀) → 검색 결과(search-results.webp · 「냉면」 검색 · 식당 1곳 방문 3건) → 장소 상세(place.webp · 이 식당에서 먹은 메뉴 · 방문 이력). 네 장 모두 2026-11-12 최신 앱(quality-r1) 캡처로 교체(파일 이름 그대로). 영수증 카드(receipt-clear)는 빠진다 — solution-steps 1단계가 영수증을 말한다. 검색 결과 → 장소 상세가 한 흐름으로 읽힌다",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 가로 스와이프 · scroll-snap-type x mandatory · snap-align center · 카드 폭 S 78% · M 46% · 간격 --seed-dimension-x4 · 가운데 카드 scale 1/opacity 1, 양옆 scale .94/opacity .6(스크럽) · 진행 바 4칸(폭 --seed-dimension-x6 · 간격 --seed-dimension-x1 · 비조작) · role=region · tabIndex 0 · 방향키 · 움직임 줄이기: 스냅 유지 연동 끔",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "value-compare": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "MosaicStage": {
+          "kind": "custom",
+          "spacing": {
+            "tile-gap": {
+              "value": "--seed-dimension-x4",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "WordSwap": {
+          "kind": "custom"
+        },
+        "AppCard": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "hierarchy": {
+        "1": {
+          "slot": "title-swap",
+          "value": "--seed-font-size-t13-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "assets": {
+          "value": "전 타일 = codex/value-compare-before.webp 한 장(꺼진 폰). 음식 클로즈업 photo-1~4 는 전에 쓰지 않음. 후 = 앱 캡처 UI 타일",
+          "source": "prd"
+        },
+        "repeat-after-tile": {
+          "value": "반복 방문형 후 타일 = 알림 카드가 아니라 「가본 곳 두 곳 비교」 코드 타일 — 가게 이름 · 먹은 메뉴 · 지난 평가(『지난 9월엔 좋음』 · 『지난 8월엔 별로』)가 두 줄 나란히. 『3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요』 알림 모양은 hero · hero-alert · solution-steps · solution-principles 가 이미 쓴다. 별로 표시는 걸러 내지 않고 그대로 보인다(prd F6) · 경고 색 없이 muted 글자 + 평가 말만",
+          "source": "prd"
+        },
+        "static-layout": {
+          "value": "정적 배치(모바일 · 768 · 움직임 줄이기): 「지금은」 사진(value-compare-before.webp)은 장면 맨 위에 한 번만(alt = repeat-before-alt · explore-before-alt 는 정적 배치에서 쓰지 않음) · 두 페르소나는 제목(전 → 후) + 후 타일만. 반복 방문형 후 타일 = 「가본 곳 두 곳」 두 칸 가로 비교 카드(실제 스크롤 배치와 같은 타일)",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 진입 사진 올라옴: opacity 0→1 · translateY --seed-dimension-x6→0 · --seed-duration-d6 · --seed-timing-function-enter · 사진 scale 1.06→1 → WordSwap(지금은→앱이 나오면) d6 1회 → 후 타일 올라옴 · M: 사진 21:9 폭 가득 + 두 페르소나 2단 · 「지금은」 줄 = --seed-color-fg-neutral-muted 불투명 + 라벨 칩(opacity 흐림 금지) · 「앱이 나오면」 줄 --seed-color-fg-neutral bold",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "value-gains": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "G"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "BigLineList": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "gain-line",
+              "value": "--seed-font-size-t14-static",
+              "source": "ui-detail:A"
+            }
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "what": "남색 그라데이션 면 — blue-1000(라이트 값) 위 흰 글자",
+          "reason": "SEED 의미 토큰에 남색 면이 없어 palette 를 직접 지정(예외 ②′). 대비 4.5:1 은 P5 measure",
+          "needsUserConfirm": true
+        }
+      ],
+      "notes": {
+        "no-cta": {
+          "value": "읽는 장면이라 신청 CTA 를 두지 않음 (강조 하나)",
+          "source": "prd"
+        },
+        "touch-motion": {
+          "value": "touch: 줄마다 위치 스크럽(줄이 화면 80%→50% 선) opacity .16→1 · translateY --seed-dimension-x4→0 · blur 없음 · M 글자 --seed-font-size-t12-static 가운데 36em",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    },
+    "closing": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "실사 · 어두운 면 · 격자 배경 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "RevealLines": {
+          "kind": "custom"
+        },
+        "NightCityScene": {
+          "kind": "custom"
+        }
+      },
+      "uncataloged": [],
+      "hierarchy": {
+        "1": {
+          "slot": "closing-lines",
+          "value": "--seed-font-size-t14-static",
+          "source": "ui-detail:A"
+        },
+        "2": {
+          "slot": "cta",
+          "value": "--seed-font-size-t6-static",
+          "source": "ui-detail:A"
+        }
+      },
+      "notes": {
+        "cta-mode": {
+          "value": "CTA 는 밝은 모드 토큰으로 그려 brandSolid 예외 ③(carrot-800) 유지 — 어두운 면에서도 흰 글자 대비 5.76:1",
+          "source": "ds-spec"
+        },
+        "text-on-render": {
+          "value": "문장은 판 안 막(veil) 위에만 · 핀과 메모는 막 위",
+          "source": "ui-detail:A"
+        },
+        "memo-card": {
+          "value": "메모 카드 글자 t4(모바일 t3) 흰색 · 남색 반투명 면 · 주황 55% 테두리",
+          "source": "custom-spec"
+        },
+        "touch-motion": {
+          "value": "touch: sticky 1.5화면 · p0~.9 판 scale 1→1.08 · 핀 p0~.7 순서(opacity · scale .6→1) · 메모 p .25/.45/.65 올라옴 · 4줄 p .1~.8 위치 스크럽(blur 없음) · CTA p .85 올라옴",
+          "source": "llm-inferred"
+        },
+        "touch-type-steps": {
+          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
+          "source": "ui-detail:A"
+        }
+      }
+    }
+  }
+}

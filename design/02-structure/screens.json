@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "prdScope": [
+    "L-00 상단 내비게이션 (고정)",
+    "L-01 히어로",
+    "L-02 배경: 왜 시작했나",
+    "L-03 페르소나: 누구의 어떤 문제인가",
+    "L-04 문제 정의: 왜 문제인가",
+    "L-05 솔루션: 어떻게 푸나",
+    "L-06 기대효과·가치: 무엇이 남나",
+    "L-07 마지막 CTA · 신청 폼",
+    "L-08 푸터"
+  ],
+  "screens": [
+    {
+      "id": "nav",
+      "name": "상단 내비게이션 (PC)",
+      "prdRef": "L-00 상단 내비게이션 (고정)",
+      "purpose": "PC 방문자가 스크롤 어디서든 섹션으로 이동하고(지금 보는 섹션 앵커 표시), 출시 알림 신청 폼의 이메일 칸으로 바로 간다. 어두운 장면(problem-gap · problem-effects · closing) 위에서도 고정 버튼이 남고 색이 뒤집혀 읽힌다(scrolled-dark).",
+      "pyramidTarget": 3,
+      "viewport": "desktop",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "scrolled",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "scrolled-dark",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        }
+      ],
+      "referenceMatch": [
+        "cmp-01",
+        "ux-13",
+        "ux-11"
+      ]
+    },
+    {
+      "id": "nav-mobile",
+      "name": "상단 내비게이션 · 메뉴 · 하단 고정 신청 버튼 (모바일)",
+      "prdRef": "L-00 상단 내비게이션 (고정)",
+      "purpose": "모바일·태블릿(<1024) 방문자가 로고 · 신청 버튼 · 메뉴 버튼으로 섹션을 오가고, 첫 화면 뒤 장면(background · persona · problem-gap · problem-effects · solution-principles · value-compare · value-gains)에서만 나타나는 하단 고정 버튼으로 신청 폼의 이메일 칸으로 간다. 첫 화면(hero) · hero-alert · solution-steps · solution-records · closing(CTA 가 본문에 있음) · 신청 섹션 · 푸터 근처에서는 숨는다. 하단 버튼이 켜져 있는 동안 상단 신청 버튼은 숨어 신청 버튼이 화면에 하나만 보인다(pc-44). 어두운 장면 위에서는 버튼 색이 뒤집혀 읽힌다(scrolled-dark).",
+      "pyramidTarget": 3,
+      "viewport": "mobile",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          },
+          "overlays": [
+            {
+              "id": "mobile-menu",
+              "kind": "sheet",
+              "open": {
+                "steps": [
+                  {
+                    "click": "nav-menu-button"
+                  }
+                ],
+                "waitFor": "mobile-menu"
+              }
+            }
+          ]
+        },
+        {
+          "id": "scrolled",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "scrolled-dark",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-19",
+        "ux-11",
+        "cmp-09"
+      ]
+    },
+    {
+      "id": "hero",
+      "name": "장면 1 · 히어로 (사진 한 장과 한 줄)",
+      "prdRef": "L-01 히어로",
+      "purpose": "처음 온 방문자가 둥근 음식 실사 카드와 헤드라인 · 보조 문장만 보고 5초 안에 먹은 것을 기억해 주는 앱이라는 걸 이해하고 출시 알림 신청으로 향한다. 사진 = hero-alert 알림이 이름을 부르는 지난 메뉴 들기름막국수 한 접시(카드가 화면 꽉 차면 알림이 바로 그 메뉴를 부른다). PC 는 스크롤하면 카드가 화면 꽉 차게 확장.",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "고정",
+      "mainSource": "실사",
+      "backdrop": "밝음",
+      "lengthScreens": 2,
+      "mobileChange": "S·M 모두 1단 흐름. S: 둥근 사진 카드(최대 높이 340px ≈ 첫 화면의 40%) 아랫단에 제목 2줄을 겹쳐 놓고(ref:toss) → 보조 문장 → CTA. M(768~1023): 사진 카드 폭 가득(4:3) 아랫단에 제목 겹침, 보조 문장 ║ CTA 같은 줄. 고정 없음. 연출(pc-43): 첫 화면 로드 시 라벨 → 제목 → 부제 → CTA 줄 드러남, 스크롤하면 사진 카드가 살짝 줄며(scale 1→0.94) 위로 빠짐(스크럽 · PC 의 꽉 확장은 없음). CTA 아랫면은 첫 화면(390×844) 안. PRD 의 「문구 → CTA → 목업」 순서와 다르게 사진을 위에 두는 이유는 flows.md 동작 기록(pc-25)",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-02",
+        "ux-01",
+        "vis-01",
+        "vis-09",
+        "ux-20"
+      ],
+      "frame": "둥근 카드 1장(들기름막국수 한 접시, PC 는 스크롤하면 화면 꽉 확장)",
+      "reducedMotion": "확장 풀기: 확장 전 둥근 카드 1장 + 헤드라인 · 보조 문장 · CTA 가 한 화면에 모두 보인다(꽉 확장한 모습은 만들지 않음). 캡처 기준도 이 배치"
+    },
+    {
+      "id": "hero-alert",
+      "name": "장면 2 · 재방문 알림 (실사 속 폰)",
+      "prdRef": "L-01 히어로",
+      "purpose": "방문자가 식당 앞에 선 순간 실사 속 폰 화면에서 알림이 도착하고 방문 횟수가 3번째로 굴러가는 상태 변화를 따라 보며 앱이 무엇을 해 주는지 확인한다 (알림은 앱 v1.0 기능이라 「앱에서 만나요」 시점을 붙인다). 알림 문장(pc-42, 사용자 결정 2026-11-12): 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 — 지난 메뉴와 그때 남긴 평가를 함께 보여 준다. solution-steps ③ 배너와 같은 문장이다(문구는 ux-writer 가 content.json 에서 맞춘다).",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "고정",
+      "mainSource": "앱 UI 흐름",
+      "backdrop": "밝음에서 어두운 사진으로",
+      "lengthScreens": 4,
+      "mobileChange": "짧은 고정 1.2화면(pc-43 · S·M 고정 3곳 중 하나 · 손가락 스크롤을 가로채지 않는 sticky 만). 고정 안에서 사진 카드가 살짝 커지며(scale 1→1.06) 알림 카드가 위에서 내려오고(스크럽) 폰 UI 합성 유지, 값 바뀜(2번째 → 3번째 굴림)은 알림이 뜰 때 시간 기반 1회, 끝에 아랫단 문장이 줄 드러남. M: 사진 폭 가득 · 문장 36em 가운데",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "목업이 빠져도 문구를 읽고 스크롤하는 장면이라 누를 행동이 없음"
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-03",
+        "ux-23",
+        "cmp-04",
+        "cmp-16",
+        "ux-24"
+      ],
+      "frame": "화면 꽉 실사 1장 + 그 속 폰 화면",
+      "reducedMotion": "고정 풀기: 알림이 도착한 폰 화면과 방문 횟수 「3번째」 결과 화면을 위아래(PC 는 나란히)로 모두 펼친다. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "background",
+      "name": "장면 3 · 배경 (흩어진 기록 조각 5개)",
+      "prdRef": "L-02 배경: 왜 시작했나",
+      "purpose": "방문자가 한 줄 문장 속 칩 5개(사진 · 카드 문자 · 인스타 저장 · 지도 별표 · 영수증)가 차례로 떠오르는 것을 보고, 기록이 없는 게 아니라 흩어져 있을 뿐이라는 사실과 공개 리뷰 앱은 남에게 보여 주는 평가에 맞춰져 있다는 대비 한 줄을 알아본다.",
+      "pyramidTarget": 3,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "드러남",
+      "mainSource": "2D UI 카드",
+      "backdrop": "밝음(연회색)",
+      "lengthScreens": 3,
+      "mobileChange": "S: 칩 문장 줄바꿈 한 단 → 조각 카드 2열 격자 5장. M: 제목 ║ 칩 세로 목록, 조각 카드 3열 격자. 정보를 줄이지 않음. 고정 없음. 연출(pc-43): 진입 시 제목 줄 드러남 → 칩 5개 → 조각 카드 5장 시차 올라옴, 카드는 3겹 깊이로 살짝 다르게 움직임(스크럽)",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "이미지 없이 코드로 그린 UI 카드 조각이라 이미지 실패가 생기지 않음"
+        }
+      ],
+      "referenceMatch": [
+        "ux-06",
+        "cmp-06",
+        "vis-06",
+        "ux-21",
+        "ux-17"
+      ],
+      "frame": "문장 속 칩 + 조각 카드 모자이크",
+      "reducedMotion": "드러남 풀기: 문장 속 칩 5개 · 조각 카드 5개 · 공개 리뷰 앱과의 대비 한 줄이 모두 보이는 최종 배치. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "persona",
+      "name": "장면 4 · 페르소나 (두 사람, 두 순간)",
+      "prdRef": "L-03 페르소나: 누구의 어떤 문제인가",
+      "purpose": "방문자가 반복 방문형과 탐색 기록형 두 사람을 같은 틀의 카드 두 장(그 사람이 누구인지 한 줄 소개의 장면을 그린 얼굴이 알아볼 수 없는 장면 실사 · 한 줄 소개 · 가장 아쉬운 순간 인용 · 여정 속 마찰 장면)으로 나란히 읽고 자기와 닮은 쪽을 알아본다. 사진은 소개 줄의 사람과 장소를 그린다(반복 방문형 = 점심시간 회사 근처 면집 카운터에서 사원증 멘 직장인의 어깨 너머로 폰을 보고 앞에 국수 그릇이 놓인 장면 · 탐색 기록형 = 새로 연 디저트 카페 앞 테이블에서 빙수를 폰으로 가로로 찍는 두 손). 인용의 아쉬운 순간은 글로만 두고 사진으로 그리지 않는다 — 메뉴판 앞에서 멈춘 순간은 problem-effects ①, 사진첩을 뒤지는 순간은 problem-effects ③ 이 맡는다(한 순간은 한 장면의 그림에만).",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "드러남",
+      "mainSource": "실사",
+      "backdrop": "밝음(흰)",
+      "lengthScreens": 3,
+      "mobileChange": "S: 카드 세로 2장(사진 위 · 글 아래, 같은 높이). M(768~1023): 두 카드 2단 나란히(열 폭 = (콘텐츠 − 간격)/2). 가로 스와이프 없음 · 고정 없음. 연출(pc-43): 카드가 화면에 들어오면 사진 카드 올라옴 → 라벨 · 인용 · 장면 줄 드러남(M 은 두 열 동시 시작)",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "PRD 상태 표의 image-missing 대상은 L-01 · L-05 목업뿐이다. 이 장면의 이미지 · 3D 실패는 공통 규칙(flows.md pc-09: 같은 자리 정적 이미지 또는 틀 + 문구, 레이아웃 유지)으로 처리한다"
+        }
+      ],
+      "referenceMatch": [
+        "ux-08",
+        "ux-05",
+        "cmp-05",
+        "ux-15",
+        "vis-01"
+      ],
+      "frame": "같은 틀의 사진 카드 2장 나란히"
+    },
+    {
+      "id": "problem-gap",
+      "name": "장면 5 · 문제 (기록은 쉽게 끊긴다 — 수고는 손으로 매번, 쓸모는 한참 뒤) — 어두운 절정 장 진입",
+      "prdRef": "L-04 문제 정의: 왜 문제인가",
+      "purpose": "방문자가 한 줄 문장 사이 검정 막대가 자라 화면을 덮는 전환 뒤, 시간 축(1일 → 1주 → 1개월 → 6개월) 위에서 손으로 채워야 하는 입력 칸(식당 이름 · 메뉴 · 금액 · 별점…)이 달린 기록 카드가 1일에는 촘촘하다가 갈수록 성기어지고 멈추는 것을 그림으로 읽고 「기록은 쉽게 끊긴다 · 손으로 적는 수고는 매번, 쓸모는 한참 뒤」라는 문제 문장을 이해한다. 6개월 지점에는 재방문 알림 카드 자리가 있지만 모을 기록이 없어 비어 있거나 흐리게 끝난다(기록이 모여 빛나는 장면은 해결 장면 solution-steps · value 쪽 몫이라 여기에는 없다). 수고를 사진 고르기로 그리지 않는다 — 사진은 카드 윗면의 작은 썸네일일 뿐 주인공이 아니라서 해결 장의 「사진이면 충분, 입력 0」과 부딪히지 않는다.",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "고정",
+      "mainSource": "기록 카드 타일 3D(three.js, 실제 폰 스냅 사진 썸네일 + 손으로 채우는 입력 칸)",
+      "backdrop": "어두움",
+      "lengthScreens": 4,
+      "mobileChange": "고정 없음(pc-43 · 구간 쌓임). 마스크 대신 둥근 윗모서리 검정 시트가 올라오며 시작. 시간 축을 세로로 돌려 1일 → 1주 → 1개월 → 6개월 순으로 내려가고, 구간 윗변이 화면에 들어올 때마다 구간 라벨 줄 드러남 → 기록 카드가 한 장씩 쌓임(1일 촘촘 → 1주 듬성 → 1개월 한두 장 → 이후 비어 멈춤). 시간 축 선은 스크롤에 맞춰 위에서 아래로 그려짐(스크럽 · 1개월에서 멈추고 이후 점선). 「기록이 멈춰요」 줄 → 6개월 비거나 흐린 알림 자리 → 결론 줄 순으로 드러남. 스크롤 연동 3D 시점 이동 없음. M: 축 라벨 왼쪽 ║ 카드 판 오른쪽 2열. 시간 눈금 4개 · 입력 칸이 읽히는 카드 · 성기어짐 · 멈춤 · 6개월의 비거나 흐린 알림 자리는 유지",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "PRD 상태 표의 image-missing 대상은 L-01 · L-05 목업뿐이다. 이 장면의 이미지 · 3D 실패는 공통 규칙(flows.md pc-09: 같은 자리 정적 이미지 또는 틀 + 문구, 레이아웃 유지)으로 처리한다"
+        }
+      ],
+      "referenceMatch": [
+        "ux-09",
+        "vis-09",
+        "vis-06",
+        "ux-07",
+        "vis-11",
+        "vis-07",
+        "ux-25",
+        "ux-24"
+      ],
+      "frame": "틀 없는 시간 축 위에 입력 칸 달린 기록 카드가 촘촘 → 성기어짐 → 멈춤 (검정이 화면 전체 · 끝 6개월에는 모을 기록 없이 비거나 흐린 알림 카드 자리)",
+      "reducedMotion": "고정 · 막대 확장 · 쌓임 연출 풀기: 한 줄 문장을 위에, 검정 바탕 시간 축(1일 · 1주 · 1개월 · 6개월) 위에 기록 카드가 눈금마다 보이는 정적 배치(1일 촘촘 · 1주 듬성 · 1개월 한두 장 · 이후 없음)와 6개월 끝의 비거나 흐린 알림 카드 자리를 아래에 두어 모두 보인다. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "problem-effects",
+      "name": "장면 6 · 문제의 결과 3가지",
+      "prdRef": "L-04 문제 정의: 왜 문제인가",
+      "purpose": "방문자가 같은 메뉴 고민 반복 · 별로였던 집 재방문 · 물어봐도 못 꺼냄 세 문장을 각각 그 문장이 그려진 화면 꽉 찬 실사 1장(① 메뉴판 앞에서 멈춘 손 · ② 같은 가게 앞에 다시 멈춰 선 운동화, 접시 없음 · ③ 식탁에서 폰 사진첩만 뒤적이는 손, 얼굴은 알아볼 수 없게)씩 바뀌는 고정 장면으로 읽고 자기가 겪은 일을 떠올린다. 이 세 순간은 persona 사진이 그리지 않는 「결과」의 순간이다. 사진은 화면 꽉 1장이라 작은 기록 카드 다수인 problem-gap 과 틀이 다르다.",
+      "pyramidTarget": 3,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "고정",
+      "mainSource": "실사",
+      "backdrop": "어두움",
+      "lengthScreens": 2,
+      "mobileChange": "고정 없음. S: 실사 카드 3장 세로(4:5), 문장은 아래단에 겹침. M(768~1023): 사진 1 폭 가득(16:9) → 사진 2 ║ 사진 3 두 칸. 연출(pc-43): 카드 올라옴 + 사진이 스크롤에 따라 살짝 움직이며 정착(스크럽), 문장 줄 드러남. 정보는 줄이지 않음",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "PRD 상태 표의 image-missing 대상은 L-01 · L-05 목업뿐이다. 이 장면의 이미지 · 3D 실패는 공통 규칙(flows.md pc-09: 같은 자리 정적 이미지 또는 틀 + 문구, 레이아웃 유지)으로 처리한다"
+        }
+      ],
+      "referenceMatch": [
+        "cmp-10",
+        "ux-09",
+        "ux-05",
+        "vis-07",
+        "ux-17"
+      ],
+      "frame": "화면 꽉 실사 1장씩 교체 (고정)",
+      "reducedMotion": "고정 풀기: 3장면 실사를 위에서 아래로 모두 펼친다. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "solution-steps",
+      "name": "장면 7 · 솔루션 3단계 (사진·영수증 올리기 → 식당 후보 → 다시 가면 알려줘요)",
+      "prdRef": "L-05 솔루션: 어떻게 푸나",
+      "purpose": "방문자가 왼쪽 단계 목록의 활성 항목에 맞춰 사실적인 폰 렌더 화면이 바뀌는 것을 보며 ① 사진·영수증을 올려요 ② 식당 후보 탭 한 번으로 저장 ③ 다시 가면 알려줘요 3단계로 입력이 거의 없다는 것을 이해한다. ① 사진·영수증을 올려요(PRD L-05 「① 사진·영수증 올리기」 · 목표 4 「사진·영수증만 올리면 끝」): 폰 화면은 8월 20일 꿈결국수 영수증을 카메라로 찍기만 해서 메뉴 · 수량이 읽혀 방문에 붙은 결과(최신 앱 quality-r1 화면: 찍은 영수증은 작은 썸네일로만 보이고 그 아래 읽은 결과 표 4줄 — 들기름막국수 1 · 감자전 1 · 메밀전병 1 · 사이다 1 · 합계 38,000원. 4줄로 늘린 이유: 썸네일이 작아 2줄이면 폰 화면 아래가 비기 때문, 사용자 결정 2026-11-12)이고, 폰 밖으로 튀어나온 카드는 사진첩에서 음식 사진을 고르는 장면(사진 9장에서 방문 3건)이다 — 폰과 카드가 서로 다른 정보를 말한다. 식당은 사진의 시간 · 위치로 찾는다고 말하고 영수증만으로 식당이 자동 등록된다고 말하지 않으며, 「인증」 개념(공개 리뷰 앱 개념)은 쓰지 않는다. 이 폰 화면에 웹 프로토타입 문구(「기록은 이 브라우저에만 저장돼요」 등)가 드러나지 않게 한다. ② 식당 후보 탭 한 번 — 사진의 시간 · 위치로 찾은 후보 중 한 곳을 탭해 저장한다. 폰 화면은 최신 앱의 「식당 정하기」 화면이고 꿈결국수(41m)가 후보 맨 위에 있다. ③ 다시 가면 알려줘요: 폰 화면은 앱을 열지 않은 상태 — 폰 홈 화면(상표 없는 일반 앱 아이콘 격자 · 밤거리/식당가 느낌의 흐린 배경) 위쪽에 재방문 알림 배너가 내려온 장면(「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 — hero-alert 알림과 같은 문장, pc-42)이다. 앱 사용 중 화면이 아니며, 그 식당 앞에서 앱이 열리지 않아도 먼저 말을 거는 모습이어야 「먼저 알려줘요」가 전달된다(원칙 2 「앱을 열지 않아도 식당 앞에서 알려줘요」와 일치). hero-alert 의 실사 손 속 잠금 화면 큰 알림 카드와는 「잠금 화면 큰 카드 vs 홈 화면 위쪽 작은 배너」로 구분되는 다른 그림이다. 이야기 연결(pc-37): ③ 카드의 메뉴는 ① 8월 20일 꿈결국수 영수증 4줄(들기름막국수 1 · 감자전 1 · 메밀전병 1 · 사이다 1)에서 온 것이다. 카드에 4줄을 모두 적을지 「외 n개」로 줄일지는 ux-writer 몫이고, 어느 쪽이든 영수증과 어긋나지 않는다. 평가 되새김(pc-42, 사용자 결정 2026-11-12 — 앞 결정 pc-41 을 고침 · 근거 problem-effects ② 「별로였던 집에 또 가요」의 실수는 식당 앞에서 들어갈지 정하는 순간에 생기고 그 순간 보는 것이 알림 한 줄이라 알림에 평가가 있어야 문제 → 해결이 이어진다 · value-gains gain-2): 재방문 알림이 지난 메뉴와 남긴 평가를 함께 보여 준다 — ③ 알림 배너 문장은 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」이고 hero-alert 알림과 같은 문장이다(8월 20일 꿈결국수 방문의 평가 = 좋음, 가상 데이터 v20 rating good — 장면 사이 일관). 이 기능은 앱 출시 기능으로 가져가기로 했고(앱 서비스 쪽 검토 예정) 랜딩은 재방문 알림을 「앱 출시 뒤에 만나요」로 이미 시점 표기하고 있어 그대로 유지한다. ③ 폰 밖 코드 카드는 앞 결정에서 더한 평가 줄을 빼고(알림과 겹침) 지난 방문 메뉴 상세만 보인다 — 꿈결국수 · 지난 방문 8월 20일 · 들기름막국수 1 · 감자전 1 외 2개. 이야기 줄: 별로였던 집에 또 감 → 식당 앞 알림이 지난 메뉴와 평가를 먼저 알려 줌 → 다시 고르지 않게 됨. 새 장면 · 새 상태는 만들지 않는다.",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "고정",
+      "mainSource": "실물 3D 렌더",
+      "backdrop": "밝음(격자선) — 검정 장이 둥근 카드로 줄며 복귀",
+      "lengthScreens": 5,
+      "mobileChange": "짧은 고정 2.4화면(pc-43 · S·M 고정 3곳 중 하나 · sticky 만). 고정 안에서 단계 3개가 스크롤 구간마다 바뀐다: 단계 점 3 → [번호 · 제목 → 설명 → 폰 화면 확대(단계 핵심 구간) + 폰 밖 확대 카드] 가 크로스페이드로 교체. 3D 폰은 쓰지 않고 정지 렌더 크로스페이드. M(768~1023): 글 열 40%(단계 목록 3줄) ║ 폰 열 60% 좌우, 확대 카드는 글 열 아래. 알약 버튼 없음 — 단계 이름은 누를 수 없는 라벨(칩)로만 쓰고 버튼처럼 보이지 않게 함. 움직임 줄이기에서는 단계 3개를 세로로 펼침",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "단계를 읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "목업이 빠져도 단계 글을 읽고 스크롤하는 장면이라 누를 행동이 없음"
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-04",
+        "cmp-03",
+        "cmp-04",
+        "ux-14",
+        "cmp-11",
+        "vis-05",
+        "vis-13",
+        "ux-23"
+      ],
+      "frame": "왼쪽 단계 목록 + 오른쪽 3D 폰 1대",
+      "reducedMotion": "고정 풀기: ① 사진·영수증을 올려요 ② 식당 후보 탭 ③ 다시 가면 알려줘요 세 단계와 각 폰 화면을 위에서 아래로 모두 펼친다(PC 도 3행). 캡처 기준도 이 배치"
+    },
+    {
+      "id": "solution-principles",
+      "name": "장면 8 · 원칙 3개 (숨 고르기)",
+      "prdRef": "L-05 솔루션: 어떻게 푸나",
+      "purpose": "방문자가 입력은 0 · 먼저 말을 건다 · 메뉴 단위로 기억 세 원칙을 문장 속 칩과, 원칙마다 그 문장이 그대로 보이는 값이 바뀌는 카드 3장(입력 칸이 0개로 바뀜 · 알림이 먼저 도착(앱을 열지 않은 상태 — hero-alert 알림 문구를 되풀이하지 않고 도착 시각 · 거리 같은 다른 표현으로 보임) · 메뉴 목록에 지난 메뉴가 붙음)으로 짧게 읽고 숨을 고른다.",
+      "pyramidTarget": 3,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "드러남",
+      "mainSource": "2D UI 카드",
+      "backdrop": "밝음(파스텔 패널)",
+      "lengthScreens": 2,
+      "mobileChange": "S: 칩 문장 2줄 · 원칙마다 [원칙 → 카드] 세로 1열. M(768~1023): 원칙 한 줄 = 번호 · 제목 · 설명 ║ 값 바뀜 카드, 3줄. 연출(pc-43): 원칙 줄 드러남 → 카드 올라옴 → 카드가 화면 가운데에 든 순간 값 바뀜 1회. 카드 속 값 바뀜은 유지",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "이미지 없이 코드로 그린 UI 카드라 이미지 실패가 생기지 않음"
+        }
+      ],
+      "referenceMatch": [
+        "cmp-07",
+        "vis-04",
+        "cmp-06",
+        "ux-21",
+        "ux-24"
+      ],
+      "frame": "문장 속 칩 + 파스텔 패널 카드 3열"
+    },
+    {
+      "id": "solution-records",
+      "name": "장면 9 · 쌓인 기록 꺼내 보기 (목록 · 지도 · 검색 결과 · 장소 상세)",
+      "prdRef": "L-05 솔루션: 어떻게 푸나",
+      "purpose": "방문자가 최신 앱(quality-r1) 화면 4장 — 기록 목록(주황 올리기 버튼) · 지도(동네 이름 · 길 · 식당 이름 말풍선 · 방문 횟수 핀) · 검색 결과(식당 1곳을 방문 3건으로 나눠 보여 줌) · 장소 상세(위쪽 꽉 찬 사진 · 「지도에서 보기」) — 이 기기 틀 없이 카드로 잘려 가로로 흐르는 것을 보며 쌓인 기록을 바로 꺼내 쓸 수 있다는 것을 이해한다. 평가(pc-41): 이 4장의 최신 앱 캡처에는 평가(좋음 · 보통 · 별로)가 보이지 않는다 — 장소 상세 방문 이력은 날짜 · 메뉴 · 금액 · 방문 횟수만 보이고(캡처 확인 2026-11-12), 평가가 실제로 보이는 화면은 「근처에서 가본 곳」(nearby)뿐이다. 그래서 4장의 카드 설명은 캡처에 보이는 것만 말하고 평가를 보여 준다고 쓰지 않는다(예: 장소 상세 = 위쪽 사진 · 먹은 메뉴 · 방문 이력 · 한 장으로 공유하기).",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "가로",
+      "mainSource": "앱 UI 흐름",
+      "backdrop": "밝음(연회색 + 격자선)",
+      "lengthScreens": 3,
+      "mobileChange": "가로 스와이프 · 스냅 카드(pc-43 · 세로 쌓기를 대체). 제목 아래 앱 화면 카드 4장이 한 줄로 놓이고 손가락으로 옆으로 넘기면 카드 가운데에 멈춘다(S: 카드 폭 78% — 다음 카드가 보임 · M: 46% — 2장 넘게 보임). 카드 순서 기록 목록 → 지도 → 검색 결과 → 장소 상세 그대로. 위치 표시: 4칸 진행 바(지금 칸 진하게 · 누를 수 없는 표시) + 스크린 리더용 「4장 중 n번째」, 좌우 방향키로도 넘김. 가운데 카드가 커지고 양옆은 작고 흐려짐(스크럽). 세로 스크롤은 페이지가 그대로 받음. 번호 없음 — solution-steps 의 ①②③ 과 겹치지 않게. 움직임 줄이기에서도 스와이프 · 스냅은 유지(카드 크기 · 흐림 연동만 끔)",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "목업이 빠져도 설명 글을 읽고 스크롤하는 장면이라 누를 행동이 없음"
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-23",
+        "cmp-15",
+        "vis-03",
+        "ux-24",
+        "ux-17"
+      ],
+      "frame": "기기 틀 없는 앱 화면 카드 가로 행",
+      "reducedMotion": "가로 흐름 풀기: 카드 4장(기록 목록 · 지도 · 검색 결과 · 장소 상세)을 줄바꿈해 모두 보이게 펼친다. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "value-compare",
+      "name": "장면 10 · 이렇게 달라져요 (페르소나별 전후)",
+      "prdRef": "L-06 기대효과·가치: 무엇이 남나",
+      "purpose": "방문자가 높이 엇갈린 실사 카드와 제목 한 단어가 바뀌는 연출(전 → 후)로 반복 방문형은 고민이 줄고 탐색 기록형은 바로 꺼내 보여줄 수 있게 된다는 전후 비교를 읽는다. 전 = 사진이 그리는 순간(점심 식탁 위 화면 꺼진 폰 · 덮인 메뉴판 · 물컵 — 손 없음, 폰이 주인공, 기억을 도와줄 것이 없는 상태, 들기름막국수 아님) · 후 = 옆 UI 타일이 답하는 것(반복 방문형 = 가본 곳 두 곳 비교(물결수제비 지난 9월엔 좋음 · 온기곰탕 지난 8월엔 별로) · 탐색 기록형 = 한 번에 꺼내 보이는 기록 목록). persona · problem-effects 가 이미 그린 순간(면집 카운터 폰 보는 직장인 · 디저트 카페 빙수 촬영 · 메뉴판 앞 손 · 가게 앞에 다시 멈춘 운동화 · 사진첩 뒤적임)을 다시 그리지 않는다.",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "드러남",
+      "mainSource": "실사",
+      "backdrop": "밝음(흰)",
+      "lengthScreens": 3,
+      "mobileChange": "단어 교체 없이 두 제목을 위아래로 두고 페르소나마다 한 묶음씩. S: 「지금은」 사진 한 장 → 페르소나 ① 묶음 → ② 묶음 세로, 사진 + UI 타일 2열. M(768~1023): 사진 21:9 폭 가득 → 페르소나 ① ║ ② 2단. 연출(pc-43): 사진 올라옴 → 제목 → 후 타일 시차 올라옴(두 칸 비교 타일은 칸마다 시차)",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "PRD 상태 표의 image-missing 대상은 L-01 · L-05 목업뿐이다. 이 장면의 이미지 · 3D 실패는 공통 규칙(flows.md pc-09: 같은 자리 정적 이미지 또는 틀 + 문구, 레이아웃 유지)으로 처리한다"
+        }
+      ],
+      "referenceMatch": [
+        "ux-07",
+        "vis-06",
+        "ux-08",
+        "cmp-05",
+        "ux-26"
+      ],
+      "frame": "엇갈린 높이 사진(전: 점심 식탁 위 화면 꺼진 폰 · 덮인 메뉴판 · 물컵) + 답하는 UI 타일(후) 짝",
+      "reducedMotion": "단어 교체 풀기: 전 제목과 후 제목을 모두 보이게 위아래로 둔다. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "value-gains",
+      "name": "장면 11 · 남는 것 4가지",
+      "prdRef": "L-06 기대효과·가치: 무엇이 남나",
+      "purpose": "방문자가 회상 · 실패 회피 · 꺼내 보여주기 · 취향이 보임 가치 4개를 남색 바탕 위 큰 글자 줄 목록 4줄로 읽는다. 문장 자체가 그림이라 문장과 무관한 장식 그래픽을 두지 않는다.",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "정적",
+      "mainSource": "2D UI 카드",
+      "backdrop": "밝음에서 남색으로 그라데이션(첫 줄은 남색이 된 뒤 자리에 놓임)",
+      "lengthScreens": 2,
+      "mobileChange": "큰 글자 줄 목록 4줄을 세로로 그대로 유지(카드 아님 · 2열 아님). S 는 글자 크기만 줄여 줄바꿈, M 은 같은 4줄을 더 크게 가운데(36em). 가로 넘김 없음. 첫 줄은 남색 바탕이 시작된 뒤에 놓임. 연출(pc-43): 줄마다 스크롤 위치에 따라 선명해지며 올라옴(스크럽, 고정 없음)",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "읽고 스크롤하는 장면이라 누를 행동이 없음 (PRD 주 행동: 스크롤)"
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": false,
+          "reason": "이미지 없이 코드로 그린 UI 카드라 이미지 실패가 생기지 않음"
+        }
+      ],
+      "referenceMatch": [
+        "cmp-07",
+        "vis-04",
+        "vis-08",
+        "ux-17"
+      ],
+      "frame": "남색 위 큰 글자 줄 목록 4줄"
+    },
+    {
+      "id": "closing",
+      "name": "장면 12 · 나만 보는 기록 (마지막 문장) — 밤의 내 지도",
+      "prdRef": "L-06 기대효과·가치: 무엇이 남나",
+      "purpose": "방문자가 남색 밤 위에 내가 다녀온 곳만 조용히 빛나는 사실적인 지도 렌더(핀마다 나 혼자의 솔직한 한 줄 메모 — 남에게는 안 쓸 짧은 혹평 · 혼잣말 같은 한 줄이 그림에 직접 보임. 방문 횟수 숫자 핀 · 남들의 별점 · 리뷰 · 이름 · 자물쇠 아이콘은 없음)를 보며, 「솔직한 기록은 나만 본다 · 공개 리뷰 없음」 안심 문장을 줄마다 선명해지는 4줄로 읽고 출시 알림 신청으로 향한다. 그림이 솔직한 메모를 직접 말하고 나 한 사람의 흔적만 있어 자물쇠 없이도 나만 보는 기록이 읽힌다. solution-records 의 방문 횟수 숫자 핀 지도와 역할이 다르다(거기는 쌓인 기록 꺼내 쓰기, 여기는 솔직한 한 줄).",
+      "pyramidTarget": 5,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "motion": "고정",
+      "mainSource": "실물 3D 렌더",
+      "backdrop": "어두움(남색 밤)",
+      "lengthScreens": 3,
+      "mobileChange": "짧은 고정 1.5화면(pc-43 · S·M 고정 3곳 중 하나 · sticky 만). S: 밤 도시 세로 렌더(핀 · 솔직한 메모 3장, 방문 횟수 숫자 핀 · 별점 · 리뷰 표시 없음) → 4줄 문장 → CTA. M: 렌더 폭 가득 · 메모 3 · 핀 9 · 4줄과 CTA 가운데. 고정 안에서 렌더가 살짝 커지고 핀이 차례로 켜지며 메모 카드가 올라오고, 4줄이 줄마다 선명해진 뒤 CTA 가 올라옴(스크럽). 이미지 실패 시 제자리 정지. 남색 그라데이션으로 신청 폼까지 이어짐",
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "image-missing",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "go-signup"
+            ],
+            "reason": ""
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-12",
+        "vis-13",
+        "vis-07",
+        "vis-11",
+        "vis-08",
+        "ux-24"
+      ],
+      "frame": "화면 꽉 밤 지도 렌더(내가 간 곳과 솔직한 한 줄 메모만 빛남) + 줄별 문장",
+      "reducedMotion": "줄별 드러남 풀기: 4줄 문장이 모두 같은 최종 선명도로 보이고 밤 지도 렌더는 정지 이미지. 캡처 기준도 이 배치"
+    },
+    {
+      "id": "signup",
+      "name": "마지막 CTA · 신청 폼",
+      "prdRef": "L-07 마지막 CTA · 신청 폼",
+      "purpose": "방문자가 이메일 하나로 출시 알림을 신청하고(상단 · 하단 고정 · 히어로 · 가치 섹션 버튼은 모두 이 폼의 이메일 칸으로 온다), 원하면 사용자 테스트 참여를 함께 고른다. 가까운 유형 칩(persona_hint)을 넣더라도 선택 사항 · 기본값 없음이라 고르지 않아도 신청된다.",
+      "pyramidTarget": 4,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "submit-signup"
+            ],
+            "reason": ""
+          },
+          "overlays": [
+            {
+              "id": "app-pending-dialog",
+              "kind": "dialog",
+              "open": {
+                "steps": [
+                  {
+                    "click": "app-download-button"
+                  }
+                ],
+                "waitFor": "app-pending-dialog"
+              }
+            },
+            {
+              "id": "privacy-dialog",
+              "kind": "dialog",
+              "open": {
+                "steps": [
+                  {
+                    "click": "signup-consent-detail"
+                  }
+                ],
+                "waitFor": "privacy-dialog"
+              }
+            }
+          ]
+        },
+        {
+          "id": "form-invalid",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "submit-signup"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "form-submitting",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "신청 중이라 다시 누르기를 막아 둠 (PRD form-submitting)"
+          }
+        },
+        {
+          "id": "form-success",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "신청이 끝나 완료 안내만 보여 주고 더 할 일이 없음"
+          }
+        },
+        {
+          "id": "form-duplicate",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "use-other-email"
+            ],
+            "reason": ""
+          }
+        },
+        {
+          "id": "form-error",
+          "required": true,
+          "primaryAction": {
+            "policy": "single",
+            "actions": [
+              "retry-signup"
+            ],
+            "reason": ""
+          }
+        }
+      ],
+      "referenceMatch": [
+        "ux-10",
+        "cmp-08",
+        "cmp-12",
+        "cmp-14",
+        "ux-12"
+      ],
+      "mobileChange": "S: 폼 폭 100%. M(768~1023): 폼 폭 512px 가운데 고정(좌우 여백 같음) · 제목 가운데. 연출(pc-43): 폼 카드 올라옴 1회 · 칸 포커스 시 테두리 색 전환 · 성공 · 오류 안내 줄 드러남"
+    },
+    {
+      "id": "footer",
+      "name": "푸터",
+      "prdRef": "L-08 푸터",
+      "purpose": "방문자가 서비스명 · 문의 이메일을 확인하고 개인정보처리방침을 겹침 화면(다이얼로그)으로 읽는다.",
+      "pyramidTarget": 3,
+      "viewport": [
+        "desktop",
+        "mobile"
+      ],
+      "states": [
+        {
+          "id": "default",
+          "required": true,
+          "primaryAction": {
+            "policy": "none",
+            "actions": [],
+            "reason": "기본 정보를 읽는 영역이라 주 행동이 없음 (PRD 주 행동: —)"
+          },
+          "overlays": [
+            {
+              "id": "privacy-dialog",
+              "kind": "dialog",
+              "open": {
+                "steps": [
+                  {
+                    "click": "footer-privacy-link"
+                  }
+                ],
+                "waitFor": "privacy-dialog"
+              }
+            }
+          ]
+        }
+      ],
+      "referenceMatch": [
+        "ux-12",
+        "cmp-13"
+      ],
+      "mobileChange": "S: 한 단. M(768~1023): 로고 ║ 링크 2단"
+    }
+  ]
+}

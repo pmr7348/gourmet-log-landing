@@ -1,0 +1,310 @@
+{
+  "components": [
+    {
+      "name": "LogoLockup",
+      "reason": "SEED 에 서비스 로고 부품이 없다. 프로젝트 공급 로고(mark-a.svg)를 서비스명과 묶는다.",
+      "spec": {
+        "structure": "로고 마크 32px + 서비스명 t6 bold, 링크(#hero)",
+        "props": {
+          "tone": "상속 색(밝음/어두움)"
+        },
+        "states": [
+          "default",
+          "focus"
+        ]
+      },
+      "tokens": [
+        "--seed-dimension-x8",
+        "--seed-radius-r2_5",
+        "--seed-font-size-t6-static"
+      ],
+      "usedIn": [
+        "nav.default",
+        "nav.scrolled",
+        "nav-mobile.default",
+        "nav-mobile.scrolled"
+      ]
+    },
+    {
+      "name": "PhoneMockup3D",
+      "reason": "SEED 에 기기 목업 · 3D 장면이 없다. 앱 화면 캡처를 폰 틀에 넣고 기울이는 3D 장면이 PRD 요구(토스 L-05 · L-02). three.js 사용 허용(사용자 지정).",
+      "spec": {
+        "structure": "three.js 캔버스(자체 폰 모델 + 화면 텍스처 = 앱 캡처) + DOM 겹침 카드(children). 시안은 CSS 3D 로 같은 모양을 흉내 냄",
+        "props": {
+          "shots": "앱 캡처 목록",
+          "active": "활성 화면 index",
+          "tilt": "rx ry rz 각도"
+        },
+        "states": [
+          "live3d",
+          "static-image(WebGL 실패 · prefers-reduced-motion · 모바일)",
+          "image-missing(틀 + 문구)",
+          "still-render"
+        ],
+        "fallback": "three.js 생성 실패 · WebGL 미지원 · 움직임 줄이기 · 이미지 로딩 실패 → 같은 자리 정적 폰 이미지 또는 틀 + 문구, 레이아웃 유지 (ux-precheck pc-09 · flows.md 공통 대체 규칙)",
+        "dependency": "three (현재 미설치 — prototype-builder 가 package.json 에 추가)",
+        "assets": {
+          "still": "design/assets-src/blender/l01-phone-tilt-render.webp (1086×1600 · 투명 · 재방문 알림 화면 · 히어로 A안 시안)",
+          "stillSteps": {
+            "step1": "design/assets-src/blender/l05-phone-step1-render.webp (scan-default · 사진 고르기)",
+            "step2": "design/assets-src/blender/l05-phone-step2-render.webp (register · 식당 후보)",
+            "step3": "design/assets-src/blender/l05-phone-step3-render.webp (notify · 재방문 알림)",
+            "home": "design/assets-src/blender/l02-phone-home-render.webp (home · 배경 L-02 조각이 모이는 폰)"
+          },
+          "model": "design/assets-src/blender/l01-phone-mockup.glb (+ .blend) — 화면 메시 Phone_Screen 의 Screen 재질 텍스처를 앱 캡처로 교체",
+          "note": "P4 에서 .glb + three.js 로 교체 (정지 렌더는 WebGL 실패 · 움직임 줄이기 · 모바일 대체로 남긴다). 시안은 히어로 · 배경 · 솔루션(데스크톱 고정 2단 · 모바일 단계별) 모두 위 정지 렌더를 쓴다(기울임이 이미지에 포함 · 솔루션 단계 전환 = 이미지 교체 크로스페이드). 같은 렌더 크기 1086×1600 · 같은 기울임. P4 에서 같은 .glb 로 통일하고 이 렌더는 대체 이미지로 남긴다"
+        }
+      },
+      "tokens": [
+        "--seed-radius-r6",
+        "--seed-color-palette-gray-1000",
+        "--seed-color-bg-neutral-weak",
+        "--seed-shadow-s3"
+      ],
+      "usedIn": [
+        "hero.default",
+        "hero.image-missing",
+        "background.default",
+        "solution.default",
+        "solution.image-missing"
+      ]
+    },
+    {
+      "name": "ClayObject",
+      "reason": "SEED 에 3D 점토 오브젝트가 없다. 점토 3D 아이콘(무광 · 둥근 형태 · 테두리 없음 · 투명 배경)을 장면에 떠 있게 한다.",
+      "spec": {
+        "structure": "three.js 인스턴스(또는 정적 투명 이미지). 에셋은 design/assets-src/3D icon reference/ 에서 고른다",
+        "props": {
+          "name": "아이콘 종류",
+          "size": "크기",
+          "float": "부유 모션"
+        },
+        "states": [
+          "animated",
+          "static(움직임 줄이기 · 3D 실패)",
+          "image-missing(원형 틀)"
+        ],
+        "fallback": "three.js 실패 · reduced-motion → 정적 투명 이미지, 이미지도 실패하면 원형 틀",
+        "assets": {
+          "background": [
+            "design/assets-src/blender/l02-photo-clay-render.webp (정지) · blender/l02-photo-clay.glb (3D)",
+            "design/assets-src/blender/l02-sms-clay-render.webp (정지) · blender/l02-sms-clay.glb (3D)",
+            "design/assets-src/blender/l02-bookmark-clay-render.webp (정지) · blender/l02-bookmark-clay.glb (3D)",
+            "design/assets-src/blender/l02-mappin-clay-render.webp (정지) · blender/l02-mappin-clay.glb (3D)",
+            "design/assets-src/blender/l02-receipt-clay-render.webp (정지) · blender/l02-receipt-clay.glb (3D)"
+          ],
+          "persona": "codex/l03-persona-{repeat,explore}-clay.webp",
+          "note": "L-02 조각 5개 = Blender 렌더(기존 점토 아이콘 대신). P4 에서 .glb + three.js 로 교체 (정지 렌더는 WebGL 실패 · 움직임 줄이기 · 모바일 대체로 남긴다). 조각 .glb 는 0.5~1.1MB — P4 에서 Draco 압축 · 폴리곤 줄이기"
+        }
+      },
+      "tokens": [
+        "--seed-shadow-s3",
+        "--seed-color-bg-neutral-weak"
+      ],
+      "usedIn": [
+        "hero.default",
+        "background.default",
+        "persona.default",
+        "signup.form-success"
+      ]
+    },
+    {
+      "name": "StickyScene",
+      "reason": "SEED 에 스크롤 연동 고정 장면(sticky + 진행값)이 없다.",
+      "spec": {
+        "structure": "섹션 높이 N×100vh 안에 sticky 1화면 · 스크롤 진행값 0~1 을 자식에 전달",
+        "props": {
+          "frames": "화면 수",
+          "onProgress": "진행값 콜백"
+        },
+        "states": [
+          "pinned",
+          "unpinned(모바일 · reduced-motion: 고정 없이 최종 상태를 세로로 풀어 보임)"
+        ]
+      },
+      "tokens": [
+        "--seed-duration-d6",
+        "--seed-timing-function-enter"
+      ],
+      "usedIn": [
+        "hero.default",
+        "background.default",
+        "solution.default"
+      ]
+    },
+    {
+      "name": "StepList",
+      "reason": "SEED 에 스크롤로 활성 항목이 바뀌는 단계 목록(번호 · 진행선)이 없다.",
+      "spec": {
+        "structure": "번호 원 + 제목 + 설명(활성만) + 세로 진행선. 활성 = brand 채움, 지난 단계 = brand weak, 앞 단계 = 번호 비활성 · 제목 muted(대비 4.5:1 유지)",
+        "props": {
+          "steps": "제목 · 설명 목록",
+          "active": "활성 index"
+        },
+        "states": [
+          "active",
+          "done",
+          "upcoming"
+        ]
+      },
+      "tokens": [
+        "--seed-color-bg-brand-solid",
+        "--seed-color-bg-brand-weak",
+        "--seed-color-stroke-neutral-muted",
+        "--seed-color-fg-neutral-muted"
+      ],
+      "usedIn": [
+        "solution.default",
+        "solution.image-missing"
+      ]
+    },
+    {
+      "name": "PopoutCard",
+      "reason": "SEED 에 폰 화면 밖으로 튀어나오는 부유 카드가 없다.",
+      "spec": {
+        "structure": "흰 카드(r4 · 그림자) + 한두 줄 정보. 폰 3D 공간에서 앞으로 translateZ. 단계마다 내용 교체",
+        "props": {
+          "step": "단계 index"
+        },
+        "states": [
+          "visible",
+          "hidden"
+        ]
+      },
+      "tokens": [
+        "--seed-shadow-s3",
+        "--seed-radius-r4",
+        "--seed-color-palette-gray-00"
+      ],
+      "usedIn": [
+        "solution.default",
+        "hero.default"
+      ]
+    },
+    {
+      "name": "MaskExpandScene",
+      "reason": "SEED 에 글자 사이 마스크가 커져 다음 장면을 여는 전환이 없다(토스 L-04).",
+      "spec": {
+        "structure": "문장 속 검정 둥근 막대가 스크롤에 비례해 커져 화면을 덮고 어두운 문제 구간이 열림. 모바일 · reduced-motion 은 열린 최종 상태",
+        "props": {
+          "progress": "0~1"
+        },
+        "states": [
+          "expanding",
+          "open"
+        ],
+        "assets": "안쪽 장면 design/assets-src/codex/l05-revisit-storefront.webp (1536×1024 · 간판 읽히지 않음) — L-04 → L-05 마스크 확장 전환"
+      },
+      "tokens": [
+        "--seed-color-palette-gray-1000",
+        "--seed-duration-d6"
+      ],
+      "usedIn": [
+        "problem.default"
+      ]
+    },
+    {
+      "name": "TimeGapDiagram",
+      "reason": "SEED 에 비용↔효용 시간차 도식이 없다.",
+      "spec": {
+        "structure": "오늘(수고) → 1주 → 1달 → 6개월(쓸모) 가로 타임라인(PC) · 세로 흐름(모바일)",
+        "props": {},
+        "states": [
+          "default"
+        ],
+        "assets": "design/assets-src/claude/l04-timegap-diagram-horizontal.svg (PC 1200×520) · -vertical.svg (모바일 350×820). 글자 없음 — 라벨은 content.json 키, 앵커는 SVG 머리 주석. SVG 안 색은 P4 에서 SEED 토큰(currentColor + CSS 변수)으로 바꾼다"
+      },
+      "tokens": [
+        "--seed-color-bg-brand-solid",
+        "--seed-color-stroke-neutral-muted"
+      ],
+      "usedIn": [
+        "problem.default"
+      ]
+    },
+    {
+      "name": "PersonaCard",
+      "reason": "SEED 에 일러스트 · 인용 · 여정 마찰을 담는 페르소나 카드가 없다.",
+      "spec": {
+        "structure": "점토 일러스트 + 유형명 + 한 줄 소개 + 아쉬운 순간 인용 + 마찰 장면. PC 2장 나란히 · 모바일 세로",
+        "props": {
+          "type": "repeat|explore"
+        },
+        "states": [
+          "default"
+        ],
+        "assets": "design/assets-src/codex/l03-persona-repeat-clay.webp · l03-persona-explore-clay.webp (투명 · 점토)"
+      },
+      "tokens": [
+        "--seed-radius-r6",
+        "--seed-color-bg-layer-default",
+        "--seed-shadow-s2"
+      ],
+      "usedIn": [
+        "persona.default"
+      ]
+    },
+    {
+      "name": "ValueTile",
+      "reason": "SEED 에 가치 4개를 점토 아이콘과 함께 보이는 타일이 없다.",
+      "spec": {
+        "structure": "점토 아이콘 + 가치명 + 한 줄. 모바일 세로 또는 2열(가로 넘김 없음)",
+        "props": {},
+        "states": [
+          "default"
+        ]
+      },
+      "tokens": [
+        "--seed-radius-r6",
+        "--seed-color-bg-layer-default",
+        "--seed-shadow-s2"
+      ],
+      "usedIn": [
+        "value.default"
+      ]
+    },
+    {
+      "name": "BeforeAfterPair",
+      "reason": "SEED 에 페르소나별 전후 비교 쌍이 없다.",
+      "spec": {
+        "structure": "전(neutral weak) → 후(brand weak) 두 칸 · PC 2열 · 모바일 페르소나마다 한 묶음 세로",
+        "props": {},
+        "states": [
+          "default"
+        ]
+      },
+      "tokens": [
+        "--seed-color-bg-neutral-weak",
+        "--seed-color-bg-brand-weak"
+      ],
+      "usedIn": [
+        "value.default"
+      ]
+    },
+    {
+      "name": "ScenePhoto",
+      "reason": "SEED 에 둥근 실사 장면 카드(이미지 틀 + 실패 대체)가 없다. 히어로의 실사 바탕(토스 T1)은 PRD 요구이고 SafeImg 방식의 실패 대체가 필요하다.",
+      "spec": {
+        "structure": "둥근 카드(r6) 안 실사 이미지 1장(picture: PC wide · 모바일 tall) + 그 위에 PhoneMockup3D · ClayObject 를 겹침",
+        "props": {
+          "variant": "wide|tall"
+        },
+        "states": [
+          "default",
+          "image-missing(틀 + 문구)"
+        ],
+        "assets": "design/assets-src/codex/l01-dining-scene-wide.webp (1536×1024) · l01-dining-scene-tall.webp (1024×1536) — 2x 해상도 유지, 흐리게 줄이지 않는다"
+      },
+      "tokens": [
+        "--seed-radius-r6",
+        "--seed-shadow-s3",
+        "--seed-color-bg-neutral-weak",
+        "--seed-color-fg-neutral-muted"
+      ],
+      "usedIn": [
+        "hero.default",
+        "hero.image-missing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-04",
+  "phase": "after",
+  "screen": "persona",
+  "state": "default",
+  "overlay": null,
+  "url": "/persona?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:1ae7d119433a304dc5244194205866d1580a48a8765619badbe58042a961db91",
+  "measuredAt": "2026-11-05T17:04:44.741Z",
+  "screenshot": "design/04-build/evidence/rv-04--persona--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".persona-card__art",
+      "index": 0,
+      "tag": "div.persona-card__art",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 207.6,
+        "width": 624,
+        "height": 378
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.persona-card__art",
+      "backgroundColor": "rgb(243, 244, 245)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#persona.scene-static.scene-white"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 396.6
+          },
+          "rgb": "rgb(99, 61, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 396.6
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 15.49,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 9.48
+      }
+    },
+    {
+      "selector": ".persona-card__art",
+      "index": 1,
+      "tag": "div.persona-card__art",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 736,
+        "y": 207.6,
+        "width": 624,
+        "height": 378
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.persona-card__art",
+      "backgroundColor": "rgb(243, 244, 245)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#persona.scene-static.scene-white"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 742,
+            "y": 396.6
+          },
+          "rgb": "rgb(203, 196, 196)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 732,
+            "y": 396.6
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 15.49,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 1.72
+      }
+    }
+  ]
+}

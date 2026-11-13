@@ -1,0 +1,582 @@
+{
+ "tool": "evalx.mjs (playwright · CDP 터치 · 운영 빌드 4791)",
+ "measuredAt": "2026-11-13T14:50:51.001Z",
+ "result": {
+  "390x844": {
+   "steps": [
+    {
+     "step": 1,
+     "contentW": 350,
+     "phoneW": 352,
+     "phoneRatio": 1.006,
+     "phoneBleedPx": 0,
+     "phoneBleedRatio": 0,
+     "screenScale": 0.497,
+     "phoneText12px": {
+      "native26": 12.9,
+      "native28": 13.9,
+      "native32": 15.9
+     },
+     "popW": 350,
+     "popRatio": 1,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 671,
+     "popBottom": 832,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 1단계"
+    },
+    {
+     "step": 2,
+     "contentW": 350,
+     "phoneW": 352,
+     "phoneRatio": 1.006,
+     "phoneBleedPx": 0,
+     "phoneBleedRatio": 0,
+     "screenScale": 0.497,
+     "phoneText12px": {
+      "native26": 12.9,
+      "native28": 13.9,
+      "native32": 15.9
+     },
+     "popW": 350,
+     "popRatio": 1,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 744,
+     "popBottom": 832,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 2단계"
+    },
+    {
+     "step": 3,
+     "contentW": 350,
+     "phoneW": 352,
+     "phoneRatio": 1.006,
+     "phoneBleedPx": 0,
+     "phoneBleedRatio": 0,
+     "screenScale": 0.452,
+     "phoneText12px": {
+      "native26": 11.8,
+      "native28": 12.7,
+      "native32": 14.5
+     },
+     "popW": 350,
+     "popRatio": 1,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 700,
+     "popBottom": 832,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 3단계"
+    }
+   ],
+   "records": {
+    "region": "region",
+    "label": "기록 화면 카드 목록",
+    "tabIndex": 0,
+    "snap": "x mandatory",
+    "overscrollX": "contain",
+    "touchAction": "pan-x pan-y",
+    "cardCount": 4,
+    "cardW": 269,
+    "cardToContent": 0.77,
+    "cardToViewport": 0.691,
+    "firstCardLeft": 22,
+    "contentLeft": 20,
+    "bar": [
+     24,
+     24,
+     24,
+     24
+    ]
+   },
+   "recordsKeys": {
+    "before": 0,
+    "afterRight1": {
+     "left": 251,
+     "pos": "4장 중 2번째",
+     "on": 1
+    },
+    "afterRight2": {
+     "left": 540,
+     "pos": "4장 중 3번째",
+     "on": 2
+    },
+    "afterLeft1": {
+     "left": 251,
+     "pos": "4장 중 2번째",
+     "on": 1
+    },
+    "afterTouchSwipe": {
+     "left": 540,
+     "scales": [
+      "0.94",
+      "0.94",
+      "0.995",
+      "0.941"
+     ],
+     "opac": [
+      "0.60",
+      "0.60",
+      "0.97",
+      "0.61"
+     ]
+    }
+   },
+   "press": {
+    "hero-cta": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "h": 52
+     },
+     "down": {
+      "scale": "0.961538",
+      "transform": "none",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "bg": "rgb(134, 43, 0)"
+     }
+    },
+    "nav-menu": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "h": 44
+     },
+     "down": {
+      "scale": "1",
+      "transform": "none",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "bg": "rgba(255, 255, 255, 0)"
+     }
+    },
+    "logo": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s",
+      "h": 44
+     },
+     "down": {
+      "scale": "1",
+      "transform": "none",
+      "tr": "0.15s",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    }
+   },
+   "touchTargets": [
+    {
+     "id": "seed-scale-feedback logo",
+     "h": 44,
+     "w": 89
+    },
+    {
+     "id": "nav-signup",
+     "h": 44,
+     "w": 111
+    },
+    {
+     "id": "nav-menu-button",
+     "h": 44,
+     "w": 44
+    },
+    {
+     "id": "hero-signup",
+     "h": 52,
+     "w": 142
+    }
+   ]
+  },
+  "360x740": {
+   "steps": [
+    {
+     "step": 1,
+     "contentW": 320,
+     "phoneW": 336,
+     "phoneRatio": 1.05,
+     "phoneBleedPx": 60,
+     "phoneBleedRatio": 0.104,
+     "screenScale": 0.474,
+     "phoneText12px": {
+      "native26": 12.3,
+      "native28": 13.3,
+      "native32": 15.2
+     },
+     "popW": 320,
+     "popRatio": 1,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 567,
+     "popBottom": 728,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 1단계"
+    },
+    {
+     "step": 2,
+     "contentW": 320,
+     "phoneW": 336,
+     "phoneRatio": 1.05,
+     "phoneBleedPx": 60,
+     "phoneBleedRatio": 0.104,
+     "screenScale": 0.474,
+     "phoneText12px": {
+      "native26": 12.3,
+      "native28": 13.3,
+      "native32": 15.2
+     },
+     "popW": 320,
+     "popRatio": 1,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 640,
+     "popBottom": 728,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 2단계"
+    },
+    {
+     "step": 3,
+     "contentW": 320,
+     "phoneW": 336,
+     "phoneRatio": 1.05,
+     "phoneBleedPx": 60,
+     "phoneBleedRatio": 0.104,
+     "screenScale": 0.431,
+     "phoneText12px": {
+      "native26": 11.2,
+      "native28": 12.1,
+      "native32": 13.8
+     },
+     "popW": 320,
+     "popRatio": 1,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 596,
+     "popBottom": 728,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 3단계"
+    }
+   ],
+   "records": {
+    "region": "region",
+    "label": "기록 화면 카드 목록",
+    "tabIndex": 0,
+    "snap": "x mandatory",
+    "overscrollX": "contain",
+    "touchAction": "pan-x pan-y",
+    "cardCount": 4,
+    "cardW": 246,
+    "cardToContent": 0.77,
+    "cardToViewport": 0.684,
+    "firstCardLeft": 22,
+    "contentLeft": 20,
+    "bar": [
+     24,
+     24,
+     24,
+     24
+    ]
+   },
+   "recordsKeys": {
+    "before": 0,
+    "afterRight1": {
+     "left": 230,
+     "pos": "4장 중 2번째",
+     "on": 1
+    },
+    "afterRight2": {
+     "left": 496,
+     "pos": "4장 중 3번째",
+     "on": 2
+    },
+    "afterLeft1": {
+     "left": 230,
+     "pos": "4장 중 2번째",
+     "on": 1
+    },
+    "afterTouchSwipe": {
+     "left": 415,
+     "scales": [
+      "0.94",
+      "0.951",
+      "0.985",
+      "0.94"
+     ],
+     "opac": [
+      "0.60",
+      "0.67",
+      "0.90",
+      "0.60"
+     ]
+    }
+   },
+   "press": {
+    "hero-cta": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "h": 52
+     },
+     "down": {
+      "scale": "0.961538",
+      "transform": "none",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "bg": "rgb(134, 43, 0)"
+     }
+    },
+    "nav-menu": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "h": 44
+     },
+     "down": {
+      "scale": "1",
+      "transform": "none",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "bg": "rgba(255, 255, 255, 0)"
+     }
+    },
+    "logo": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s",
+      "h": 44
+     },
+     "down": {
+      "scale": "1",
+      "transform": "none",
+      "tr": "0.15s",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    }
+   },
+   "touchTargets": [
+    {
+     "id": "seed-scale-feedback logo",
+     "h": 44,
+     "w": 89
+    },
+    {
+     "id": "nav-signup",
+     "h": 44,
+     "w": 111
+    },
+    {
+     "id": "nav-menu-button",
+     "h": 44,
+     "w": 44
+    },
+    {
+     "id": "hero-signup",
+     "h": 52,
+     "w": 142
+    }
+   ]
+  },
+  "768x1024": {
+   "steps": [
+    {
+     "step": 1,
+     "contentW": 704,
+     "phoneW": 403,
+     "phoneRatio": 0.573,
+     "phoneBleedPx": 0,
+     "phoneBleedRatio": 0,
+     "screenScale": 0.572,
+     "phoneText12px": {
+      "native26": 14.9,
+      "native28": 16,
+      "native32": 18.3
+     },
+     "popW": 269,
+     "popRatio": 0.382,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 593,
+     "popBottom": 754,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 1단계"
+    },
+    {
+     "step": 2,
+     "contentW": 704,
+     "phoneW": 403,
+     "phoneRatio": 0.573,
+     "phoneBleedPx": 0,
+     "phoneBleedRatio": 0,
+     "screenScale": 0.572,
+     "phoneText12px": {
+      "native26": 14.9,
+      "native28": 16,
+      "native32": 18.3
+     },
+     "popW": 269,
+     "popRatio": 0.382,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 666,
+     "popBottom": 754,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 2단계"
+    },
+    {
+     "step": 3,
+     "contentW": 704,
+     "phoneW": 403,
+     "phoneRatio": 0.573,
+     "phoneBleedPx": 0,
+     "phoneBleedRatio": 0,
+     "screenScale": 0.52,
+     "phoneText12px": {
+      "native26": 13.5,
+      "native28": 14.6,
+      "native32": 16.6
+     },
+     "popW": 269,
+     "popRatio": 0.382,
+     "popMinFont": 16,
+     "popBottomInsideStage": true,
+     "popOverlapsPhoneTextPx": null,
+     "stageTop": 0,
+     "popTop": 637,
+     "popBottom": 769,
+     "pop_opacity": "1",
+     "dotLabel": "3단계 중 3단계"
+    }
+   ],
+   "records": {
+    "region": "region",
+    "label": "기록 화면 카드 목록",
+    "tabIndex": 0,
+    "snap": "x mandatory",
+    "overscrollX": "contain",
+    "touchAction": "pan-x pan-y",
+    "cardCount": 4,
+    "cardW": 311,
+    "cardToContent": 0.441,
+    "cardToViewport": 0.404,
+    "firstCardLeft": 39,
+    "contentLeft": 32,
+    "bar": [
+     24,
+     24,
+     24,
+     24
+    ]
+   },
+   "recordsKeys": {
+    "before": 0,
+    "afterRight1": {
+     "left": 150,
+     "pos": "4장 중 2번째",
+     "on": 1
+    },
+    "afterRight2": {
+     "left": 490,
+     "pos": "4장 중 3번째",
+     "on": 2
+    },
+    "afterLeft1": {
+     "left": 150,
+     "pos": "4장 중 2번째",
+     "on": 1
+    },
+    "afterTouchSwipe": {
+     "left": 335,
+     "scales": [
+      "0.94",
+      "0.96",
+      "0.977",
+      "0.94"
+     ],
+     "opac": [
+      "0.60",
+      "0.73",
+      "0.85",
+      "0.60"
+     ]
+    }
+   },
+   "press": {
+    "hero-cta": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "h": 52
+     },
+     "down": {
+      "scale": "0.961538",
+      "transform": "none",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "bg": "rgb(134, 43, 0)"
+     }
+    },
+    "nav-menu": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "h": 44
+     },
+     "down": {
+      "scale": "1",
+      "transform": "none",
+      "tr": "0.15s, 0.15s, 0.15s",
+      "bg": "rgba(255, 255, 255, 0)"
+     }
+    },
+    "logo": {
+     "rest": {
+      "scale": "1",
+      "tr": "0.15s",
+      "h": 44
+     },
+     "down": {
+      "scale": "1",
+      "transform": "none",
+      "tr": "0.15s",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    }
+   },
+   "touchTargets": [
+    {
+     "id": "seed-scale-feedback logo",
+     "h": 44,
+     "w": 89
+    },
+    {
+     "id": "nav-signup",
+     "h": 44,
+     "w": 111
+    },
+    {
+     "id": "nav-menu-button",
+     "h": 44,
+     "w": 44
+    },
+    {
+     "id": "hero-signup",
+     "h": 52,
+     "w": 142
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,667 @@
+{
+ "viewport": "768x1024",
+ "measuredAt": "2026-11-13T14:46:44.605Z",
+ "tool": "touch-eval (playwright · CDP 실제 터치 스크롤 · vite preview 4791 운영 빌드)",
+ "static": {
+  "fonts": {
+   ".body": {
+    "min": 18,
+    "max": 18,
+    "n": 8
+   },
+   ".lead": {
+    "min": 20,
+    "max": 20,
+    "n": 6
+   },
+   ".cap": {
+    "min": 14,
+    "max": 14,
+    "n": 5
+   },
+   ".h2": {
+    "min": 26,
+    "max": 32,
+    "n": 10
+   },
+   ".h3": {
+    "min": 22,
+    "max": 22,
+    "n": 11
+   },
+   ".stmt": {
+    "min": 32,
+    "max": 32,
+    "n": 3
+   },
+   ".display": {
+    "min": 40,
+    "max": 40,
+    "n": 1
+   }
+  },
+  "small": [],
+  "pins": {
+   "hero-alert": 1.2,
+   "solution-steps": 2.4,
+   "closing": 1.5
+  },
+  "scrollWidth": 768,
+  "clientWidth": 768
+ },
+ "walk": [
+  {
+   "y": 343,
+   "zone": "hero-alert",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup",
+    "hero-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 686,
+   "zone": "hero-alert",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup",
+    "hero-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 1029,
+   "zone": "hero-alert",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 1372,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 1715,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 2058,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 2401,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 2744,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 3087,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 3430,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 3773,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 4116,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 4459,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 4802,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 5145,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 5488,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 5831,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 6174,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 6517,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 6860,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 7203,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 7546,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 7889,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 8232,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 8575,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 8918,
+   "zone": "solution-principles",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 9261,
+   "zone": "solution-principles",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 9604,
+   "zone": "solution-records",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 9947,
+   "zone": "solution-records",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 10290,
+   "zone": "solution-records",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 10633,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 10976,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 11319,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 11662,
+   "zone": "value-gains",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 12005,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 12348,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 12691,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 13034,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 13377,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "closing-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 13720,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "closing-signup"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 14063,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "closing-signup",
+    "signup-submit"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 343
+  },
+  {
+   "y": 14358,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "signup-submit"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 295
+  },
+  {
+   "y": 14358,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "signup-submit"
+   ],
+   "sw": 768,
+   "cw": 768,
+   "delta": 0
+  }
+ ],
+ "bottomCta": {
+  "maxHeight": 76,
+  "mismatches": [],
+  "hiddenOnFirstScreen": true,
+  "visibleSignupButtonsAfterFirstNotOne": [
+   {
+    "y": 14063,
+    "zone": "signup",
+    "n": 2,
+    "btns": [
+     "closing-signup",
+     "signup-submit"
+    ]
+   }
+  ],
+  "hiddenZonesSeen": [
+   "hero-alert",
+   "solution",
+   "solution-records",
+   "closing",
+   "signup"
+  ],
+  "shownZonesSeen": [
+   "background",
+   "persona",
+   "problem",
+   "problem-effects",
+   "solution-principles",
+   "value",
+   "value-gains"
+  ]
+ },
+ "overflow": {
+  "maxScrollWidthMinusClient": 0
+ },
+ "jump": {
+  "steps": 257,
+  "median": 45,
+  "maxDeviationPx": 0,
+  "over2": 0,
+  "firstBad": []
+ },
+ "empty": {
+  "vh": 1024,
+  "limit": 410,
+  "top3": [
+   {
+    "gap": 284,
+    "after": "모인 기록이 없어 알려줄 ",
+    "before": "그러면 이런 일이 생겨요",
+    "at": 5617
+   },
+   {
+    "gap": 200,
+    "after": "그 자리에서 기록을 바로 ",
+    "before": "쓰면 이런 게 남아요",
+    "at": 12030
+   },
+   {
+    "gap": 184,
+    "after": "점심 전에 오늘은 어디 가",
+    "before": "그게 왜 문제일까요?",
+    "at": 3910
+   }
+  ],
+  "maxGap": 284,
+  "fill": {
+   ".tha": {
+    "stageH": 1024,
+    "contentSpan": 747,
+    "ratio": 0.73
+   },
+   ".tst__track": {
+    "stageH": 1024,
+    "contentSpan": 1024,
+    "ratio": 1
+   },
+   ".tcl": {
+    "stageH": 1024,
+    "contentSpan": 1024,
+    "ratio": 1
+   }
+  }
+ },
+ "showZoneBottom": {
+  "background": 96,
+  "persona": 96,
+  "problem": 220,
+  "problem-effects": 63,
+  "solution-principles": 120,
+  "value": 112,
+  "value-gains": 80
+ },
+ "consoleErrors": []
+}

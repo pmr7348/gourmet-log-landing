@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-20",
+  "phase": "after",
+  "screen": "solution",
+  "state": "default",
+  "overlay": null,
+  "url": "/solution?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:33.221Z",
+  "screenshot": "design/04-build/evidence/rv-20--solution--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".popout__badge",
+      "index": 0,
+      "tag": "span.seed-badge__root.seed-badge__root--size_medium",
+      "text": "가장 가까워요",
+      "disabled": false,
+      "rect": {
+        "x": 1229.6,
+        "y": 265.4,
+        "width": 82.6,
+        "height": 22.2
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(185, 57, 1)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_medium",
+      "backgroundColor": "rgb(255, 242, 236)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.popout.solution__popout"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1235.6,
+            "y": 276.5
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1225.6,
+            "y": 276.5
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.25,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 1.1
+      }
+    }
+  ]
+}

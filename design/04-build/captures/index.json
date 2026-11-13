@@ -1,0 +1,458 @@
+{
+  "codeHash": "sha256:f4f20be2ddd227805d29525a6211665cd651c3b45c07f533676ff451b76499a9",
+  "capturedAt": "2026-11-13T14:53:21.351Z",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "baseUrl": "http://localhost:5768",
+  "captures": [
+    {
+      "screen": "nav",
+      "state": "default",
+      "url": "/nav?state=default",
+      "file": "design/04-build/captures/nav--default.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "nav",
+      "state": "scrolled",
+      "url": "/nav?state=scrolled",
+      "file": "design/04-build/captures/nav--scrolled.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "nav",
+      "state": "scrolled-dark",
+      "url": "/nav?state=scrolled-dark",
+      "file": "design/04-build/captures/nav--scrolled-dark.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "nav-mobile",
+      "state": "default",
+      "url": "/nav-mobile?state=default",
+      "file": "design/04-build/captures/nav-mobile--default.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "nav-mobile",
+      "state": "default",
+      "overlay": "mobile-menu",
+      "kind": "sheet",
+      "url": "/nav-mobile?state=default",
+      "file": "design/04-build/captures/nav-mobile--default--mobile-menu.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "nav-mobile",
+      "state": "scrolled",
+      "url": "/nav-mobile?state=scrolled",
+      "file": "design/04-build/captures/nav-mobile--scrolled.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "nav-mobile",
+      "state": "scrolled-dark",
+      "url": "/nav-mobile?state=scrolled-dark",
+      "file": "design/04-build/captures/nav-mobile--scrolled-dark.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "hero",
+      "state": "default",
+      "url": "/hero?state=default",
+      "file": "design/04-build/captures/hero--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "hero",
+      "state": "default",
+      "url": "/hero?state=default",
+      "file": "design/04-build/captures/hero--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "hero",
+      "state": "image-missing",
+      "url": "/hero?state=image-missing",
+      "file": "design/04-build/captures/hero--image-missing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "hero",
+      "state": "image-missing",
+      "url": "/hero?state=image-missing",
+      "file": "design/04-build/captures/hero--image-missing@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "hero-alert",
+      "state": "default",
+      "url": "/hero-alert?state=default",
+      "file": "design/04-build/captures/hero-alert--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "hero-alert",
+      "state": "default",
+      "url": "/hero-alert?state=default",
+      "file": "design/04-build/captures/hero-alert--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "hero-alert",
+      "state": "image-missing",
+      "url": "/hero-alert?state=image-missing",
+      "file": "design/04-build/captures/hero-alert--image-missing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "hero-alert",
+      "state": "image-missing",
+      "url": "/hero-alert?state=image-missing",
+      "file": "design/04-build/captures/hero-alert--image-missing@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "background",
+      "state": "default",
+      "url": "/background?state=default",
+      "file": "design/04-build/captures/background--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "background",
+      "state": "default",
+      "url": "/background?state=default",
+      "file": "design/04-build/captures/background--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "persona",
+      "state": "default",
+      "url": "/persona?state=default",
+      "file": "design/04-build/captures/persona--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "persona",
+      "state": "default",
+      "url": "/persona?state=default",
+      "file": "design/04-build/captures/persona--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "problem-gap",
+      "state": "default",
+      "url": "/problem-gap?state=default",
+      "file": "design/04-build/captures/problem-gap--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "problem-gap",
+      "state": "default",
+      "url": "/problem-gap?state=default",
+      "file": "design/04-build/captures/problem-gap--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "problem-effects",
+      "state": "default",
+      "url": "/problem-effects?state=default",
+      "file": "design/04-build/captures/problem-effects--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "problem-effects",
+      "state": "default",
+      "url": "/problem-effects?state=default",
+      "file": "design/04-build/captures/problem-effects--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "solution-steps",
+      "state": "default",
+      "url": "/solution-steps?state=default",
+      "file": "design/04-build/captures/solution-steps--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "solution-steps",
+      "state": "default",
+      "url": "/solution-steps?state=default",
+      "file": "design/04-build/captures/solution-steps--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "solution-steps",
+      "state": "image-missing",
+      "url": "/solution-steps?state=image-missing",
+      "file": "design/04-build/captures/solution-steps--image-missing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "solution-steps",
+      "state": "image-missing",
+      "url": "/solution-steps?state=image-missing",
+      "file": "design/04-build/captures/solution-steps--image-missing@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "solution-principles",
+      "state": "default",
+      "url": "/solution-principles?state=default",
+      "file": "design/04-build/captures/solution-principles--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "solution-principles",
+      "state": "default",
+      "url": "/solution-principles?state=default",
+      "file": "design/04-build/captures/solution-principles--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "solution-records",
+      "state": "default",
+      "url": "/solution-records?state=default",
+      "file": "design/04-build/captures/solution-records--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "solution-records",
+      "state": "default",
+      "url": "/solution-records?state=default",
+      "file": "design/04-build/captures/solution-records--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "solution-records",
+      "state": "image-missing",
+      "url": "/solution-records?state=image-missing",
+      "file": "design/04-build/captures/solution-records--image-missing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "solution-records",
+      "state": "image-missing",
+      "url": "/solution-records?state=image-missing",
+      "file": "design/04-build/captures/solution-records--image-missing@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "value-compare",
+      "state": "default",
+      "url": "/value-compare?state=default",
+      "file": "design/04-build/captures/value-compare--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "value-compare",
+      "state": "default",
+      "url": "/value-compare?state=default",
+      "file": "design/04-build/captures/value-compare--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "value-gains",
+      "state": "default",
+      "url": "/value-gains?state=default",
+      "file": "design/04-build/captures/value-gains--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "value-gains",
+      "state": "default",
+      "url": "/value-gains?state=default",
+      "file": "design/04-build/captures/value-gains--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "closing",
+      "state": "default",
+      "url": "/closing?state=default",
+      "file": "design/04-build/captures/closing--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "closing",
+      "state": "default",
+      "url": "/closing?state=default",
+      "file": "design/04-build/captures/closing--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "closing",
+      "state": "image-missing",
+      "url": "/closing?state=image-missing",
+      "file": "design/04-build/captures/closing--image-missing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "closing",
+      "state": "image-missing",
+      "url": "/closing?state=image-missing",
+      "file": "design/04-build/captures/closing--image-missing@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "default",
+      "url": "/signup?state=default",
+      "file": "design/04-build/captures/signup--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "default",
+      "overlay": "app-pending-dialog",
+      "kind": "dialog",
+      "url": "/signup?state=default",
+      "file": "design/04-build/captures/signup--default--app-pending-dialog@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "default",
+      "overlay": "privacy-dialog",
+      "kind": "dialog",
+      "url": "/signup?state=default",
+      "file": "design/04-build/captures/signup--default--privacy-dialog@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "default",
+      "url": "/signup?state=default",
+      "file": "design/04-build/captures/signup--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "default",
+      "overlay": "app-pending-dialog",
+      "kind": "dialog",
+      "url": "/signup?state=default",
+      "file": "design/04-build/captures/signup--default--app-pending-dialog@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "default",
+      "overlay": "privacy-dialog",
+      "kind": "dialog",
+      "url": "/signup?state=default",
+      "file": "design/04-build/captures/signup--default--privacy-dialog@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "form-invalid",
+      "url": "/signup?state=form-invalid",
+      "file": "design/04-build/captures/signup--form-invalid@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "form-invalid",
+      "url": "/signup?state=form-invalid",
+      "file": "design/04-build/captures/signup--form-invalid@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "form-submitting",
+      "url": "/signup?state=form-submitting",
+      "file": "design/04-build/captures/signup--form-submitting@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "form-submitting",
+      "url": "/signup?state=form-submitting",
+      "file": "design/04-build/captures/signup--form-submitting@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "form-success",
+      "url": "/signup?state=form-success",
+      "file": "design/04-build/captures/signup--form-success@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "form-success",
+      "url": "/signup?state=form-success",
+      "file": "design/04-build/captures/signup--form-success@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "form-duplicate",
+      "url": "/signup?state=form-duplicate",
+      "file": "design/04-build/captures/signup--form-duplicate@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "form-duplicate",
+      "url": "/signup?state=form-duplicate",
+      "file": "design/04-build/captures/signup--form-duplicate@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "signup",
+      "state": "form-error",
+      "url": "/signup?state=form-error",
+      "file": "design/04-build/captures/signup--form-error@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "signup",
+      "state": "form-error",
+      "url": "/signup?state=form-error",
+      "file": "design/04-build/captures/signup--form-error@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "footer",
+      "state": "default",
+      "url": "/footer?state=default",
+      "file": "design/04-build/captures/footer--default@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "footer",
+      "state": "default",
+      "overlay": "privacy-dialog",
+      "kind": "dialog",
+      "url": "/footer?state=default",
+      "file": "design/04-build/captures/footer--default--privacy-dialog@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "screen": "footer",
+      "state": "default",
+      "url": "/footer?state=default",
+      "file": "design/04-build/captures/footer--default@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "screen": "footer",
+      "state": "default",
+      "overlay": "privacy-dialog",
+      "kind": "dialog",
+      "url": "/footer?state=default",
+      "file": "design/04-build/captures/footer--default--privacy-dialog@mobile.png",
+      "viewport": "mobile"
+    }
+  ]
+}

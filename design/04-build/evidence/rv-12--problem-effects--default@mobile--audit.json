@@ -1,0 +1,290 @@
+{
+  "tool": "measure",
+  "tag": "rv-12",
+  "phase": "audit",
+  "screen": "problem-effects",
+  "state": "default",
+  "overlay": null,
+  "url": "/problem-effects?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:41778e4f13dc69c7de712868755994587c97695f3cbe12aea17c114b92699657",
+  "measuredAt": "2026-11-05T16:25:21.848Z",
+  "screenshot": "design/04-build/evidence/rv-12--problem-effects--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": ".fx-s__copy h2",
+      "index": 0,
+      "tag": "h2.h2",
+      "text": "같은 메뉴 고민이 반복돼요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 465.7,
+        "width": 310,
+        "height": 33.8
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "h2.h2",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 482.6
+          },
+          "rgb": "rgb(77, 73, 71)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 482.6
+          },
+          "rgb": "rgb(18, 13, 9)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.59,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 2.17
+      }
+    },
+    {
+      "selector": ".fx-s__copy h2",
+      "index": 1,
+      "tag": "h2.h2",
+      "text": "별로였던 집에 또 가요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 897.6,
+        "width": 310,
+        "height": 33.8
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "h2.h2",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 914.5
+          },
+          "rgb": "rgb(21, 22, 20)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 914.5
+          },
+          "rgb": "rgb(20, 20, 18)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.59,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.02
+      }
+    },
+    {
+      "selector": ".fx-s__copy h2",
+      "index": 2,
+      "tag": "h2.h2",
+      "text": "누가 물어봐도 바로 꺼내지 못해요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 1321.3,
+        "width": 310,
+        "height": 67.6
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "h2.h2",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 1355.1
+          },
+          "rgb": "rgb(5, 7, 6)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 1355.1
+          },
+          "rgb": "rgb(21, 22, 21)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.59,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": ".fx-s__copy p.lead",
+      "index": 0,
+      "tag": "p.lead",
+      "text": "저번에 뭘 먹었는지 몰라 메뉴판 앞에서 또 멈춰요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 507.5,
+        "width": 310,
+        "height": 25.6
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgba(255, 255, 255, 0.87)",
+      "textFrom": "p.lead",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 520.3
+          },
+          "rgb": "rgb(217, 193, 154)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 520.3
+          },
+          "rgb": "rgb(14, 10, 8)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 10.67,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 11.3
+      }
+    },
+    {
+      "selector": ".fx-s__copy p.lead",
+      "index": 1,
+      "tag": "p.lead",
+      "text": "별로였다는 기억이 흐려져 같은 간판 앞에 다시 서요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 939.4,
+        "width": 310,
+        "height": 51.2
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgba(255, 255, 255, 0.87)",
+      "textFrom": "p.lead",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 965
+          },
+          "rgb": "rgb(2, 3, 6)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 965
+          },
+          "rgb": "rgb(2, 2, 4)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 10.67,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.01
+      }
+    },
+    {
+      "selector": ".fx-s__copy p.lead",
+      "index": 2,
+      "tag": "p.lead",
+      "text": "거기 어땠냐고 물으면 식탁에서 사진첩만 뒤적여요",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 1396.9,
+        "width": 310,
+        "height": 51.2
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgba(255, 255, 255, 0.87)",
+      "textFrom": "p.lead",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 1422.5
+          },
+          "rgb": "rgb(6, 8, 8)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 1422.5
+          },
+          "rgb": "rgb(4, 5, 4)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 10.67,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.02
+      }
+    }
+  ]
+}

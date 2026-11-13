@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-25",
+  "phase": "after",
+  "screen": "problem-effects",
+  "state": "default",
+  "overlay": null,
+  "url": "/problem-effects?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:b7924d8fa05aac43c6a63b91672f58741bee2e6426d496509535c7208318b445",
+  "measuredAt": "2026-11-06T00:02:53.890Z",
+  "screenshot": "design/04-build/evidence/rv-25--problem-effects--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".fx-s__photo--shoe",
+      "index": 0,
+      "tag": "div.scene-photo.fx-s__photo",
+      "text": "별로였던 집에 또 가요 별로였다는 기억이 흐려져 같은 간판 앞에 다시 서",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 573.1,
+        "width": 350,
+        "height": 437.5
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "h2.h2",
+      "backgroundColor": "rgb(43, 46, 53)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(22, 23, 27)",
+        "from": "section#problem-effects.scene-static.fx-sheet"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 791.8
+          },
+          "rgb": "rgb(52, 36, 25)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 791.8
+          },
+          "rgb": "rgb(22, 23, 27)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.59,
+        "surfaceOnBackdrop": 1.32,
+        "pixelSurfaceOnBackdrop": 1.2
+      }
+    },
+    {
+      "selector": ".fx-s__photo--shoe img",
+      "index": 0,
+      "tag": "img.scene-photo__img",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": -601.2,
+        "y": 363.1,
+        "width": 971.3,
+        "height": 647.5
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(243, 244, 245)",
+      "textFrom": "img.scene-photo__img",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(43, 46, 53)",
+        "from": "div.scene-photo.fx-s__photo"
+      },
+      "surface": "rgb(43, 46, 53)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": -595.2,
+            "y": 686.8
+          },
+          "rgb": null
+        },
+        "backdrop": {
+          "at": {
+            "x": 374,
+            "y": 686.8
+          },
+          "rgb": "rgb(22, 23, 27)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 12.34,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

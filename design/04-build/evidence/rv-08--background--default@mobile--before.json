@@ -1,0 +1,245 @@
+{
+  "tool": "measure",
+  "tag": "rv-08",
+  "phase": "before",
+  "screen": "background",
+  "state": "default",
+  "overlay": null,
+  "url": "/background?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:1c7b150f96fdd1aa9110c8b0671a714f523285b4950dd2ea47478fa206339ebd",
+  "measuredAt": "2026-11-04T17:05:29.766Z",
+  "screenshot": "design/04-build/evidence/rv-08--background--default@mobile--before.png",
+  "elements": [
+    {
+      "selector": ".pill__text",
+      "index": 0,
+      "tag": "span.pill__text",
+      "text": "사진은 사진첩에",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 208.1,
+        "width": 113.1,
+        "height": 16
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(225, 77, 0)",
+      "textFrom": "span.pill__text",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "span.seed-badge__root.seed-badge__root--size_large"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 216.1
+          },
+          "rgb": "rgb(225, 77, 0)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 216.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.64,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.64
+      }
+    },
+    {
+      "selector": ".pill__text",
+      "index": 1,
+      "tag": "span.pill__text",
+      "text": "금액은 카드 문자에",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 276.1,
+        "width": 132.8,
+        "height": 16
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(225, 77, 0)",
+      "textFrom": "span.pill__text",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "span.seed-badge__root.seed-badge__root--size_large"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 284.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 284.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.64,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".pill__text",
+      "index": 2,
+      "tag": "span.pill__text",
+      "text": "마음에 든 곳은 인스타 저장에",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 344.1,
+        "width": 203.3,
+        "height": 16
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(225, 77, 0)",
+      "textFrom": "span.pill__text",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "span.seed-badge__root.seed-badge__root--size_large"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 352.1
+          },
+          "rgb": "rgb(255, 216, 132)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 352.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.64,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.24
+      }
+    },
+    {
+      "selector": ".pill__text",
+      "index": 3,
+      "tag": "span.pill__text",
+      "text": "위치는 지도 별표에",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 412.1,
+        "width": 132.8,
+        "height": 16
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(225, 77, 0)",
+      "textFrom": "span.pill__text",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "span.seed-badge__root.seed-badge__root--size_large"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 420.1
+          },
+          "rgb": "rgb(225, 77, 0)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 420.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.64,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.64
+      }
+    },
+    {
+      "selector": ".pill__text",
+      "index": 4,
+      "tag": "span.pill__text",
+      "text": "메뉴는 버려진 영수증에",
+      "disabled": false,
+      "rect": {
+        "x": 40,
+        "y": 480.1,
+        "width": 163.9,
+        "height": 16
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(225, 77, 0)",
+      "textFrom": "span.pill__text",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "span.seed-badge__root.seed-badge__root--size_large"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 46,
+            "y": 488.1
+          },
+          "rgb": "rgb(225, 77, 0)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 36,
+            "y": 488.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.64,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.64
+      }
+    }
+  ]
+}

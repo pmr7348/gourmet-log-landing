@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-22",
+  "phase": "after",
+  "screen": "footer",
+  "state": "default",
+  "overlay": null,
+  "url": "/footer?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:08.754Z",
+  "screenshot": "design/04-build/evidence/rv-22--footer--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".footer__contact a",
+      "index": 0,
+      "tag": "a",
+      "text": "pmr7348@naver.com",
+      "disabled": false,
+      "rect": {
+        "x": 52.2,
+        "y": 107,
+        "width": 134.9,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "a",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "footer#footer.footer"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 58.2,
+            "y": 129
+          },
+          "rgb": "rgb(247, 243, 192)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 48.2,
+            "y": 129
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.22,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.07
+      }
+    },
+    {
+      "selector": ".footer__privacy",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "개인정보처리방침",
+      "disabled": false,
+      "rect": {
+        "x": 203.1,
+        "y": 107,
+        "width": 124.8,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "footer#footer.footer"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 209.1,
+            "y": 129
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 199.1,
+            "y": 129
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

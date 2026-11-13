@@ -1,0 +1,1381 @@
+{
+  "seedVersion": "2.6.1",
+  "screens": {
+    "nav": {
+      "default": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8",
+            "--seed-radius-r2_5"
+          ]
+        },
+        {
+          "element": "section-anchors",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t4-static",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        }
+      ],
+      "scrolled": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "active-anchor",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ]
+        }
+      ],
+      "scrolled-dark": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "active-anchor",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ]
+        }
+      ]
+    },
+    "nav-mobile": {
+      "default": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "signup-button-secondary",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "nav-menu-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "layout": "iconOnly",
+            "size": "medium"
+          }
+        },
+        {
+          "element": "menu-icon",
+          "kind": "seed",
+          "component": "Icon"
+        },
+        {
+          "element": "mobile-menu",
+          "kind": "seed",
+          "component": "ResponsiveDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        }
+      ],
+      "scrolled": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "signup-button-secondary",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "nav-menu-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "layout": "iconOnly",
+            "size": "medium"
+          }
+        },
+        {
+          "element": "bottom-signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-shadow-s3",
+            "--seed-duration-d6",
+            "--seed-timing-function-enter-expressive",
+            "--seed-dimension-x14"
+          ]
+        },
+        {
+          "element": "menu-icon",
+          "kind": "seed",
+          "component": "Icon"
+        }
+      ],
+      "scrolled-dark": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "signup-button-secondary",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "nav-menu-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "layout": "iconOnly",
+            "size": "medium"
+          }
+        },
+        {
+          "element": "bottom-signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-shadow-s3",
+            "--seed-duration-d6",
+            "--seed-timing-function-enter-expressive",
+            "--seed-dimension-x14"
+          ]
+        },
+        {
+          "element": "menu-icon",
+          "kind": "seed",
+          "component": "Icon"
+        }
+      ]
+    },
+    "hero": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "progress-ruler",
+          "kind": "custom",
+          "component": "SceneProgressRuler",
+          "tokens": [
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "hero-photo-card",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-dimension-x10"
+          ]
+        },
+        {
+          "element": "card-expand",
+          "kind": "custom",
+          "component": "MaskExpandScene",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-timing-function-enter-expressive"
+          ]
+        },
+        {
+          "element": "headline",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t14StaticBold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "sub",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t7Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "primary-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-palette-carrot-800",
+            "--seed-color-palette-carrot-900",
+            "--seed-color-palette-static-white"
+          ]
+        },
+        {
+          "element": "cta-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-subtle"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "hero-photo-card",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "headline",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t14StaticBold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "sub",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t7Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "primary-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-palette-carrot-800",
+            "--seed-color-palette-carrot-900",
+            "--seed-color-palette-static-white"
+          ]
+        }
+      ]
+    },
+    "hero-alert": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "hero-photo",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-radius-r6"
+          ]
+        },
+        {
+          "element": "phone-notify-card",
+          "kind": "custom",
+          "component": "AppCard",
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-shadow-s3",
+            "--seed-color-bg-layer-default"
+          ]
+        },
+        {
+          "element": "visit-count-roll",
+          "kind": "custom",
+          "component": "ValueCounterCard",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-radius-r4"
+          ]
+        },
+        {
+          "element": "title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t12Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "desc",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "progress-ruler",
+          "kind": "custom",
+          "component": "SceneProgressRuler",
+          "tokens": [
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-color-fg-neutral"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "hero-photo",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t12Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "desc",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "background": {
+      "default": [
+        {
+          "element": "chip-sentence",
+          "kind": "custom",
+          "component": "ChipSentence",
+          "tokens": [
+            "--seed-radius-full",
+            "--seed-dimension-x2"
+          ]
+        },
+        {
+          "element": "fragment-chip",
+          "kind": "seed",
+          "component": "Chip",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-full"
+          ]
+        },
+        {
+          "element": "fragment-card",
+          "kind": "custom",
+          "component": "AppCard",
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-shadow-s3",
+            "--seed-color-bg-layer-default"
+          ]
+        },
+        {
+          "element": "contrast-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t7Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "persona": {
+      "default": [
+        {
+          "element": "persona-card",
+          "kind": "custom",
+          "component": "PersonaCard",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-dimension-x5"
+          ]
+        },
+        {
+          "element": "type-badge",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "tone": "brand",
+            "variant": "weak",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-palette-carrot-800",
+            "--seed-font-size-t3-static"
+          ]
+        },
+        {
+          "element": "persona-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "persona-quote",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "problem-gap": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "progress-ruler",
+          "kind": "custom",
+          "component": "SceneProgressRuler",
+          "tokens": [
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "bar-expand",
+          "kind": "custom",
+          "component": "MaskExpandScene",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-dimension-x10"
+          ]
+        },
+        {
+          "element": "statement",
+          "kind": "custom",
+          "component": "RevealLines",
+          "tokens": [
+            "--seed-timing-function-enter",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "record-card-tiles",
+          "kind": "custom",
+          "component": "RecordTileTimeline",
+          "tokens": [
+            "--seed-color-palette-static-white",
+            "--seed-color-palette-static-black",
+            "--seed-color-palette-static-black-alpha-200",
+            "--seed-radius-r3",
+            "--seed-shadow-s3",
+            "--seed-dimension-x16",
+            "--seed-duration-d6"
+          ]
+        },
+        {
+          "element": "time-axis-label",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-palette-static-white",
+            "--seed-color-palette-carrot-500"
+          ]
+        },
+        {
+          "element": "axis-stop-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-palette-static-white-alpha-600"
+          ]
+        }
+      ]
+    },
+    "problem-effects": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "effect-photo",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-radius-r6"
+          ]
+        },
+        {
+          "element": "effect-line",
+          "kind": "custom",
+          "component": "RevealLines",
+          "tokens": [
+            "--seed-timing-function-enter",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "effect-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t12Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        }
+      ]
+    },
+    "solution-steps": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "progress-ruler",
+          "kind": "custom",
+          "component": "SceneProgressRuler",
+          "tokens": [
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "return-card",
+          "kind": "custom",
+          "component": "MaskExpandScene",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-timing-function-enter"
+          ]
+        },
+        {
+          "element": "step-list",
+          "kind": "custom",
+          "component": "StepList",
+          "tokens": [
+            "--seed-dimension-x9",
+            "--seed-dimension-x10",
+            "--seed-color-bg-neutral-solid"
+          ]
+        },
+        {
+          "element": "phone-render",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-duration-d6"
+          ]
+        },
+        {
+          "element": "popout-card",
+          "kind": "custom",
+          "component": "AppCard",
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-shadow-s3",
+            "--seed-color-bg-layer-default"
+          ]
+        },
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t13Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "step-desc",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "step-list",
+          "kind": "custom",
+          "component": "StepList",
+          "tokens": [
+            "--seed-dimension-x9",
+            "--seed-dimension-x10"
+          ]
+        },
+        {
+          "element": "phone-render",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t13Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "step-desc",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "solution-principles": {
+      "default": [
+        {
+          "element": "principle-card",
+          "kind": "custom",
+          "component": "ValueCounterCard",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-palette-carrot-100",
+            "--seed-color-palette-blue-100",
+            "--seed-color-palette-gray-100"
+          ]
+        },
+        {
+          "element": "principle-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        }
+      ]
+    },
+    "solution-records": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "progress-ruler",
+          "kind": "custom",
+          "component": "SceneProgressRuler",
+          "tokens": [
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "record-row",
+          "kind": "custom",
+          "component": "CardRow",
+          "tokens": [
+            "--seed-dimension-x5",
+            "--seed-duration-d6",
+            "--seed-dimension-x4",
+            "--seed-dimension-x6",
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "record-card",
+          "kind": "custom",
+          "component": "AppCard",
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-shadow-s3",
+            "--seed-color-bg-layer-default"
+          ]
+        },
+        {
+          "element": "record-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "record-desc",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "record-row",
+          "kind": "custom",
+          "component": "CardRow",
+          "tokens": [
+            "--seed-dimension-x5",
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "record-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "record-desc",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "value-compare": {
+      "default": [
+        {
+          "element": "photo-mosaic",
+          "kind": "custom",
+          "component": "MosaicStage",
+          "tokens": [
+            "--seed-radius-r5",
+            "--seed-dimension-x4"
+          ]
+        },
+        {
+          "element": "ui-tile",
+          "kind": "custom",
+          "component": "AppCard",
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-shadow-s3",
+            "--seed-color-bg-layer-default"
+          ]
+        },
+        {
+          "element": "title-swap",
+          "kind": "custom",
+          "component": "WordSwap",
+          "tokens": [
+            "--seed-timing-function-enter",
+            "--seed-duration-d6"
+          ]
+        },
+        {
+          "element": "persona-label",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "value-gains": {
+      "default": [
+        {
+          "element": "gain-lines",
+          "kind": "custom",
+          "component": "BigLineList",
+          "tokens": [
+            "--seed-color-palette-static-white",
+            "--seed-color-palette-blue-1000"
+          ]
+        },
+        {
+          "element": "gain-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t14StaticBold"
+          },
+          "tokens": [
+            "--seed-color-palette-static-white"
+          ]
+        }
+      ]
+    },
+    "closing": {
+      "default": [
+        {
+          "element": "pinned-scene",
+          "kind": "custom",
+          "component": "PinnedScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter",
+            "--seed-dimension-x16"
+          ]
+        },
+        {
+          "element": "progress-ruler",
+          "kind": "custom",
+          "component": "SceneProgressRuler",
+          "tokens": [
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "night-city-map",
+          "kind": "custom",
+          "component": "NightCityScene",
+          "tokens": [
+            "--seed-color-palette-blue-100",
+            "--seed-color-palette-carrot-500",
+            "--seed-color-palette-static-white",
+            "--seed-radius-r3",
+            "--seed-shadow-s3"
+          ]
+        },
+        {
+          "element": "closing-lines",
+          "kind": "custom",
+          "component": "RevealLines",
+          "tokens": [
+            "--seed-timing-function-enter",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "closing-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-palette-carrot-800",
+            "--seed-color-palette-carrot-900",
+            "--seed-color-palette-static-white"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "night-city-map",
+          "kind": "custom",
+          "component": "NightCityScene",
+          "tokens": [
+            "--seed-color-palette-blue-100"
+          ]
+        },
+        {
+          "element": "closing-lines",
+          "kind": "custom",
+          "component": "RevealLines",
+          "tokens": [
+            "--seed-timing-function-enter",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "closing-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-palette-carrot-800",
+            "--seed-color-palette-carrot-900",
+            "--seed-color-palette-static-white"
+          ]
+        }
+      ]
+    },
+    "signup": {
+      "default": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "consent-checkbox",
+          "kind": "seed",
+          "component": "Checkbox"
+        },
+        {
+          "element": "persona-hint-chip",
+          "kind": "seed",
+          "component": "Chip",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "submit-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        },
+        {
+          "element": "app-download-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          }
+        },
+        {
+          "element": "app-pending-dialog",
+          "kind": "seed",
+          "component": "ResponsiveDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        },
+        {
+          "element": "privacy-dialog",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        }
+      ],
+      "form-invalid": [
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "consent-checkbox",
+          "kind": "seed",
+          "component": "Checkbox"
+        },
+        {
+          "element": "submit-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        },
+        {
+          "element": "field-error",
+          "kind": "seed",
+          "component": "Field",
+          "tokens": [
+            "--seed-color-fg-critical"
+          ]
+        },
+        {
+          "element": "consent-error",
+          "kind": "seed",
+          "component": "Field",
+          "tokens": [
+            "--seed-color-fg-critical"
+          ]
+        }
+      ],
+      "form-submitting": [
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "consent-checkbox",
+          "kind": "seed",
+          "component": "Checkbox"
+        },
+        {
+          "element": "submit-button-pending",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        },
+        {
+          "element": "pending-indicator",
+          "kind": "seed",
+          "component": "LoadingIndicator"
+        }
+      ],
+      "form-success": [
+        {
+          "element": "success-callout",
+          "kind": "seed",
+          "component": "Callout",
+          "tokens": [
+            "--seed-color-bg-positive-weak"
+          ]
+        },
+        {
+          "element": "success-icon",
+          "kind": "seed",
+          "component": "Icon",
+          "tokens": [
+            "--seed-color-fg-brand",
+            "--seed-dimension-x12"
+          ]
+        }
+      ],
+      "form-duplicate": [
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "duplicate-banner",
+          "kind": "seed",
+          "component": "PageBanner",
+          "props": {
+            "variant": "weak",
+            "tone": "warning"
+          },
+          "tokens": [
+            "--seed-color-bg-warning-weak"
+          ]
+        },
+        {
+          "element": "use-other-email-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "large"
+          }
+        }
+      ],
+      "form-error": [
+        {
+          "element": "error-banner",
+          "kind": "seed",
+          "component": "PageBanner",
+          "props": {
+            "variant": "weak",
+            "tone": "critical"
+          },
+          "tokens": [
+            "--seed-color-bg-critical-weak"
+          ]
+        },
+        {
+          "element": "retry-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "large"
+          }
+        }
+      ]
+    },
+    "footer": {
+      "default": [
+        {
+          "element": "service-name",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t6-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "contact-email",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t4-static",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "privacy-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          }
+        },
+        {
+          "element": "privacy-dialog",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-16",
+  "phase": "after",
+  "screen": "value-gains",
+  "state": "default",
+  "overlay": null,
+  "url": "/value-gains?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:1ae7d119433a304dc5244194205866d1580a48a8765619badbe58042a961db91",
+  "measuredAt": "2026-11-05T17:04:51.751Z",
+  "screenshot": "design/04-build/evidence/rv-16--value-gains--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".vg__title",
+      "index": 0,
+      "tag": "h2.h3.vg__title",
+      "text": "쓰면 이런 게 남아요",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 232,
+        "width": 1280,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgba(255, 255, 255, 0.87)",
+      "textFrom": "h2.h3.vg__title",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "section#value-gains.scene-static.vg"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 246.8
+          },
+          "rgb": "rgb(3, 36, 81)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 246.8
+          },
+          "rgb": "rgb(3, 36, 81)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

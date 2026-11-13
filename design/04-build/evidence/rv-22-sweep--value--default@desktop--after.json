@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-22-sweep",
+  "phase": "after",
+  "screen": "value",
+  "state": "default",
+  "overlay": null,
+  "url": "/value?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "measuredAt": "2026-11-04T23:55:08.984Z",
+  "screenshot": "design/04-build/evidence/rv-22-sweep--value--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": "button:visible",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "출시 알림 받기",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 950.1,
+        "width": 141.7,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(185, 57, 1)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(185, 57, 1)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 976.1
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 976.1
+          },
+          "rgb": "rgb(255, 246, 243)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 5.76,
+        "pixelSurfaceOnBackdrop": 5.41
+      }
+    }
+  ]
+}

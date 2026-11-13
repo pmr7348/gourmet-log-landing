@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "rv-07",
+  "phase": "audit",
+  "screen": "signup",
+  "state": "default",
+  "overlay": null,
+  "url": "/signup?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:10d8095d8fc0fef4f6076bcc73e4951e6b62fdc66b8464c08148a624452738d0",
+  "measuredAt": "2026-11-04T16:46:27.154Z",
+  "screenshot": "design/04-build/evidence/rv-07--signup--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=signup-consent-detail]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "자세히 보기",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 397.8,
+        "width": 87.2,
+        "height": 32
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 413.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 413.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "label:has([data-testid=signup-consent])",
+      "index": 0,
+      "tag": "label.seed-checkbox__root.seed-checkbox__root--size_medium",
+      "text": "개인정보 수집·이용에 동의합니다 (필수)",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 357.8,
+        "width": 245.2,
+        "height": 32
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-checkbox__label.seed-checkbox__label--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 373.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 373.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=signup-submit]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "신청하기",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 641.8,
+        "width": 302,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(255, 102, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 102, 0)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 667.8
+          },
+          "rgb": "rgb(255, 102, 0)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 667.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 2.94,
+        "surfaceOnBackdrop": 2.94,
+        "pixelSurfaceOnBackdrop": 2.94
+      }
+    }
+  ]
+}

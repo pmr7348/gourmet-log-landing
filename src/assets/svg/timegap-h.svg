@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none" aria-hidden="true">
+  
+  <defs>
+    <linearGradient id="h-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-carrot-500)"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-600)"/>
+    </linearGradient>
+    <linearGradient id="h-bar-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-carrot-400)"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-500)"/>
+    </linearGradient>
+    <linearGradient id="h-axis" x1="150" y1="0" x2="1050" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-carrot-600)"/>
+      <stop offset=".3" style="stop-color:var(--seed-color-palette-carrot-400)"/>
+      <stop offset=".8" style="stop-color:var(--seed-color-palette-gray-400)"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-400)"/>
+    </linearGradient>
+    <linearGradient id="h-curve" x1="860" y1="400" x2="1080" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-carrot-400)" stop-opacity=".2"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-600)"/>
+    </linearGradient>
+    <radialGradient id="h-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 200) scale(170 150)">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-carrot-300)" stop-opacity=".95"/>
+      <stop offset=".5" style="stop-color:var(--seed-color-palette-carrot-200)" stop-opacity=".55"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-100)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-gray-00)"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-100)"/>
+    </linearGradient>
+    <linearGradient id="h-photo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color:var(--seed-color-palette-carrot-400)"/>
+      <stop offset="1" style="stop-color:var(--seed-color-palette-carrot-600)"/>
+    </linearGradient>
+    <pattern id="h-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="14" height="14" style="fill:var(--seed-color-palette-carrot-100)"/>
+      <line x1="0" y1="0" x2="0" y2="14" style="stroke:var(--seed-color-palette-gray-400)" stroke-width="5"/>
+    </pattern>
+    <pattern id="h-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" style="fill:var(--seed-color-palette-gray-400)"/>
+    </pattern>
+    <filter id="h-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" style="flood-color:var(--seed-color-palette-carrot-800)" flood-opacity=".16"/>
+    </filter>
+    <filter id="h-shadow-sm" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" style="flood-color:var(--seed-color-palette-carrot-800)" flood-opacity=".18"/>
+    </filter>
+    <filter id="h-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.6  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 .05 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <clipPath id="h-panel-clip"><rect x="40" y="24" width="1120" height="472" rx="36"/></clipPath>
+  </defs>
+
+  
+  <rect x="40" y="24" width="1120" height="472" rx="36" style="fill:var(--seed-color-palette-gray-100)"/>
+  <g clip-path="url(#h-panel-clip)">
+    <rect x="40" y="24" width="1120" height="472" fill="url(#h-dots)" opacity=".7"/>
+    <rect x="40" y="24" width="1120" height="472" style="fill:var(--seed-color-palette-gray-00)" filter="url(#h-grain)"/>
+  </g>
+  <rect x="40.5" y="24.5" width="1119" height="471" rx="35.5" style="stroke:var(--seed-color-palette-carrot-200)"/>
+
+  
+  <rect x="330" y="120" width="560" height="282" rx="22" fill="url(#h-hatch)" opacity=".85"/>
+  <rect x="330.5" y="120.5" width="559" height="281" rx="21.5" style="stroke:var(--seed-color-palette-gray-400)" stroke-dasharray="3 7"/>
+  
+  <g fill="url(#h-bar-fade)" opacity=".55">
+    <rect x="350" y="352" width="12" height="48" rx="6"/>
+    <rect x="378" y="372" width="12" height="28" rx="6" opacity=".7"/>
+    <rect x="420" y="386" width="12" height="14" rx="6" opacity=".45"/>
+  </g>
+  
+  <g style="fill:var(--seed-color-palette-gray-500)">
+    <circle cx="610" cy="186" r="7"/><circle cx="640" cy="186" r="7" opacity=".7"/><circle cx="670" cy="186" r="7" opacity=".45"/>
+  </g>
+
+  
+  <line x1="150" y1="402" x2="1050" y2="402" stroke="url(#h-axis)" stroke-width="6" stroke-linecap="round"/>
+  <g stroke-width="3" style="fill:var(--seed-color-palette-gray-00);stroke:var(--seed-color-palette-carrot-300)">
+    <circle cx="300" cy="402" r="6"/><circle cx="450" cy="402" r="6"/><circle cx="600" cy="402" r="6"/>
+    <circle cx="750" cy="402" r="6"/><circle cx="900" cy="402" r="6"/>
+  </g>
+  <circle cx="150" cy="402" r="11" style="fill:var(--seed-color-palette-carrot-600)"/>
+  <circle cx="150" cy="402" r="20" style="stroke:var(--seed-color-palette-carrot-600)" stroke-opacity=".22" stroke-width="6"/>
+  <circle cx="1050" cy="402" r="11" stroke-width="4" style="fill:var(--seed-color-palette-gray-00);stroke:var(--seed-color-palette-carrot-500)"/>
+
+  
+  <g filter="url(#h-shadow-sm)">
+    <rect x="160" y="190" width="16" height="210" rx="8" fill="url(#h-bar)"/>
+    <rect x="186" y="214" width="16" height="186" rx="8" fill="url(#h-bar)"/>
+    <rect x="212" y="200" width="16" height="200" rx="8" fill="url(#h-bar)"/>
+    <rect x="238" y="240" width="16" height="160" rx="8" fill="url(#h-bar)"/>
+    <rect x="264" y="262" width="16" height="138" rx="8" fill="url(#h-bar)"/>
+    <rect x="290" y="300" width="16" height="100" rx="8" fill="url(#h-bar)" opacity=".85"/>
+    <rect x="316" y="328" width="16" height="72" rx="8" fill="url(#h-bar)" opacity=".7"/>
+  </g>
+  
+  <g filter="url(#h-shadow)">
+    <rect x="150" y="116" width="58" height="58" rx="18" style="fill:var(--seed-color-palette-gray-00)"/>
+    <rect x="214" y="104" width="58" height="58" rx="18" style="fill:var(--seed-color-palette-gray-00)"/>
+    <rect x="278" y="122" width="58" height="58" rx="18" style="fill:var(--seed-color-palette-gray-00)"/>
+  </g>
+  
+  <g transform="translate(179 145)" style="stroke:var(--seed-color-palette-carrot-600)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-15" y="-10" width="30" height="21" rx="6"/>
+    <path d="M-6 -10 L-3 -15 H3 L6 -10"/>
+    <circle cx="0" cy="0.5" r="5.5"/>
+  </g>
+  
+  <g transform="translate(243 133)" style="stroke:var(--seed-color-palette-carrot-600)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-11 -15 H11 V14 L7 11 L3 14 L-1 11 L-5 14 L-9 11 L-11 14 Z"/>
+    <path d="M-5 -7 H5 M-5 -1 H5 M-5 5 H1"/>
+  </g>
+  
+  <g transform="translate(307 151)" style="stroke:var(--seed-color-palette-carrot-600)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-16" y="-11" width="32" height="22" rx="5"/>
+    <path d="M-9 -4 H-7 M-2 -4 H0 M5 -4 H7 M-9 3 H9"/>
+  </g>
+  <path d="M870 398 C 930 396, 960 360, 985 300 S 1030 200, 1050 178" stroke="url(#h-curve)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+  
+  <g transform="rotate(-6 1010 170)" filter="url(#h-shadow)">
+    <rect x="930" y="110" width="160" height="124" rx="22" fill="url(#h-card)"/>
+    <rect x="930.5" y="110.5" width="159" height="123" rx="21.5" style="stroke:var(--seed-color-palette-carrot-300)" stroke-dasharray="5 6"/>
+    <rect x="948" y="128" width="52" height="52" rx="14" fill="url(#h-photo)" opacity=".85"/>
+    <path d="M956 166 c6 -9 12 -9 18 0 c4 -6 9 -6 14 0" style="stroke:var(--seed-color-palette-gray-00)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <circle cx="988" cy="141" r="5" style="fill:var(--seed-color-palette-gray-00)" opacity=".9"/>
+    <rect x="1012" y="134" width="60" height="10" rx="5" style="fill:var(--seed-color-palette-carrot-300)"/>
+    <rect x="1012" y="154" width="44" height="10" rx="5" style="fill:var(--seed-color-palette-carrot-200)"/>
+    <rect x="948" y="198" width="124" height="12" rx="6" style="fill:var(--seed-color-palette-carrot-200)"/>
+  </g>
+  
+  <g style="fill:var(--seed-color-palette-carrot-500)">
+    <path d="M1108 96 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity=".9"/>
+    <path d="M912 92 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" opacity=".55"/>
+  </g>
+</svg>

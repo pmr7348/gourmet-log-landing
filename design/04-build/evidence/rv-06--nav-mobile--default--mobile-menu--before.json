@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-06",
+  "phase": "before",
+  "screen": "nav-mobile",
+  "state": "default",
+  "overlay": "mobile-menu",
+  "url": "/nav-mobile?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:1c7b150f96fdd1aa9110c8b0671a714f523285b4950dd2ea47478fa206339ebd",
+  "measuredAt": "2026-11-04T17:04:24.169Z",
+  "screenshot": "design/04-build/evidence/rv-06--nav-mobile--default--mobile-menu--before.png",
+  "elements": [
+    {
+      "selector": ".seed-bottom-sheet__closeButton",
+      "index": 0,
+      "tag": "button.seed-bottom-sheet__closeButton.seed-bottom-sheet__closeButton--headerAlign_left",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 346,
+        "y": 478,
+        "width": 28,
+        "height": 28
+      },
+      "fontSize": "13.3333px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "textFrom": "button.seed-bottom-sheet__closeButton.seed-bottom-sheet__closeButton--headerAlign_left",
+      "backgroundColor": "rgb(243, 244, 245)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.seed-bottom-sheet__content.seed-bottom-sheet__content--headerAlign_left"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 352,
+            "y": 492
+          },
+          "rgb": "rgb(243, 244, 245)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 342,
+            "y": 492
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 19.07,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 1.1
+      }
+    },
+    {
+      "selector": ".seed-bottom-sheet__backdrop",
+      "index": 0,
+      "tag": "div.seed-bottom-sheet__backdrop.seed-bottom-sheet__backdrop--headerAlign_left",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.seed-bottom-sheet__backdrop.seed-bottom-sheet__backdrop--headerAlign_left",
+      "backgroundColor": "rgba(0, 0, 0, 0.455)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(139, 139, 139)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 6,
+            "y": 422
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 394,
+            "y": 422
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.01,
+        "surfaceOnBackdrop": 3.41,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

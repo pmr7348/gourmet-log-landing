@@ -1,0 +1,380 @@
+{
+  "tool": "measure",
+  "tag": "rv-04",
+  "phase": "after",
+  "screen": "problem",
+  "state": "default",
+  "overlay": null,
+  "url": "/problem?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:24f448da49ba1033703b53e569c673d724a04b6f487fe50c31e8887f3243a0e4",
+  "measuredAt": "2026-11-04T17:12:16.535Z",
+  "screenshot": "design/04-build/evidence/rv-04--problem--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".timegap__label",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "text": "지금",
+      "disabled": false,
+      "rect": {
+        "x": 104,
+        "y": 395.8,
+        "width": 22.5,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 109.6,
+            "y": 404.8
+          },
+          "rgb": "rgb(67, 150, 211)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 100,
+            "y": 404.8
+          },
+          "rgb": "rgb(247, 247, 247)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "text": "기록하는 수고는 지금 들어요",
+      "disabled": false,
+      "rect": {
+        "x": 98,
+        "y": 429.8,
+        "width": 177,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 104,
+            "y": 440.8
+          },
+          "rgb": "rgb(60, 144, 213)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 94,
+            "y": 440.8
+          },
+          "rgb": "rgb(246, 247, 247)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.19
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 2,
+      "tag": "div.timegap__label.timegap__label--gap",
+      "text": "그 사이 돌아오는 게 없어 기록이 끊겨요",
+      "disabled": false,
+      "rect": {
+        "x": 170,
+        "y": 776.8,
+        "width": 159.1,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 176,
+            "y": 798.8
+          },
+          "rgb": "rgb(251, 240, 235)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 166,
+            "y": 798.8
+          },
+          "rgb": "rgb(254, 243, 238)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.03
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 3,
+      "tag": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "text": "쓸모는 6개월 뒤에 생겨요",
+      "disabled": false,
+      "rect": {
+        "x": 160,
+        "y": 971.8,
+        "width": 159.7,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 166,
+            "y": 982.8
+          },
+          "rgb": "rgb(108, 110, 112)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 156,
+            "y": 982.8
+          },
+          "rgb": "rgb(246, 246, 247)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.74
+      }
+    },
+    {
+      "selector": ".timegap__label",
+      "index": 4,
+      "tag": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "text": "6개월 뒤",
+      "disabled": false,
+      "rect": {
+        "x": 104,
+        "y": 1129.8,
+        "width": 45,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3StaticMedium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(26, 28, 32)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 110,
+            "y": 1138.8
+          },
+          "rgb": "rgb(74, 28, 32)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 100,
+            "y": 1138.8
+          },
+          "rgb": "rgb(246, 246, 246)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 13.15
+      }
+    },
+    {
+      "selector": ".problem__badges .seed-badge__root",
+      "index": 0,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "같은 메뉴 고민이 반복돼요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 1292.8,
+        "width": 195.8,
+        "height": 38.4
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgba(255, 255, 255, 0.125)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(55, 56, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 1312
+          },
+          "rgb": "rgb(54, 56, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 1312
+          },
+          "rgb": "rgb(26, 28, 32)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 11.68,
+        "surfaceOnBackdrop": 1.46,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    },
+    {
+      "selector": ".problem__badges .seed-badge__root",
+      "index": 1,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "별로였던 집에 또 가요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 1339.2,
+        "width": 168.2,
+        "height": 38.4
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgba(255, 255, 255, 0.125)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(55, 56, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 1358.4
+          },
+          "rgb": "rgb(54, 56, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 1358.4
+          },
+          "rgb": "rgb(26, 28, 32)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 11.68,
+        "surfaceOnBackdrop": 1.46,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    },
+    {
+      "selector": ".problem__badges .seed-badge__root",
+      "index": 2,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "누가 물어봐도 바로 꺼내지 못해요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 1385.6,
+        "width": 241.2,
+        "height": 38.4
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgba(255, 255, 255, 0.125)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(55, 56, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 1404.8
+          },
+          "rgb": "rgb(54, 56, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 1404.8
+          },
+          "rgb": "rgb(26, 28, 32)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 11.68,
+        "surfaceOnBackdrop": 1.46,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    }
+  ]
+}

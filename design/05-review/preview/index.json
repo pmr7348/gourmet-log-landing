@@ -1,0 +1,135 @@
+{
+  "previewHash": "sha256:8a79a8dee8b45a5639ef1c23925b5d8867fb3695e1c2a8402651050f7450c458",
+  "capturedAt": "2026-11-05T15:19:00.313Z",
+  "screens": [
+    "hero",
+    "problem-gap",
+    "solution-steps",
+    "closing"
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "baseUrl": "http://localhost:5768",
+  "captures": [
+    {
+      "variant": "A",
+      "screen": "hero",
+      "url": "/src/preview/a/index.html?screen=hero",
+      "file": "design/05-review/preview/a--hero@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "A",
+      "screen": "hero",
+      "url": "/src/preview/a/index.html?screen=hero",
+      "file": "design/05-review/preview/a--hero@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "A",
+      "screen": "problem-gap",
+      "url": "/src/preview/a/index.html?screen=problem-gap",
+      "file": "design/05-review/preview/a--problem-gap@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "A",
+      "screen": "problem-gap",
+      "url": "/src/preview/a/index.html?screen=problem-gap",
+      "file": "design/05-review/preview/a--problem-gap@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "A",
+      "screen": "solution-steps",
+      "url": "/src/preview/a/index.html?screen=solution-steps",
+      "file": "design/05-review/preview/a--solution-steps@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "A",
+      "screen": "solution-steps",
+      "url": "/src/preview/a/index.html?screen=solution-steps",
+      "file": "design/05-review/preview/a--solution-steps@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "A",
+      "screen": "closing",
+      "url": "/src/preview/a/index.html?screen=closing",
+      "file": "design/05-review/preview/a--closing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "A",
+      "screen": "closing",
+      "url": "/src/preview/a/index.html?screen=closing",
+      "file": "design/05-review/preview/a--closing@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "B",
+      "screen": "hero",
+      "url": "/src/preview/b/index.html?screen=hero",
+      "file": "design/05-review/preview/b--hero@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "B",
+      "screen": "hero",
+      "url": "/src/preview/b/index.html?screen=hero",
+      "file": "design/05-review/preview/b--hero@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "B",
+      "screen": "problem-gap",
+      "url": "/src/preview/b/index.html?screen=problem-gap",
+      "file": "design/05-review/preview/b--problem-gap@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "B",
+      "screen": "problem-gap",
+      "url": "/src/preview/b/index.html?screen=problem-gap",
+      "file": "design/05-review/preview/b--problem-gap@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "B",
+      "screen": "solution-steps",
+      "url": "/src/preview/b/index.html?screen=solution-steps",
+      "file": "design/05-review/preview/b--solution-steps@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "B",
+      "screen": "solution-steps",
+      "url": "/src/preview/b/index.html?screen=solution-steps",
+      "file": "design/05-review/preview/b--solution-steps@mobile.png",
+      "viewport": "mobile"
+    },
+    {
+      "variant": "B",
+      "screen": "closing",
+      "url": "/src/preview/b/index.html?screen=closing",
+      "file": "design/05-review/preview/b--closing@desktop.png",
+      "viewport": "desktop"
+    },
+    {
+      "variant": "B",
+      "screen": "closing",
+      "url": "/src/preview/b/index.html?screen=closing",
+      "file": "design/05-review/preview/b--closing@mobile.png",
+      "viewport": "mobile"
+    }
+  ]
+}

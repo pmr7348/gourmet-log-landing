@@ -1,0 +1,118 @@
+{
+ "tool": "dlg.mjs (playwright · 운영 빌드 4791) · 다이얼로그를 연 상태에서 elementFromPoint 로 내비 위를 눌렀을 때 맞는 요소",
+ "measuredAt": "2026-11-13T14:46:36.875Z",
+ "result": {
+  "pc": {
+   "app-pending-dialog": {
+    "contentClickable": true,
+    "dialogTop": 169,
+    "dialogBottom": 441,
+    "navBottom": 64,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 609
+   },
+   "privacy-dialog": {
+    "contentClickable": true,
+    "dialogTop": 61,
+    "dialogBottom": 548,
+    "navBottom": 64,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 609
+   }
+  },
+  "pc2": {
+   "app-pending-dialog": {
+    "contentClickable": true,
+    "dialogTop": 314,
+    "dialogBottom": 586,
+    "navBottom": 64,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 900
+   },
+   "privacy-dialog": {
+    "contentClickable": true,
+    "dialogTop": 103,
+    "dialogBottom": 797,
+    "navBottom": 64,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 900
+   }
+  },
+  "s": {
+   "app-pending-dialog": {
+    "contentClickable": true,
+    "dialogTop": 582,
+    "dialogBottom": 844,
+    "navBottom": 56,
+    "navHit": [
+     "seed-bottom-sheet__positioner seed-botto",
+     "seed-bottom-sheet__positioner seed-botto",
+     "seed-bottom-sheet__positioner seed-botto"
+    ],
+    "navSignupHit": "seed-bottom-sheet__positioner seed-botto",
+    "vh": 844
+   },
+   "privacy-dialog": {
+    "contentClickable": true,
+    "dialogTop": 84,
+    "dialogBottom": 760,
+    "navBottom": 56,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 844
+   }
+  },
+  "m": {
+   "app-pending-dialog": {
+    "contentClickable": true,
+    "dialogTop": 376,
+    "dialogBottom": 648,
+    "navBottom": 64,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 1024
+   },
+   "privacy-dialog": {
+    "contentClickable": true,
+    "dialogTop": 165,
+    "dialogBottom": 859,
+    "navBottom": 64,
+    "navHit": [
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con",
+     "seed-content-dialog__positioner seed-con"
+    ],
+    "navSignupHit": "seed-content-dialog__positioner seed-con",
+    "vh": 1024
+   }
+  }
+ }
+}

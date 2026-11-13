@@ -1,0 +1,24 @@
+# SEED 목록 (설치된 패키지에서 확인)
+
+- @seed-design/react 2.6.1 · @seed-design/css 2.9.2
+- 출처: `node_modules/@seed-design/react/lib/index.d.ts` (값 export 573개) · `node_modules/@seed-design/css/all.css` 의 `--seed-…` 변수 602개 · `css/recipes/*.d.ts`
+- 이 목록 밖의 이름은 매핑에 쓰지 않는다. 확인 스크립트: scripts/lib/seed.mjs (check-rules 가 같은 목록으로 대조)
+
+## 컴포넌트 (하위 부품 제외 105개)
+Accordion · ActionButton · ActionChip · ActionSheet · Article · AspectRatio · AttachmentDisplay · AttachmentInput · Avatar · Badge · BottomSheet · Box · BreakpointProvider · Callout · Celsius · CheckSelectBox · Checkbox · Chip · Column · ConsistentWidth · ContentDialog · ContentPlaceholder · ContextualFloatingButton · ContinuousDatePicker · ControlChip · Count · DatePicker · Dialog · Divider · ExtendedActionSheet · ExtendedFab · Fab · Field · Flex · Float · Footer · Grid · HStack · HelpBubble · Icon · IdentityPlaceholder · ImageFrame · Inline · Layout · LinkContent · List · LoadingIndicator · MannerTemp · Menu · NavigationMenu · NotificationBadge · PageBanner · Portal · PrefixIcon · ProgressCircle · PullToRefresh · QuantityPicker · RadioGroup · RadioSelectBox · ReactionButton · ResponsiveDialog · ResponsivePair · ResponsiveSidePanel · ScaleFeedback · ScrollFog · SegmentedControl · Select · SideNavigation · SidePanel · Skeleton · Slider · Snackbar · Stack · SuffixIcon · SwipeableMenuSheet · Switch · Tabs · TagGroup · Text · TimePicker · ToggleButton · TwoMonthDatePicker · VStack · VisuallyHidden · WeekDatePicker · WheelPicker · compareDates · dateKey · dateOnOrAfter · dateOnOrBefore · excludeDates · isSameDate · maxSelectionCount · pullToRefreshPreventPull · rangeDayCountAtLeast · rangeDayCountAtMost · tabsCarouselPreventDrag · useBreakpoint · useBreakpointValue · useResponsiveDialogContext · useResponsiveSidePanelContext · useScaleFeedback · useSnackbarAdapter · useSnackbarContext · useTextFieldWithGraphemes
+
+## 이번 매핑에서 쓰는 컴포넌트와 확인한 props
+- ActionButton: variant = brandSolid | neutralSolid | neutralWeak | criticalSolid | brandOutline | neutralOutline | ghost · size = xsmall(32) | small(36) | medium(40) | large(52) · layout = withText | iconOnly (css/recipes/action-button.d.ts)
+- Badge: size = medium | large · variant = weak | solid | outline · tone = neutral | brand | informative | positive | warning | critical
+- Text: textStyle = t1~t14 + Regular|Medium|Bold (+Static) · color = fg.* (react/lib/components/Text/Text.d.ts)
+- 그 밖: Icon · Callout · PageBanner(PageBannerRoot · Content · Body · Title · Description · Button · CloseButton — variant = weak | solid · tone = neutral | informative | positive | warning | critical | magic; InlineBanner 는 @deprecated 라 쓰지 않는다) · TextField · Checkbox · Chip · ResponsiveDialog · ContentDialog · LoadingIndicator · Field
+
+## 토큰 그룹 (이름 접두 · 개수)
+- --seed… (602)
+
+## 이번 시안 · 규칙에서 쓰는 토큰
+- 색: --seed-color-bg-brand-solid · bg-brand-weak · bg-neutral-weak · bg-neutral-solid · bg-layer-default · bg-layer-basement · fg-neutral · fg-neutral-muted · fg-neutral-subtle · fg-neutral-inverted · fg-brand · stroke-neutral-muted · palette-gray-00/100/200/800/900/1000 · palette-carrot-100/200/300/400/900/1000 · palette-yellow-100 · palette-static-black-alpha-300/500 · palette-static-white-alpha-200/300/700
+- 간격: --seed-dimension-x1 ~ x16 (x1=4 · x2=8 · x3=12 · x4=16 · x5=20 · x6=24 · x8=32 · x10=40 · x12=48 · x14=56 · x16=64)
+- 글자: --seed-font-size-t3-static(13) · t4(14) · t5(16) · t6(18) · t7(20) · t8(22) · t10(26) · t11(28) · t12(32) · t13(40) · t14(48) · --seed-font-weight-medium/bold
+- 모서리: --seed-radius-r1 ~ r6(24) · full · 그림자: --seed-shadow-s1~s3 · 모션: --seed-duration-d3~d6 · --seed-timing-function-enter/easing/enter-expressive
+- 폰트 패밀리: --seed-font-family

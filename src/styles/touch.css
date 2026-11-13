@@ -1,0 +1,1086 @@
+/* 모바일 · 태블릿(touch) 배치 · 연출 — design-rules 부록 M1~M13. 값은 SEED 토큰만 (연출 비율 상수는 M12 예외 ⑤).
+   구간: S 360~767 · M 768~1023 · L 1024~1279 · PC ≥1280(여기서 바꾸지 않는다). 움직임은 html[data-motion="touch"] 아래에서만 — 움직임 줄이기 · PC 는 정지 배치 */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: calc(-1 * var(--seed-dimension-x0_5));
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 연출 공통 3종 (M4) ── */
+/* 1 줄 드러남: 줄 · 블록이 화면 88% 선을 지나면 한 번 — opacity .16 → 1 · blur x2 → 0 · translateY x4 → 0 · d6 · enter-expressive · 줄 간 시차 d3×0.5(≈75ms, JS 가 --rv-d 로 줌) */
+html[data-motion="touch"] [data-rv="line"] {
+  transition-property: opacity, filter, translate;
+  transition-duration: var(--seed-duration-d6);
+  transition-timing-function: var(--seed-timing-function-enter-expressive);
+}
+
+html[data-motion="touch"] [data-rv="line"]:not([data-seen]) {
+  opacity: 0.16;
+  filter: blur(var(--seed-dimension-x2));
+  translate: 0 var(--seed-dimension-x4);
+  will-change: opacity, filter, translate;
+}
+
+html[data-motion="touch"] [data-rv="line"][data-rv-no-blur]:not([data-seen]) {
+  filter: none;
+}
+
+.rv-block {
+  display: block;
+}
+
+/* 2 카드 올라옴: opacity 0 → 1 · translateY x6 → 0 · d6 · enter. 안의 사진은 scale 1.06 → 1 로 같이 정착 */
+html[data-motion="touch"] [data-rv="card"] {
+  transition-property: opacity, translate;
+  transition-duration: var(--seed-duration-d6);
+  transition-timing-function: var(--seed-timing-function-enter);
+}
+
+html[data-motion="touch"] [data-rv="card"]:not([data-seen]) {
+  opacity: 0;
+  translate: 0 var(--seed-dimension-x6);
+}
+
+html[data-motion="touch"] .persona-card__img,
+html[data-motion="touch"] .fx-s__photo .scene-photo__img {
+  transition: scale var(--seed-duration-d6) var(--seed-timing-function-enter);
+}
+
+html[data-motion="touch"] [data-rv="card"]:not([data-seen]) .persona-card__img,
+html[data-motion="touch"] [data-rv="card"]:not([data-seen]) .fx-s__photo .scene-photo__img {
+  scale: 1.06;
+}
+
+/* 3 위치 스크럽(--p 가 스크롤 위치의 함수 · JS 가 lerp .18 로 보간): transform · opacity 만 */
+/* hero: 사진 카드가 위로 빠지며 줄어듦(scale 1 → .94 · translateY 0 → x6) · 사진 안 시차 translateY 0 → x4 */
+html[data-motion="touch"] .hero__cardwrap {
+  transform-origin: 50% 0;
+  will-change: scale, translate;
+}
+
+html[data-motion="touch"] .hero__cardwrap .scene-photo__img {
+  scale: 1.06;
+}
+
+/* background: 조각 카드 3겹 깊이 — 앞겹이 더 크게 translateY ±x3 (JS 가 transform 을 쓴다) */
+html[data-motion="touch"] .bg__frag {
+  will-change: auto;
+}
+
+/* problem-effects · value-gains: JS 가 사진 transform · 줄 opacity · translate 를 쓴다 (위치 스크럽) */
+
+/* problem-gap: 카드가 쌓임(translateY x8 → 0 · 기울기 +2° → 본래 · 위 카드가 아래 카드 위로 얹힘) · 시간 축 선 scaleY 0 → 1(JS) */
+.rt--v .rt-card {
+  will-change: auto;
+}
+
+html[data-motion="touch"] .rt--v .rt-card[data-rv="card"] {
+  transition-property: opacity, translate, transform;
+}
+
+html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
+  translate: 0 var(--seed-dimension-x8);
+  transform: rotate(2deg);
+}
+
+.rt-axisline {
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--seed-dimension-x0_5));
+  width: var(--seed-dimension-x0_5);
+  background: var(--seed-color-palette-static-white);
+  transform-origin: top;
+  transform: scaleY(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── 눌림 반응 (M9): SEED ScaleFeedback 의 --seed-feedback-scale · --seed-feedback-scale-transition ── */
+.logo,
+.mobile-menu__link {
+  transition: var(--seed-feedback-scale-transition, scale var(--seed-duration-pressed-scale) var(--seed-timing-function-pressed-scale));
+}
+
+.logo:active,
+.mobile-menu__link:active {
+  scale: var(--seed-feedback-scale, 1);
+}
+
+.mobile-menu__link:active {
+  background: var(--seed-color-bg-neutral-weak);
+}
+
+/* ── 하단 고정 신청 버튼 (M8) — S 폭 = 콘텐츠 폭 · M 폭 384 가운데 · 스크림 x6 · 높이 ≤ 80 ── */
+.bottom-cta {
+  inset: auto 0 0 0;
+  justify-content: center;
+  height: auto;
+  padding: var(--seed-dimension-x3) var(--seed-dimension-x5) calc(var(--seed-dimension-x3) + env(safe-area-inset-bottom, 0px));
+  /* 전체 높이(스크림 포함) = x3 + 버튼 x14 + x3 = 80 ≤ 80 — 내용을 덮지 않게 위쪽 x3 만 그라데이션으로 사라진다 (M8: 버튼 x14 + 스크림 x6 + 바닥 x3 = 92 라 qa-09 ≤ 80 과 안 맞아 스크림을 x3 으로 줄임 · build-log 에 기록) */
+  background: linear-gradient(to top, var(--seed-color-bg-layer-default) calc(100% - var(--seed-dimension-x3)), transparent);
+  pointer-events: none;
+}
+
+.bottom-cta[data-motion="1"] {
+  transition-property: transform, opacity, visibility;
+  transition-duration: var(--seed-duration-d6);
+  transition-timing-function: var(--seed-timing-function-enter-expressive);
+}
+
+.bottom-cta:not([data-motion="1"]) {
+  transition: none;
+}
+
+.bottom-cta[data-on="0"] {
+  transform: translateY(var(--seed-dimension-x6));
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition-timing-function: var(--seed-timing-function-exit);
+}
+
+.bottom-cta[data-on="1"] {
+  transform: none;
+  opacity: 1;
+}
+
+[class].bottom-cta__button {
+  width: 100%;
+  max-width: calc(var(--seed-dimension-x16) * 6);
+  box-shadow: var(--seed-shadow-s3);
+  pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  [class].bottom-cta__button {
+    max-width: none;
+  }
+}
+
+/* 상단 신청 버튼: 하단 버튼이 나타나면 사라진다(opacity 1 → 0 · translateY 0 → -x2 · d6) — 로고 · 메뉴 버튼만 남음 */
+.nav--mobile .nav__signup {
+  transition:
+    opacity var(--seed-duration-d6) var(--seed-timing-function-enter),
+    translate var(--seed-duration-d6) var(--seed-timing-function-enter),
+    visibility var(--seed-duration-d6);
+}
+
+.nav--mobile[data-bottom] .nav__signup {
+  opacity: 0;
+  translate: 0 calc(-1 * var(--seed-dimension-x2));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── 장면 위아래 여백 · 빈 면 상한 (M2) ── */
+@media (max-width: 767px) {
+  .scene-static {
+    padding-block: var(--seed-dimension-x12);
+  }
+
+  .scene-static .bg,
+  .scene-static .pr,
+  .scene-static .sp {
+    gap: var(--seed-dimension-x6);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .scene-static {
+    padding-block: var(--seed-dimension-x16);
+  }
+}
+
+/* 하단 고정 버튼이 뜨는 7개 장면은 아래 여백 ≥ x14 + x6(80) — 마지막 줄이 버튼에 가린 채 멈추지 않는다 */
+@media (max-width: 1023px) {
+  #background,
+  #persona,
+  #problem,
+  #problem-effects,
+  #solution-principles,
+  #value,
+  #value-gains {
+    padding-bottom: calc(var(--seed-dimension-x14) + var(--seed-dimension-x6) + var(--seed-dimension-x4));
+  }
+}
+
+/* ── 글자 단계 (M2) — 본문 컴포넌트 안 고정 글자를 M 에서 한 단계 올린다 ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .persona-card__intro,
+  .persona-card__text,
+  .hero__s-caption,
+  .big-lines__desc,
+  .bg__line,
+  .frag__sms-body,
+  .vc-tile__name,
+  .vc-tile__body,
+  .vc-tile--list li,
+  [class].chip-info *,
+  .ha-notif__body {
+    font-size: var(--seed-font-size-t6-static);
+  }
+
+  .persona-card__label,
+  .vc-tile__rating,
+  .vc-tile__cap,
+  .vc-tile__head,
+  .frag__cap,
+  .frag__sms-head,
+  .ha-notif__head,
+  .signup-form__hint {
+    font-size: var(--seed-font-size-t4-static);
+  }
+
+  .persona-card__label {
+    font-weight: var(--seed-font-weight-bold);
+  }
+}
+
+/* ── hero (M3) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__card {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero__s-copy {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--seed-dimension-x16) * 10)) auto;
+    column-gap: var(--seed-dimension-x8);
+    align-items: end;
+  }
+
+  .hero__s-copy .lead {
+    grid-row: 1 / span 2;
+  }
+
+  .hero__s-copy .hero__s-cta {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .hero__s-copy .cap {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+.hero__s-cta {
+  display: flex;
+}
+
+.hero__cardwrap {
+  width: 100%;
+}
+
+/* ── hero-alert: 고정 1.2화면 (touch) ── */
+.tha {
+  position: relative;
+  height: calc(1.2 * 100vh);
+  height: calc(1.2 * 100svh);
+  background: var(--seed-color-bg-layer-default);
+  color: var(--seed-color-fg-neutral);
+}
+
+.tha__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.tha__in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x4);
+  padding-top: var(--seed-dimension-x14);
+}
+
+.tha__frame {
+  flex: none;
+}
+
+.tha .ha-plate {
+  transform-origin: 50% 60%;
+}
+
+/* 폰 화면 켜짐 · 알림 카드 · 문장은 JS 가 opacity · translate · scale 을 쓴다 — 처음 상태 */
+.tha .ha-screen__on {
+  opacity: 0;
+}
+
+.tha .ha-pop {
+  opacity: 0;
+}
+
+.tha__t1,
+.tha__t2 {
+  opacity: 0.16;
+}
+
+.tha__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+}
+
+@media (min-width: 768px) {
+  .tha__in {
+    padding-top: var(--seed-dimension-x16);
+  }
+
+  .tha__frame {
+    width: 100%;
+  }
+
+  /* M: 사진 틀을 5:4 로 키워 무대를 70% 이상 채운다 — 사진 판(3:2)은 틀보다 넓게 두고 양옆을 잘라 알림 · 폰 화면 합성 위치(판 비율 %)가 어긋나지 않게 한다 */
+  .tha__frame[data-wide] {
+    aspect-ratio: 5 / 4;
+    max-height: none;
+  }
+
+  .tha__frame[data-wide] .ha-plate {
+    inset: 0 auto 0 50%;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    translate: -50% 0;
+  }
+
+  .tha .ha-plate[data-wide] .ha-pop {
+    right: 31%;
+    width: 42%;
+    top: 14%;
+  }
+
+  .tha__head {
+    max-width: calc(var(--seed-dimension-x16) * 10);
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+/* ── background / persona (M3) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .scene-static .bg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--seed-dimension-x8);
+    align-items: start;
+  }
+
+  .scene-static .bg > .bg__frags,
+  .scene-static .bg > .bg__contrast {
+    grid-column: 1 / -1;
+  }
+
+  .bg__chips {
+    margin-top: 0;
+  }
+
+  .bg__chips .chip-sentence__chips {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bg__contrast {
+    max-width: calc(var(--seed-dimension-x16) * 10);
+    margin-inline: auto;
+  }
+
+  .pr__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--seed-dimension-x6);
+  }
+
+  .persona-card__art {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ── problem-gap (M3): 세로 시간 축 왼쪽 라벨 폭 x16×2 ║ 카드 판 오른쪽 ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .rt--v {
+    zoom: 1;
+    width: 100%;
+    gap: var(--seed-dimension-x8);
+  }
+
+  .rt-row {
+    display: grid;
+    grid-template-columns: calc(var(--seed-dimension-x16) * 2) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--seed-dimension-x4);
+  }
+
+  .rt-row__fan {
+    zoom: 1.7;
+  }
+
+  .rt-row__lab {
+    font-size: var(--seed-font-size-t8-static);
+    padding-top: var(--seed-dimension-x2);
+  }
+
+  .rt-stop {
+    font-size: var(--seed-font-size-t8-static);
+  }
+
+  .gap-s__v {
+    margin-top: var(--seed-dimension-x8);
+  }
+}
+
+@media (max-width: 767px) {
+  .rt-row__lab,
+  .rt-stop {
+    font-size: var(--seed-font-size-t7-static);
+  }
+}
+
+/* 기록 카드 안 칸 이름 · 안내 글자: 읽는 글자 12px 이하 금지 → t3(13) */
+.rt--v .rt-card__rows dt,
+.rt--v .rt-hint {
+  font-size: var(--seed-font-size-t3-static);
+}
+
+.rt--v .rt-card__rows > div {
+  grid-template-columns: calc(var(--seed-dimension-x14) + var(--seed-dimension-x1)) minmax(0, 1fr);
+}
+
+/* ── problem-effects (M3): 사진 1 폭 가득 16:9 · 사진 2 ║ 3 ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .fx-s__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--seed-dimension-x4);
+  }
+
+  .fx-s__item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .fx-s__item:not(:first-child) .fx-s__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .fx-s__item:not(:first-child) .h2 {
+    font-size: var(--seed-font-size-t10-static);
+  }
+}
+
+.fx-s__rv,
+.fx-s__rv .fx-s__photo {
+  height: 100%;
+}
+
+/* ── solution-steps: 고정 2.4화면 (touch) ── */
+.tst__intro {
+  padding-block: var(--seed-dimension-x12) var(--seed-dimension-x6);
+}
+
+.tst__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tst__head .h2 {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--seed-color-palette-gray-100);
+}
+
+.tst__track {
+  position: relative;
+  height: calc(2.4 * 100vh);
+  height: calc(2.4 * 100svh);
+}
+
+.tst__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.tst__in {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x4);
+  padding-top: calc(var(--seed-dimension-x14) + var(--seed-dimension-x3));
+}
+
+.tst__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x3);
+  flex: none;
+}
+
+/* 단계 점 3개: 지금 단계 점이 x5 폭으로 길어짐(scaleX · 비조작) */
+.tst__dots {
+  display: flex;
+  gap: var(--seed-dimension-x1_5);
+}
+
+.tst__dots i {
+  display: block;
+  width: var(--seed-dimension-x5);
+  height: var(--seed-dimension-x2);
+}
+
+.tst__dots i::before {
+  content: "";
+  display: block;
+  width: var(--seed-dimension-x2);
+  height: 100%;
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-palette-gray-500);
+  transform-origin: left center;
+  transition:
+    transform var(--seed-duration-d6) var(--seed-timing-function-enter-expressive),
+    background var(--seed-duration-d6);
+}
+
+.tst__dots i[data-on]::before {
+  transform: scaleX(2.5);
+  background: var(--seed-color-fg-neutral);
+}
+
+/* S: 단계 한 개만 보이게 겹쳐 쌓고 교체(이전 줄 translateY 0 → -x4 · opacity 1 → 0 / 새 줄 x4 → 0 · 0 → 1) */
+.tst__steps {
+  display: grid;
+}
+
+.tst__step {
+  grid-area: 1 / 1;
+  display: block;
+}
+
+.tst__step[data-n="2"],
+.tst__step[data-n="3"] {
+  opacity: 0;
+}
+
+.tst__step:not([data-on]) {
+  pointer-events: none;
+}
+
+.tst__num {
+  display: none;
+}
+
+.tst__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+  width: fit-content;
+  max-width: 100%;
+  background: var(--seed-color-palette-gray-100);
+}
+
+.tst__copy .h3 {
+  font-size: var(--seed-font-size-t10-static);
+  line-height: 1.3;
+}
+
+.tst__copy .body {
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+/* 폰: 콘텐츠 폭의 92% 이상(최대 x16 × 5.5) · 아래 가장자리는 무대 밖으로 흘러도 된다(≤ 22%) */
+.tst__phone {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tst__mock {
+  display: none;
+}
+
+.pz {
+  /* 콘텐츠 폭의 92% 이상 — 좁은 화면에서는 좌우 여백 안쪽으로 x2 씩 더 내밀어 폰 화면 글자를 12px 이상으로 */
+  width: min(calc(100% + var(--seed-dimension-x4)), calc(var(--seed-dimension-x16) * 5.5));
+  padding: var(--seed-dimension-x1_5);
+  border-radius: var(--seed-radius-r6);
+  background: var(--seed-color-palette-static-black);
+  box-shadow: var(--seed-shadow-s3);
+}
+
+.pz__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--seed-radius-r5);
+  background: var(--seed-color-palette-static-white);
+}
+
+.pz__shot {
+  position: absolute;
+  inset: 0;
+}
+
+.pz__shot[data-i="2"],
+.pz__shot[data-i="3"] {
+  opacity: 0;
+}
+
+.pz__shot img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.pz__shot .imgfail {
+  position: absolute;
+  inset: 0;
+}
+
+/* 확대 카드: 폰 화면 핵심의 확대 — 글자 t5(16px) 이상 · 폭 = 콘텐츠 폭 · 그림자 s3 · 폰 아래 가장자리에 걸쳐 둔다 */
+.tst__pops {
+  position: absolute;
+  left: var(--seed-dimension-x5);
+  right: var(--seed-dimension-x5);
+  bottom: var(--seed-dimension-x3);
+  z-index: 2;
+  display: grid;
+  pointer-events: none;
+}
+
+.tst__pop {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+.tst__pop:nth-child(n + 2) {
+  opacity: 0;
+}
+
+.tst .pop__t,
+.tst .pop__s,
+.tst .pop--list li,
+.tst .pop--list li span:last-child {
+  font-size: var(--seed-font-size-t5-static);
+}
+
+.tst .pop--list {
+  padding: var(--seed-dimension-x2_5) var(--seed-dimension-x4);
+}
+
+.tst .pop--list li {
+  padding-block: var(--seed-dimension-x1);
+  line-height: 1.3;
+}
+
+.tst .pop__s {
+  margin-bottom: var(--seed-dimension-x1);
+  color: var(--seed-color-palette-static-black-alpha-700);
+}
+
+/* M: [글 열 40% ║ 폰 열 60%] — 글 열은 단계 3줄(지금 단계 bold · 나머지 muted · 번호 원 x9) + 아래단에 확대 카드 */
+@media (min-width: 768px) {
+  .tst__intro {
+    padding-block: var(--seed-dimension-x16) var(--seed-dimension-x8);
+  }
+
+  .tst__in[data-wide] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--seed-dimension-x8);
+    align-items: center;
+    padding-top: calc(var(--seed-dimension-x16) + var(--seed-dimension-x4));
+    padding-bottom: var(--seed-dimension-x6);
+  }
+
+  .tst__in[data-wide] .tst__text {
+    gap: var(--seed-dimension-x6);
+    align-self: center;
+  }
+
+  .tst__in[data-wide] .tst__dots {
+    display: none;
+  }
+
+  .tst__in[data-wide] .tst__steps {
+    display: grid;
+    gap: var(--seed-dimension-x6);
+  }
+
+  .tst__in[data-wide] .tst__step {
+    grid-area: auto;
+    display: grid;
+    grid-template-columns: var(--seed-dimension-x9) minmax(0, 1fr);
+    gap: var(--seed-dimension-x3);
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+  }
+
+  .tst__in[data-wide] .tst__num {
+    display: grid;
+    width: var(--seed-dimension-x9);
+    height: var(--seed-dimension-x9);
+  }
+
+  .tst__in[data-wide] .tst__copy .h3 {
+    font-size: var(--seed-font-size-t8-static);
+    color: var(--seed-color-fg-neutral-muted);
+  }
+
+  .tst__in[data-wide] .tst__copy .body {
+    font-size: var(--seed-font-size-t6-static);
+  }
+
+  .tst__in[data-wide] .tst__step[data-on] .h3 {
+    color: var(--seed-color-fg-neutral);
+  }
+
+  .tst__in[data-wide] .tst__step:not([data-on]) .body {
+    display: none;
+  }
+
+  .tst__in[data-wide] .tst__pops {
+    position: relative;
+    inset: auto;
+  }
+
+  .tst__in[data-wide] .tst__phone {
+    justify-content: center;
+    align-self: center;
+  }
+
+  .tst__in[data-wide] .pz {
+    width: min(100%, calc(76vh * 0.56));
+    width: min(100%, calc(76svh * 0.56));
+  }
+
+  .tst__in[data-wide] .tst__mock {
+    display: block;
+    margin-top: var(--seed-dimension-x2);
+  }
+}
+
+/* ── solution-principles (M3): 원칙 한 줄 = [번호 · 제목 · 설명 ║ 값 바뀜 카드] ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sp__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "icon vcc"
+      "title vcc"
+      "body vcc";
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--seed-dimension-x6);
+    align-items: start;
+  }
+
+  .sp__panel .sp__icon {
+    grid-area: icon;
+  }
+
+  .sp__panel .h3 {
+    grid-area: title;
+  }
+
+  .sp__panel .body {
+    grid-area: body;
+  }
+
+  .sp__panel .sp__vcc {
+    grid-area: vcc;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+/* ── solution-records (M7): 가로 스와이프 스냅 — S 카드 78% · M 46% ── */
+@media (max-width: 1023px) {
+  .card-row--snap {
+    position: relative;
+  }
+
+  .card-row--snap .card-row__scroll {
+    display: block;
+    margin-inline: calc(-1 * var(--seed-dimension-x5));
+    padding-inline: var(--seed-dimension-x5);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--seed-dimension-x5);
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .card-row--snap .card-row__scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card-row--snap .card-row__scroll:focus-visible {
+    outline: var(--seed-dimension-x0_5) solid var(--seed-color-stroke-focus-ring);
+    outline-offset: calc(-1 * var(--seed-dimension-x1));
+    border-radius: var(--seed-radius-r4);
+  }
+
+  .card-row--snap .card-row__track {
+    display: flex;
+    grid-template-columns: none;
+    gap: var(--seed-dimension-x4);
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .card-row--snap .card-row__item {
+    flex: none;
+    width: calc((100vw - 2 * var(--seed-dimension-x5)) * 0.78);
+    scroll-snap-align: center;
+    transform-origin: center top;
+  }
+
+  .card-row--snap .card-row__bar {
+    display: flex;
+    gap: var(--seed-dimension-x1);
+    margin-top: var(--seed-dimension-x5);
+  }
+
+  .card-row__bar i {
+    position: relative;
+    display: block;
+    width: var(--seed-dimension-x6);
+    height: var(--seed-dimension-x1);
+    border-radius: var(--seed-radius-full);
+    background: var(--seed-color-stroke-neutral-muted);
+    overflow: hidden;
+  }
+
+  .card-row__bar b {
+    position: absolute;
+    inset: 0;
+    background: var(--seed-color-fg-neutral);
+    transform-origin: left center;
+  }
+
+  .card-row--snap .rec {
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card-row--snap .card-row__scroll {
+    margin-inline: calc(-1 * var(--seed-dimension-x8));
+    padding-inline: var(--seed-dimension-x8);
+    scroll-padding-inline: var(--seed-dimension-x8);
+  }
+
+  .card-row--snap .card-row__item {
+    width: calc((100vw - 2 * var(--seed-dimension-x8)) * 0.46);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-row--snap .card-row__bar {
+    display: none;
+  }
+}
+
+/* ── value-compare (M2 · M3) ── */
+/* 「지금은」 줄은 흐림이 아니라 muted 불투명 글자(≥ 4.5:1 · opacity 1) · 「앱이 나오면」 줄은 neutral + bold */
+.word-swap__row[data-which="before"] {
+  color: var(--seed-color-fg-neutral-muted);
+  opacity: 1;
+}
+
+.word-swap__row[data-which="after"] {
+  color: var(--seed-color-fg-neutral);
+  font-weight: var(--seed-font-weight-bold);
+}
+
+html[data-motion="touch"] .word-swap__word {
+  transition-property: opacity, translate, filter;
+  transition-duration: var(--seed-duration-d6);
+  transition-timing-function: var(--seed-timing-function-enter-expressive);
+  will-change: auto;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vcp__s {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--seed-dimension-x6);
+    row-gap: var(--seed-dimension-x8);
+    align-items: start;
+  }
+
+  .vcp__s > .vcp__head,
+  .vcp__s > .vc-before {
+    grid-column: 1 / -1;
+  }
+
+  .vc-before {
+    max-width: none;
+  }
+
+  .vc-before__photo {
+    aspect-ratio: 21 / 9;
+  }
+
+  .vcp__s .vc__stage--after {
+    max-width: none;
+  }
+
+  .vcp__s .vc {
+    height: auto;
+    align-items: start;
+  }
+}
+
+/* ── value-gains: 그라데이션 띠 ≤ x16 · 어두운 면 안 빈 면 줄임 · M 4줄 가운데 calc(var(--seed-dimension-x16) * 10) ── */
+@media (max-width: 1023px) {
+  .vg--static {
+    padding-block: calc(var(--seed-dimension-x16) + var(--seed-dimension-x6)) calc(var(--seed-dimension-x16) + var(--seed-dimension-x4));
+  }
+
+  .vg--static .vg__navy {
+    background: linear-gradient(to bottom, var(--seed-color-bg-layer-default) 0, var(--seed-color-palette-blue-1000) var(--seed-dimension-x16), var(--seed-color-palette-blue-1000) 100%);
+  }
+
+  .vg--static .vg__tail {
+    inset: auto 0 0 0;
+    height: var(--seed-dimension-x16);
+  }
+
+  .vg--static .vg__in {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vg--static .big-lines {
+    max-width: calc(var(--seed-dimension-x16) * 10);
+    margin-inline: auto;
+  }
+
+  .vg--static .vg__title {
+    text-align: center;
+  }
+}
+
+/* 신청 안내 줄 드러남 (touch) */
+@keyframes touch-line-in {
+  from {
+    opacity: 0.16;
+    translate: 0 var(--seed-dimension-x4);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+html[data-motion="touch"] .signup-success,
+html[data-motion="touch"] .signup-form [role="status"],
+html[data-motion="touch"] .signup-form [role="alert"] {
+  animation: touch-line-in var(--seed-duration-d6) var(--seed-timing-function-enter-expressive) both;
+}
+
+/* 입력 칸 포커스: 테두리 색 전환 d3 */
+.signup-form input {
+  transition: border-color var(--seed-duration-d3) var(--seed-timing-function-enter);
+}
+
+/* ── closing: 고정 1.5화면 (touch) ── */
+.tcl {
+  position: relative;
+  height: calc(1.5 * 100vh);
+  height: calc(1.5 * 100svh);
+  background: var(--seed-color-palette-blue-100);
+}
+
+.tcl__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.tcl__map {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(100%, calc(100vh * 1170 / 1600));
+  width: min(100%, calc(100svh * 1170 / 1600));
+}
+
+.tcl .nc--tall {
+  height: auto;
+}
+
+.tcl__copy {
+  bottom: var(--seed-dimension-x8);
+  gap: var(--seed-dimension-x5);
+}
+
+/* 핀 · 메모 · 4줄 · CTA 는 JS 가 opacity · translate · scale 을 쓴다 — 처음 상태 */
+.tcl .nc__pin,
+.tcl .nc__memo,
+.tcl__line,
+.tcl__cta {
+  opacity: 0;
+}
+
+/* ── signup · footer (M3) ── */
+@media (max-width: 1279px) {
+  .signup__grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--seed-dimension-x8);
+  }
+
+  .signup__copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 신청 폼 폭 x16 × 8(512) 가운데 */
+  .signup__card {
+    width: min(100%, calc(var(--seed-dimension-x16) * 8));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .signup {
+    padding-block: var(--seed-dimension-x12);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footer__inner {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  [class].footer__copy {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-m06",
+  "phase": "audit",
+  "screen": "signup",
+  "state": "default",
+  "overlay": null,
+  "url": "/signup?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:10d8095d8fc0fef4f6076bcc73e4951e6b62fdc66b8464c08148a624452738d0",
+  "measuredAt": "2026-11-04T16:44:08.113Z",
+  "screenshot": "design/04-build/evidence/rv-m06--signup--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "label:has([data-testid=signup-consent])",
+      "index": 0,
+      "tag": "label.seed-checkbox__root.seed-checkbox__root--size_medium",
+      "text": "개인정보 수집·이용에 동의합니다 (필수)",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 357.8,
+        "width": 245.2,
+        "height": 32
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-checkbox__label.seed-checkbox__label--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.signup__card.reveal"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 373.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 373.8
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+/* 기본 · 공통. 값은 SEED 토큰(--seed-…)과 레이아웃 기준값(--layout-…)만 쓴다. 화면 크기 분기: 768 · 1024(전환 지점) · 1280 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: var(--seed-dimension-x16);
+}
+
+body {
+  margin: 0;
+  background: var(--seed-color-bg-layer-default);
+  color: var(--seed-color-fg-neutral);
+  font-family: var(--seed-font-family);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* SEED 색 모드 영역은 글자 색도 그 영역의 토큰으로 다시 정한다 (바깥 body 의 밝은 값을 물려받지 않게) */
+[data-seed-color-mode="dark-only"],
+[data-seed-color-mode="light-only"] {
+  color: var(--seed-color-fg-neutral);
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--seed-dimension-x4);
+  top: var(--seed-dimension-x4);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x4);
+  border-radius: var(--seed-radius-r2);
+  background: var(--seed-color-bg-neutral-solid);
+  color: var(--seed-color-fg-neutral-inverted);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* 최상위 컨테이너: 좌우 여백은 여기서 한 번만 (모바일 20 · 태블릿 32 · PC ≥1280 40), 콘텐츠 폭은 최대 --layout-content-max-width */
+.wrap {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--seed-dimension-x5);
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: var(--seed-dimension-x8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    max-width: calc(var(--layout-content-max-width) + var(--seed-dimension-x8) * 2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .wrap {
+    max-width: calc(var(--layout-content-max-width) + var(--seed-dimension-x10) * 2);
+    padding-inline: var(--seed-dimension-x10);
+  }
+}
+
+/* ── 타이포 (위계 ui-detail:A): display(히어로) > stmt(장면 문장) > h2 > h3 > lead > body > cap ── */
+.display,
+.stmt,
+.h2,
+.h3 {
+  font-weight: var(--seed-font-weight-bold);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.lead,
+.body,
+.cap {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.display {
+  font-size: var(--seed-font-size-t11-static);
+  line-height: 1.28;
+  letter-spacing: calc(var(--seed-font-size-t11-static) * -0.02);
+}
+
+.stmt {
+  font-size: var(--seed-font-size-t10-static);
+  line-height: 1.3;
+  letter-spacing: calc(var(--seed-font-size-t10-static) * -0.02);
+}
+
+.h2 {
+  font-size: var(--seed-font-size-t10-static);
+  line-height: 1.3;
+  letter-spacing: calc(var(--seed-font-size-t10-static) * -0.02);
+}
+
+.h3 {
+  font-size: var(--seed-font-size-t7-static);
+  line-height: 1.35;
+  letter-spacing: calc(var(--seed-font-size-t7-static) * -0.01);
+}
+
+.lead {
+  font-size: var(--seed-font-size-t6-static);
+  line-height: 1.6;
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.body {
+  font-size: var(--seed-font-size-t5-static);
+  line-height: 1.6;
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+.cap {
+  font-size: var(--seed-font-size-t3-static);
+  line-height: 1.5;
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .cap {
+    font-size: var(--seed-font-size-t4-static);
+  }
+}
+
+@media (min-width: 768px) {
+  .display {
+    font-size: var(--seed-font-size-t13-static);
+    letter-spacing: calc(var(--seed-font-size-t13-static) * -0.02);
+  }
+
+  .stmt,
+  .h2 {
+    font-size: var(--seed-font-size-t12-static);
+    letter-spacing: calc(var(--seed-font-size-t12-static) * -0.02);
+  }
+
+  .h3 {
+    font-size: var(--seed-font-size-t8-static);
+  }
+
+  .lead {
+    font-size: var(--seed-font-size-t7-static);
+  }
+
+  .body {
+    font-size: var(--seed-font-size-t6-static);
+  }
+}
+
+@media (min-width: 1024px) {
+  .display {
+    font-size: var(--seed-font-size-t14-static);
+    line-height: 1.22;
+    letter-spacing: calc(var(--seed-font-size-t14-static) * -0.02);
+  }
+
+  .stmt {
+    font-size: var(--seed-font-size-t13-static);
+    line-height: 1.25;
+    letter-spacing: calc(var(--seed-font-size-t13-static) * -0.02);
+  }
+
+  .h2 {
+    font-size: var(--seed-font-size-t13-static);
+    letter-spacing: calc(var(--seed-font-size-t13-static) * -0.02);
+  }
+}
+
+/* SEED 예외 ① (2차 재승인 필요): 히어로 제목 64px — SEED 최대 t14(48) 밖. 값 하나(x16 = 64)로 고정, 줄 간격 80 */
+/* PC(≥1280)의 장면 문장은 t14(48) 그대로 — L(1024~1279)은 t13(40) (design-rules M2) */
+@media (min-width: 1280px) {
+  .stmt {
+    font-size: var(--seed-font-size-t14-static);
+    letter-spacing: calc(var(--seed-font-size-t14-static) * -0.02);
+  }
+
+  .display {
+    font-size: var(--seed-dimension-x16);
+    line-height: calc(var(--seed-dimension-x16) + var(--seed-dimension-x4));
+    letter-spacing: calc(var(--seed-dimension-x16) * -0.02);
+  }
+}
+
+/* 섹션 머리표: 크림 · 흰 · 회색 면 위 = 진한 짝 carrot-800 (대비 5.25:1↑) · 어두운 면 = SEED 다크 값 */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  margin-bottom: var(--seed-dimension-x3);
+  font-size: var(--seed-font-size-t4-static);
+  font-weight: var(--seed-font-weight-bold);
+  line-height: 1.4;
+  color: var(--seed-color-palette-carrot-800);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: var(--seed-dimension-x2);
+  height: var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-full);
+  background: currentColor;
+}
+
+[data-seed-color-mode="dark-only"] .eyebrow {
+  color: var(--seed-color-fg-brand);
+}
+
+h2.section-title {
+  margin-top: var(--seed-dimension-x3);
+  font-size: var(--seed-font-size-t10-static);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  h2.section-title {
+    font-size: var(--seed-font-size-t12-static);
+  }
+}
+
+@media (min-width: 1024px) {
+  h2.section-title {
+    font-size: var(--seed-font-size-t13-static);
+    line-height: 1.28;
+  }
+}
+
+/* 움직임 줄이기: 전환 · 애니메이션 전부 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 이미지 실패 대체 (image-missing): 같은 자리의 틀 + 문구, 레이아웃은 그대로 */
+.imgfail {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: var(--seed-dimension-x16);
+  padding: var(--seed-dimension-x4);
+  text-align: center;
+  background: var(--seed-color-bg-neutral-weak);
+  color: var(--seed-color-fg-neutral-muted);
+  font-size: var(--seed-font-size-t4-static);
+}
+
+/* 화면 주소(내비 · 상태 화면) */
+.screen-page {
+  min-height: 100vh;
+}
+
+/* SEED 시트 · 다이얼로그 내용은 break-all 이 걸려 있어 한국어 단어 중간에서 끊긴다 → 단어 단위 */
+[class].seed-bottom-sheet__content,
+[class].seed-bottom-sheet__content *,
+[class].seed-content-dialog__content,
+[class].seed-content-dialog__content *,
+[class].seed-dialog__content,
+[class].seed-dialog__content * {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* SEED 딤 층 z-index 는 2 라 상단 내비(50) · 하단 고정 버튼(60) 위로 못 올라온다 → 딤과 시트 · 다이얼로그를 내비 위 같은 층으로 (rv-62: 딤이 내비를 덮고 내비 · 「출시 알림 받기」 가 눌리지 않게) */
+[class].seed-bottom-sheet__backdrop,
+[class].seed-content-dialog__backdrop,
+[class].seed-dialog__backdrop {
+  z-index: 100;
+}
+
+[class].seed-bottom-sheet__positioner,
+[class].seed-content-dialog__positioner,
+[class].seed-dialog__positioner {
+  --dialog-z-index: 101;
+  --sheet-z-index: 101;
+}
+
+/* SEED 예외 ③ 주 버튼 바탕: brandSolid 바탕(carrot-600, 흰 글자 2.94:1)은 대비 부족 → carrot-800(5.76:1) · hover/pressed carrot-900. 이 한 곳에서만 덮어쓴다 */
+[class].seed-action-button--variant_brandSolid:not(:disabled, [disabled], [data-disabled]) {
+  background: var(--seed-color-palette-carrot-800);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [class].seed-action-button--variant_brandSolid:not(:disabled, [disabled], [data-disabled]):is(:hover, [data-hover]) {
+    background: var(--seed-color-palette-carrot-900);
+  }
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+  [class].seed-action-button--variant_brandSolid:not(:disabled, [disabled], [data-disabled]):is(:active, [data-active]) {
+    background: var(--seed-color-palette-carrot-900);
+  }
+}
+
+[class].seed-action-button--variant_brandSolid[data-loading] {
+  background: var(--seed-color-palette-carrot-900);
+}
+
+.cta-light {
+  display: inline-flex;
+}
+
+/* Badge 라벨 글자 t3(13px) 이상 — 한 곳에서만 (rv-20) */
+[class].seed-badge__root,
+[class].seed-badge__root > span {
+  font-size: var(--seed-font-size-t3-static);
+  line-height: 1.4;
+}

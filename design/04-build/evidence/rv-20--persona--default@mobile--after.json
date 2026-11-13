@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-20",
+  "phase": "after",
+  "screen": "persona",
+  "state": "default",
+  "overlay": null,
+  "url": "/persona?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:30.505Z",
+  "screenshot": "design/04-build/evidence/rv-20--persona--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".persona-card__meta .seed-badge__root",
+      "index": 0,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "반복 방문형",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 426.3,
+        "width": 75.4,
+        "height": 26.2
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(185, 57, 1)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgb(255, 242, 236)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "article.persona-card.reveal"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 439.4
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 439.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.25,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 1.1
+      }
+    },
+    {
+      "selector": ".persona-card__meta .seed-badge__root",
+      "index": 1,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "탐색 기록형",
+      "disabled": false,
+      "rect": {
+        "x": 44,
+        "y": 956.5,
+        "width": 75.4,
+        "height": 26.2
+      },
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "color": "rgb(185, 57, 1)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgb(255, 242, 236)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "article.persona-card.reveal"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 50,
+            "y": 969.6
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 40,
+            "y": 969.6
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.25,
+        "surfaceOnBackdrop": 1.1,
+        "pixelSurfaceOnBackdrop": 1.1
+      }
+    }
+  ]
+}

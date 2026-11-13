@@ -1,0 +1,143 @@
+{
+  "tool": "measure",
+  "tag": "rv-01",
+  "phase": "after",
+  "screen": "solution",
+  "state": "default",
+  "overlay": null,
+  "url": "/solution?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:24f448da49ba1033703b53e569c673d724a04b6f487fe50c31e8887f3243a0e4",
+  "measuredAt": "2026-11-04T17:12:13.991Z",
+  "screenshot": "design/04-build/evidence/rv-01--solution--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".solution__popout",
+      "index": 0,
+      "tag": "div.popout.solution__popout",
+      "text": "가장 가까워요 꿈결국수 42m · 1번 방문",
+      "disabled": false,
+      "rect": {
+        "x": 1217.1,
+        "y": 253.4,
+        "width": 111.1,
+        "height": 92
+      },
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "color": "rgb(185, 57, 1)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_medium",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution.solution"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1223.1,
+            "y": 299.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1213.1,
+            "y": 299.4
+          },
+          "rgb": "rgb(246, 242, 239)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    }
+  ],
+  "compare": {
+    "against": "design/04-build/evidence/rv-01--solution--default@desktop--before.json",
+    "beforeCodeHash": "sha256:1c7b150f96fdd1aa9110c8b0671a714f523285b4950dd2ea47478fa206339ebd",
+    "changes": [
+      {
+        "element": ".solution__popout[0]",
+        "field": "rect.width",
+        "before": 155.4,
+        "after": 111.1
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "rect.height",
+        "before": 68,
+        "after": 92
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "rect.x",
+        "before": 1172.8,
+        "after": 1217.1
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "rect.y",
+        "before": 269.4,
+        "after": 253.4
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "fontSize",
+        "before": "16px",
+        "after": "11px"
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "fontWeight",
+        "before": "700",
+        "after": "500"
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "color",
+        "before": "rgb(26, 28, 32)",
+        "after": "rgb(185, 57, 1)"
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "opacity",
+        "before": 0,
+        "after": 1
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "pixel.surface",
+        "before": "rgb(147, 155, 166)",
+        "after": "rgb(255, 255, 255)"
+      },
+      {
+        "element": ".solution__popout[0]",
+        "field": "pixel.backdrop",
+        "before": "rgb(206, 207, 202)",
+        "after": "rgb(246, 242, 239)"
+      },
+      {
+        "element": ".solution__popout[1]",
+        "field": "(요소)",
+        "before": "있었음",
+        "after": null
+      },
+      {
+        "element": ".solution__popout[2]",
+        "field": "(요소)",
+        "before": "있었음",
+        "after": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-22",
+  "phase": "after",
+  "screen": "nav-mobile",
+  "state": "default",
+  "overlay": null,
+  "url": "/nav-mobile?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:20.995Z",
+  "screenshot": "design/04-build/evidence/rv-22--nav-mobile--default--after.png",
+  "elements": [
+    {
+      "selector": ".logo",
+      "index": 0,
+      "tag": "a.logo",
+      "text": "먹었지",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 10,
+        "width": 88.7,
+        "height": 44
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t6StaticBold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 32
+          },
+          "rgb": "rgb(252, 242, 235)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 32
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.01
+      }
+    }
+  ]
+}

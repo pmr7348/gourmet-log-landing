@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "rv-31",
+  "phase": "after",
+  "screen": "closing",
+  "state": "default",
+  "overlay": null,
+  "url": "/closing?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:b7924d8fa05aac43c6a63b91672f58741bee2e6426d496509535c7208318b445",
+  "measuredAt": "2026-11-06T00:02:59.917Z",
+  "screenshot": "design/04-build/evidence/rv-31--closing--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".nc__memo",
+      "index": 0,
+      "tag": "p.nc__memo",
+      "text": "간이 너무 셌다. 다시 갈 일 없음",
+      "disabled": false,
+      "rect": {
+        "x": 868,
+        "y": 285,
+        "width": 199.8,
+        "height": 42.3
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "p.nc__memo",
+      "backgroundColor": "color(srgb 0.12549 0.152941 0.258824 / 0.96)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": null,
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 874,
+            "y": 306.1
+          },
+          "rgb": "rgb(32, 37, 64)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 864,
+            "y": 306.1
+          },
+          "rgb": "rgb(50, 27, 25)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": null,
+        "surfaceOnBackdrop": null,
+        "pixelSurfaceOnBackdrop": 1.07
+      }
+    },
+    {
+      "selector": ".nc__memo",
+      "index": 1,
+      "tag": "p.nc__memo",
+      "text": "웨이팅 한 시간, 그 값은 아니었다",
+      "disabled": false,
+      "rect": {
+        "x": 276,
+        "y": 258,
+        "width": 204.8,
+        "height": 62.6
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "p.nc__memo",
+      "backgroundColor": "color(srgb 0.12549 0.152941 0.258824 / 0.96)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": null,
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 282,
+            "y": 289.3
+          },
+          "rgb": "rgb(32, 38, 65)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 272,
+            "y": 289.3
+          },
+          "rgb": "rgb(36, 26, 34)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": null,
+        "surfaceOnBackdrop": null,
+        "pixelSurfaceOnBackdrop": 1.14
+      }
+    },
+    {
+      "selector": ".nc__memo",
+      "index": 2,
+      "tag": "p.nc__memo",
+      "text": "혼자 가기 딱 좋다. 또 갈 듯",
+      "disabled": false,
+      "rect": {
+        "x": 1100.4,
+        "y": 123,
+        "width": 175.6,
+        "height": 42.3
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "p.nc__memo",
+      "backgroundColor": "color(srgb 0.12549 0.152941 0.258824 / 0.96)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": null,
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1106.4,
+            "y": 144.1
+          },
+          "rgb": "rgb(31, 38, 65)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1096.4,
+            "y": 144.1
+          },
+          "rgb": "rgb(9, 19, 43)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": null,
+        "surfaceOnBackdrop": null,
+        "pixelSurfaceOnBackdrop": 1.24
+      }
+    },
+    {
+      "selector": ".nc__memo",
+      "index": 3,
+      "tag": "p.nc__memo",
+      "text": "국물은 좋은데 직원이 퉁명스러움",
+      "disabled": false,
+      "rect": {
+        "x": 580,
+        "y": 169,
+        "width": 204.8,
+        "height": 62.6
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "p.nc__memo",
+      "backgroundColor": "color(srgb 0.12549 0.152941 0.258824 / 0.96)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": null,
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 586,
+            "y": 200.3
+          },
+          "rgb": "rgb(31, 38, 65)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 576,
+            "y": 200.3
+          },
+          "rgb": "rgb(23, 28, 49)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": null,
+        "surfaceOnBackdrop": null,
+        "pixelSurfaceOnBackdrop": 1.13
+      }
+    }
+  ]
+}

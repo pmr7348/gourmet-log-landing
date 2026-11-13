@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "rv-21",
+  "phase": "after",
+  "screen": "solution",
+  "state": "image-missing",
+  "overlay": null,
+  "url": "/solution?state=image-missing",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d70fa3715c86475859e41c6e8742e5598da3054dc8d5cb2cccb0016845436278",
+  "measuredAt": "2026-11-04T23:48:28.197Z",
+  "screenshot": "design/04-build/evidence/rv-21--solution--image-missing@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".phone3d__missing-desc",
+      "index": 0,
+      "tag": "span.phone3d__missing-desc",
+      "text": "단계 설명은 그대로 볼 수 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 108,
+        "y": 481.1,
+        "width": 174,
+        "height": 32
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.phone3d__missing-desc",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(243, 244, 245)",
+        "from": "div.phone3d__missing"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 114,
+            "y": 497.1
+          },
+          "rgb": "rgb(243, 244, 245)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 104,
+            "y": 497.1
+          },
+          "rgb": "rgb(243, 244, 245)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.01,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".phone3d__missing-desc",
+      "index": 1,
+      "tag": "span.phone3d__missing-desc",
+      "text": "단계 설명은 그대로 볼 수 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 108,
+        "y": 1049.1,
+        "width": 174,
+        "height": 32
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.phone3d__missing-desc",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(243, 244, 245)",
+        "from": "div.phone3d__missing"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 114,
+            "y": 1065.1
+          },
+          "rgb": "rgb(243, 244, 245)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 104,
+            "y": 1065.1
+          },
+          "rgb": "rgb(243, 244, 245)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.01,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".phone3d__missing-desc",
+      "index": 2,
+      "tag": "span.phone3d__missing-desc",
+      "text": "단계 설명은 그대로 볼 수 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 108,
+        "y": 1670.3,
+        "width": 174,
+        "height": 32
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span.phone3d__missing-desc",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(243, 244, 245)",
+        "from": "div.phone3d__missing"
+      },
+      "surface": "rgb(243, 244, 245)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 114,
+            "y": 1686.3
+          },
+          "rgb": "rgb(243, 244, 245)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 104,
+            "y": 1686.3
+          },
+          "rgb": "rgb(243, 244, 245)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.01,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

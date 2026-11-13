@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="448" viewBox="-32 -22 364 448">
+  <!-- 흩어진 기록 조각: SNS 에 저장해 둔 게시물(특정 서비스 UI 흉내 아님 · 상표 없음). 글자 없음.
+       사진 자리: x20 y64 260×220 (rx 14, 코드에서 음식 사진을 clip) · 라벨 자리: account (64,40) · caption 은 코드가 글자로 올린다 (카드 아랫단 중앙 y≈338) -->
+  <defs>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1b1b1f" flood-opacity=".13"/></filter>
+    <clipPath id="ph"><rect x="20" y="64" width="260" height="220" rx="14"/></clipPath>
+    <linearGradient id="ph-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe7dc"/><stop offset="1" stop-color="#e2d6c6"/></linearGradient>
+  </defs>
+  <rect x="6" y="6" width="288" height="360" rx="24" fill="#fff" filter="url(#s)"/>
+  <rect x="6.5" y="6.5" width="287" height="359" rx="23.5" fill="none" stroke="#000" stroke-opacity=".06"/>
+  <circle cx="38" cy="36" r="13" fill="#f1e6da"/>
+  <circle cx="38" cy="36" r="13" fill="none" stroke="#e7a77a" stroke-width="2"/>
+  <rect x="62" y="30" width="86" height="11" rx="5.5" fill="#dcd9d3"/>
+  <circle cx="252" cy="36" r="2" fill="#b9b6af"/><circle cx="260" cy="36" r="2" fill="#b9b6af"/><circle cx="268" cy="36" r="2" fill="#b9b6af"/>
+  <g clip-path="url(#ph)"><rect x="20" y="64" width="260" height="220" fill="url(#ph-g)"/>
+    <ellipse cx="150" cy="190" rx="86" ry="54" fill="#d8c8b2"/><ellipse cx="150" cy="182" rx="64" ry="38" fill="#c9a77f"/></g>
+  <g fill="none" stroke="#3b3b40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 297.5c-3-4-9-2-9 2.5 0 4.5 9 9 9 9s9-4.5 9-9c0-4.5-6-6.5-9-2.5z" fill="#f05a4f" stroke="#f05a4f"/>
+    <path d="M54 293h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4h-2a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z"/>
+  </g>
+  <path d="M262 291h14v20l-7-5-7 5z" fill="#1f1f23"/>
+</svg>

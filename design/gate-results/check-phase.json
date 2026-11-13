@@ -1,0 +1,25 @@
+{
+  "script": "check-phase",
+  "gate": "status",
+  "verdict": "FAIL",
+  "exitCode": 1,
+  "passed": 3,
+  "total": 6,
+  "failed": [
+    {
+      "label": "G3 👤 G3 승인 기록",
+      "errors": [
+        "승인 뒤 G3 산출물이 바뀜 — 다시 /approve G3",
+        "바뀐 파일: design/03-rules/design-rules.md — 내용 변경",
+        "바뀐 파일: design/03-rules/seed-map.json — 내용 변경",
+        "바뀐 파일: design/03-rules/custom-registry.json — 내용 변경",
+        "바뀐 파일: design/03-rules/visual-spec.json — 내용 변경",
+        "바뀐 파일: design/03-rules/content.json — 키 추가만 6개 (screens/solution-steps/default/steps-progress-label, screens/solution-records/default/carousel-label, screens/solution-records/default/carousel-position, notes/solution-records.default.carousel-label, notes/solution-records.default.carousel-position 외 1개)"
+      ]
+    }
+  ],
+  "waiting": [],
+  "held": [],
+  "unverified": 0,
+  "at": "2026-11-13T23:04:53+09:00"
+}

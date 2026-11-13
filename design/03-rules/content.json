@@ -1,0 +1,500 @@
+{
+  "version": 2,
+  "screens": {
+    "nav": {
+      "default": {
+        "logo-label": "먹었지",
+        "logo-alt": "먹었지 처음으로",
+        "nav-label": "섹션 이동",
+        "signup-button": "출시 알림 받기"
+      },
+      "scrolled": {
+        "signup-button": "출시 알림 받기",
+        "active-anchor-label": "지금 보는 섹션"
+      },
+      "scrolled-dark": {
+        "signup-button": "출시 알림 받기",
+        "active-anchor-label": "지금 보는 섹션"
+      }
+    },
+    "nav-mobile": {
+      "default": {
+        "logo-label": "먹었지",
+        "logo-alt": "먹었지 처음으로",
+        "signup-button-secondary": "출시 알림 받기",
+        "nav-menu-button": "메뉴 열기",
+        "mobile-menu-title": "메뉴",
+        "mobile-menu-close": "메뉴 닫기",
+        "mobile-menu-signup": "출시 알림 받기"
+      },
+      "scrolled": {
+        "signup-button-secondary": "출시 알림 받기",
+        "nav-menu-button": "메뉴 열기",
+        "bottom-signup-button": "출시 알림 받기"
+      },
+      "scrolled-dark": {
+        "signup-button-secondary": "출시 알림 받기",
+        "nav-menu-button": "메뉴 열기",
+        "bottom-signup-button": "출시 알림 받기"
+      }
+    },
+    "hero": {
+      "default": {
+        "eyebrow": "먹은 걸 기억해 주는 앱",
+        "headline": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+        "sub": "사진과 영수증만 올리면, 먹었지가 대신 기억해 둬요",
+        "primary-cta": "출시 알림 받기",
+        "cta-note": "이메일 하나면 돼요. 재방문 알림은 앱에서 만나요",
+        "photo-alt": "나무 식탁 위에 놓인 들기름막국수와 반찬",
+        "expanded-line-1": "지난번에 먹은 들기름막국수",
+        "expanded-line-2": "앱이 나오면, 그 식당 앞에서 먼저 알려줘요"
+      },
+      "image-missing": {
+        "photo-missing": "사진을 불러오지 못했어요"
+      }
+    },
+    "hero-alert": {
+      "default": {
+        "title": "식당 앞에서 먼저 알려줘요",
+        "desc": "지난번에 먹은 메뉴와 남긴 평가, 방문 횟수를 알림으로 먼저 알려줘요. 재방문 알림은 앱 출시 뒤에 만나요",
+        "photo-alt": "식당 앞에서 손에 든 폰 화면에 '3번째 · 꿈결국수', '지난번엔 들기름막국수 · 좋았어요' 재방문 알림이 도착한 모습",
+        "notify-app-name": "먹었지",
+        "notify-time": "지금",
+        "notify-place": "꿈결국수",
+        "notify-body": "지난번엔 들기름막국수 · 좋았어요",
+        "visit-count-before": "2번째",
+        "visit-count-after": "3번째",
+        "static-before-label": "알림이 오기 전",
+        "static-after-label": "알림이 온 뒤",
+        "mock-caption": "화면은 예시예요"
+      },
+      "image-missing": {
+        "photo-missing": "사진을 불러오지 못했어요",
+        "phone-missing-title": "앱 화면을 불러오지 못했어요",
+        "phone-missing-desc": "새로고침하면 다시 볼 수 있어요"
+      }
+    },
+    "background": {
+      "default": {
+        "eyebrow": "왜 시작했나요?",
+        "section-title": "기록은 이미 있어요. 흩어져 있을 뿐이에요",
+        "fragments-label": "흩어진 기록 조각 5개",
+        "piece-photo-label": "사진",
+        "piece-photo-line": "사진은 사진첩에",
+        "piece-sms-label": "카드 문자",
+        "piece-sms-line": "금액은 카드 문자에",
+        "piece-bookmark-label": "인스타 저장",
+        "piece-bookmark-line": "마음에 든 곳은 인스타 저장에",
+        "piece-mappin-label": "지도 별표",
+        "piece-mappin-line": "위치는 지도 별표에",
+        "piece-receipt-label": "영수증",
+        "piece-receipt-line": "메뉴는 버려진 영수증에",
+        "card-photo-caption": "사진첩 · 8월 20일",
+        "card-sms-body": "[카드] 12,000원 승인 · 꿈결국수",
+        "card-bookmark-caption": "저장한 게시물",
+        "card-bookmark-alt": "저장한 게시물 속 종이컵에 담긴 호떡 사진",
+        "card-mappin-caption": "별표한 장소",
+        "card-receipt-caption": "영수증 사진",
+        "card-photo-alt": "사진첩에 저장된 짬뽕 사진",
+        "card-mappin-alt": "별표 마커가 찍힌 지도 조각",
+        "card-receipt-alt": "구겨진 종이 영수증 사진",
+        "contrast-line": "공개 리뷰 앱은 남에게 보여주는 평가에 맞춰져 있어요"
+      }
+    },
+    "persona": {
+      "default": {
+        "eyebrow": "누구 얘기일까요?",
+        "section-title": "두 사람, 두 순간",
+        "moment-label": "가장 아쉬운 순간",
+        "friction-label": "자주 겪는 장면",
+        "repeat-tag": "반복 방문형",
+        "repeat-intro": "회사 근처에서 일하는 30대 직장인이에요. 같은 동네 식당 10~15곳을 돌아가며 주 5회 먹어요",
+        "repeat-quote": "자주 가는 집인데, 저번에 맛있던 그 메뉴 이름이 기억이 안 나요",
+        "repeat-friction": "점심 전에 오늘은 어디 가지, 또 처음부터 고민해요",
+        "repeat-alt": "점심시간 회사 근처 면집 카운터에서 사원증을 맨 직장인의 어깨 너머로 폰 화면과 앞에 놓인 국수 그릇이 보이는 모습",
+        "explore-tag": "탐색 기록형",
+        "explore-intro": "미식이 취미인 20~30대예요. 새로운 곳을 자주 가고 사진을 많이 찍어요",
+        "explore-quote": "지인이 거기 어땠냐고 물었는데, 사진첩을 한참 뒤졌어요",
+        "explore-friction": "사진은 많은데 막상 꺼내 보여주려니 한참 걸려요",
+        "explore-alt": "새로 연 디저트 카페 앞 테이블에서 두 손으로 폰을 가로로 들고 빙수를 찍는 모습"
+      }
+    },
+    "problem-gap": {
+      "default": {
+        "eyebrow": "그게 왜 문제일까요?",
+        "statement-line-1": "손으로 적는 수고는 매번 들고,",
+        "statement-line-2": "쓸모는 6개월 뒤에야 생겨요",
+        "statement-sub": "그래서 기록은 쉽게 끊겨요",
+        "time-axis-label": "기록 시간 축",
+        "axis-day": "1일",
+        "axis-week": "1주",
+        "axis-month": "1개월",
+        "axis-half-year": "6개월",
+        "field-place": "식당 이름",
+        "field-menu": "메뉴",
+        "field-price": "금액",
+        "field-memo": "메모",
+        "field-fill-hint": "직접 입력",
+        "axis-stop-note": "기록이 여기서 멈춰요",
+        "alert-slot-title": "재방문 알림",
+        "alert-slot-empty": "모인 기록이 없어 알려줄 게 없어요",
+        "tiles-alt": "손으로 채우는 입력 칸이 달린 기록 카드가 1일에는 촘촘하다가 1주, 1개월로 갈수록 듬성해지다 멈추고, 6개월 뒤 재방문 알림 자리는 비어 있는 그림"
+      }
+    },
+    "problem-effects": {
+      "default": {
+        "eyebrow": "그러면 이런 일이 생겨요",
+        "effect-1-title": "같은 메뉴 고민이 반복돼요",
+        "effect-1-line": "저번에 뭘 먹었는지 몰라 메뉴판 앞에서 또 멈춰요",
+        "effect-1-alt": "식당 메뉴판 앞에서 메뉴를 고르지 못하고 멈춘 손",
+        "effect-2-title": "별로였던 집에 또 가요",
+        "effect-2-line": "별로였다는 기억이 흐려져 같은 간판 앞에 다시 서요",
+        "effect-2-alt": "예전에 갔던 가게 앞에 다시 멈춰 선 운동화",
+        "effect-3-title": "누가 물어봐도 바로 꺼내지 못해요",
+        "effect-3-line": "거기 어땠냐고 물으면 식탁에서 사진첩만 뒤적여요",
+        "effect-3-alt": "식탁에 앉아 폰 사진첩을 넘겨 보는 손"
+      }
+    },
+    "solution-steps": {
+      "default": {
+        "eyebrow": "그래서 어떻게 풀었나요?",
+        "section-title": "올리기만 하면, 나머지는 먹었지가 해요",
+        "steps-label": "사용 방법 3단계",
+        "steps-progress-label": "{total}단계 중 {current}단계",
+        "step-1-title": "사진·영수증을 올려요",
+        "step-1-desc": "사진은 고르기만, 영수증은 찍기만 하면 메뉴와 금액까지 적혀요. 직접 적을 건 없어요",
+        "step-1-phone-alt": "찍은 영수증 썸네일과 읽은 메뉴 4줄, 합계 38,000원이 보이는 앱 화면 예시",
+        "step-1-popout-title": "사진 9장에서 방문 3건",
+        "step-1-popout-meta": "사진의 시간·위치로 찾았어요",
+        "step-1-row-1-name": "꿈결국수",
+        "step-1-row-1-date": "8월 20일",
+        "step-1-row-2-name": "은행나무면옥",
+        "step-1-row-2-date": "8월 19일",
+        "step-1-row-3-name": "솔바람막국수",
+        "step-1-row-3-date": "7월 21일",
+        "step-2-title": "식당을 한 번 눌러요",
+        "step-2-desc": "식당 정하기에서 가장 가까운 후보가 맨 위에 올라와요. 맞는 곳만 탭하면 저장돼요",
+        "step-2-phone-alt": "식당 정하기 화면에서 꿈결국수 42m가 후보 맨 위에 있는 앱 화면 예시",
+        "step-2-popout-title": "꿈결국수로 저장했어요",
+        "step-2-popout-meta": "맞는 후보를 탭했어요",
+        "step-3-title": "다시 가면 알려줘요",
+        "step-3-desc": "앱을 열지 않아도 그 식당 앞에서 지난번 메뉴와 남긴 평가를 먼저 알려줘요. 이 알림은 앱 출시 뒤에 만나요",
+        "step-3-phone-alt": "앱을 열지 않은 홈 화면 위쪽 알림 배너에 '3번째 · 꿈결국수', '지난번엔 들기름막국수 · 좋았어요'가 보이는 앱 화면 예시",
+        "step-3-popout-title": "꿈결국수",
+        "step-3-popout-meta": "지난 방문 8월 20일",
+        "step-3-popout-item-1": "들기름막국수 1",
+        "step-3-popout-item-2": "감자전 1 외 2개",
+        "mock-caption": "화면은 예시예요"
+      },
+      "image-missing": {
+        "phone-missing-title": "앱 화면을 불러오지 못했어요",
+        "phone-missing-desc": "단계 설명은 그대로 볼 수 있어요"
+      }
+    },
+    "solution-principles": {
+      "default": {
+        "principles-title": "먹었지가 지키는 세 가지",
+        "principle-1-title": "입력은 0에 가깝게",
+        "principle-1-desc": "사진과 영수증이면 돼요. 직접 적을 건 없어요",
+        "principle-1-card-before": "입력 칸 4개",
+        "principle-1-card-after": "입력 칸 0개",
+        "principle-2-title": "먼저 말을 걸어요",
+        "principle-2-desc": "앱을 열지 않아도 식당 앞에서 알려줘요. 앱 출시 뒤에 만나요",
+        "principle-2-card-before": "앱을 열어야 보여요",
+        "principle-2-card-after": "알림 도착 11:52 · 식당 앞 42m",
+        "principle-3-title": "메뉴 단위로 기억해요",
+        "principle-3-desc": "어느 식당에 갔는지보다 무엇을 먹었는지를 남겨요",
+        "principle-3-card-title": "꿈결국수에서 먹은 메뉴",
+        "principle-3-card-item-1": "들기름막국수",
+        "principle-3-card-item-2": "감자전",
+        "principle-3-card-tag": "지난 방문 8월 20일"
+      }
+    },
+    "solution-records": {
+      "default": {
+        "eyebrow": "쌓인 기록은 어떻게 쓰나요?",
+        "section-title": "쌓인 기록은 바로 꺼내 볼 수 있어요",
+        "record-1-name": "기록 목록",
+        "record-1-desc": "다녀온 식당이 날짜순으로 쌓여요",
+        "record-1-alt": "다녀온 식당이 날짜순으로 쌓인 기록 목록 앱 화면 예시",
+        "record-2-name": "지도",
+        "record-2-desc": "가본 곳이 방문 횟수와 함께 핀으로 보여요",
+        "record-2-alt": "방문 횟수가 적힌 핀이 찍힌 지도 앱 화면 예시",
+        "record-3-name": "검색 결과",
+        "record-3-desc": "냉면을 검색하면 가본 곳이 바로 나와요",
+        "record-3-alt": "냉면을 검색해 가본 곳이 나온 검색 결과 앱 화면 예시",
+        "record-4-name": "장소 상세",
+        "record-4-desc": "그 식당에서 먹은 메뉴를 한눈에 볼 수 있어요",
+        "record-4-alt": "식당 한 곳에서 먹은 메뉴가 보이는 장소 상세 앱 화면 예시",
+        "mock-caption": "화면은 예시예요",
+        "carousel-label": "기록 화면 카드 목록",
+        "carousel-position": "{total}장 중 {current}번째"
+      },
+      "image-missing": {
+        "record-missing-title": "앱 화면을 불러오지 못했어요",
+        "record-missing-desc": "화면 설명은 그대로 볼 수 있어요"
+      }
+    },
+    "value-compare": {
+      "default": {
+        "eyebrow": "쓰면 뭐가 남나요?",
+        "section-title": "이렇게 달라져요",
+        "before-label": "지금은",
+        "after-label": "먹었지가 있으면",
+        "repeat-label": "반복 방문형",
+        "repeat-title-before": "메뉴 고민이 그대로예요",
+        "repeat-title-after": "메뉴 고민이 줄어요",
+        "repeat-before-alt": "점심 식탁 위에 화면이 꺼진 폰과 덮인 메뉴판, 물컵이 놓여 있고 지난번에 먹은 걸 알려 주는 것은 없는 모습",
+        "repeat-tile-title": "가본 곳 두 곳",
+        "repeat-tile-1-name": "물결수제비",
+        "repeat-tile-1-menu": "수제비",
+        "repeat-tile-1-rating": "지난 9월엔 좋음",
+        "repeat-tile-2-name": "온기곰탕",
+        "repeat-tile-2-menu": "곰탕",
+        "repeat-tile-2-rating": "지난 8월엔 별로",
+        "repeat-tile-caption": "앱이 나오면 고르는 자리에서 지난 평가를 같이 봐요",
+        "explore-label": "탐색 기록형",
+        "explore-title-before": "물어보면 기록을 뒤적여요",
+        "explore-title-after": "물어보면 기록을 꺼내요",
+        "explore-before-alt": "점심 식탁 위에 화면이 꺼진 폰과 덮인 메뉴판, 물컵이 놓여 있고 보여 줄 기록이 바로 보이지 않는 모습",
+        "explore-tile-title": "다녀온 곳",
+        "explore-tile-row-1": "꿈결국수",
+        "explore-tile-row-2": "은행나무면옥",
+        "explore-tile-row-3": "솔바람막국수",
+        "explore-tile-caption": "그 자리에서 기록을 바로 꺼내 보여줘요"
+      }
+    },
+    "value-gains": {
+      "default": {
+        "section-title": "쓰면 이런 게 남아요",
+        "gain-1-line": "바로 떠올라요",
+        "gain-1-desc": "다시 간 식당에서 지난번 메뉴를 바로 알 수 있어요",
+        "gain-2-line": "같은 실패를 피해요",
+        "gain-2-desc": "별로였다고 남겨 두면 다음에 다시 고르지 않게 돼요",
+        "gain-3-line": "바로 꺼내 보여줘요",
+        "gain-3-desc": "거기 어땠냐고 물으면 그 자리에서 기록을 보여줄 수 있어요",
+        "gain-4-line": "내 취향이 보여요",
+        "gain-4-desc": "흩어져 있던 선택이 모이면 좋아하는 쪽이 눈에 들어와요"
+      }
+    },
+    "closing": {
+      "default": {
+        "closing-line-1": "남에게 보여줄 필요 없어요",
+        "closing-line-2": "솔직하게 적어도 나만 봐요",
+        "closing-line-3": "공개 리뷰는 없어요",
+        "closing-line-4": "다음 한 끼를 위한 내 기억이에요",
+        "pin-memo-1": "간이 너무 셌다. 다시 갈 일 없음",
+        "pin-memo-2": "웨이팅 한 시간, 그 값은 아니었다",
+        "pin-memo-3": "혼자 가기 딱 좋다. 또 갈 듯",
+        "pin-memo-4": "국물은 좋은데 직원이 퉁명스러움",
+        "pin-memo-5": "솔직히 양이 아쉬웠다",
+        "pin-label": "내가 다녀온 곳",
+        "map-alt": "어두운 밤 도시 지도 위에서 내가 다녀온 곳의 핀과 솔직한 한 줄 메모만 빛나는 그림",
+        "closing-cta": "출시 알림 받기",
+        "cta-note": "이메일 하나면 돼요. 출시하면 알려줘요"
+      },
+      "image-missing": {
+        "map-missing": "지도를 불러오지 못했어요"
+      }
+    },
+    "signup": {
+      "default": {
+        "eyebrow": "그럼 먼저 만나볼까요?",
+        "section-title": "가장 먼저 써보세요",
+        "lead": "이메일을 남기면 출시할 때 가장 먼저 알려줘요",
+        "form-label": "출시 알림 신청",
+        "email-label": "이메일",
+        "email-placeholder": "name@example.com",
+        "consent-checkbox": "개인정보 수집·이용에 동의합니다 (필수)",
+        "signup-consent-detail": "자세히 보기",
+        "test-checkbox": "사용자 테스트에도 참여할게요 (선택)",
+        "test-hint": "테스트가 열리면 이 이메일로 따로 알려줘요",
+        "persona-hint-label": "나와 가까운 쪽이 있다면 (선택)",
+        "persona-hint-repeat": "반복 방문형",
+        "persona-hint-explore": "탐색 기록형",
+        "persona-hint-help": "고르지 않아도 신청돼요",
+        "submit-button": "신청하기",
+        "app-download-lead": "앱으로 받고 싶다면",
+        "app-download-button": "앱 다운로드",
+        "app-pending-title": "앱 출시 준비 중이에요",
+        "app-pending-desc": "아직 내려받을 수 있는 앱이 없어요. 이메일을 남기면 출시할 때 알려줘요",
+        "app-pending-signup": "출시 알림 받기",
+        "app-pending-close": "닫기",
+        "app-pending-handle": "아래로 내려 닫기"
+      },
+      "form-invalid": {
+        "email-error": "이메일 형식이 맞지 않아요. name@example.com처럼 입력해 주세요",
+        "consent-error": "신청하려면 개인정보 수집·이용에 동의해 주세요",
+        "submit-button": "신청하기"
+      },
+      "form-submitting": {
+        "submit-button-pending": "신청하는 중",
+        "pending-indicator": "신청을 보내고 있어요"
+      },
+      "form-success": {
+        "success-title": "신청을 마쳤어요",
+        "success-desc": "출시하면 이메일로 가장 먼저 알려줄게요",
+        "success-desc-test": "사용자 테스트도 함께 신청했어요. 일정이 정해지면 따로 알려줄게요"
+      },
+      "form-duplicate": {
+        "duplicate-banner-title": "이미 신청한 이메일이에요",
+        "duplicate-banner-desc": "다시 신청하지 않아도 출시하면 알려줘요. 다른 이메일로 받고 싶다면 아래 버튼을 눌러 주세요",
+        "use-other-email-button": "다른 이메일로 신청"
+      },
+      "form-error": {
+        "error-banner-title": "신청을 보내지 못했어요",
+        "error-banner-desc": "입력한 내용은 그대로 있어요. 잠시 후 다시 시도해 주세요",
+        "retry-button": "다시 시도"
+      }
+    },
+    "footer": {
+      "default": {
+        "service-name": "먹었지",
+        "service-name-en": "Refeat",
+        "tagline": "먹은 걸 기억해 주는 앱",
+        "contact-label": "문의",
+        "contact-email": "pmr7348@naver.com",
+        "privacy-link": "개인정보처리방침",
+        "copyright": "© 2026 Refeat"
+      }
+    }
+  },
+  "common": {
+    "skip-to-content": "본문 바로가기",
+    "nav.anchor.background": "시작한 이유",
+    "nav.anchor.persona": "누구 얘기",
+    "nav.anchor.problem": "문제",
+    "nav.anchor.solution": "해결 방법",
+    "nav.anchor.value": "남는 것",
+    "progress.label": "페이지 진행 위치",
+    "image.missing": "이미지를 불러오지 못했어요",
+    "dialog.close": "닫기",
+    "privacy.title": "개인정보처리방침",
+    "privacy.intro": "먹었지 출시 알림 신청을 위해 다음과 같이 개인정보를 수집·이용합니다.",
+    "privacy.collect.label": "수집 항목",
+    "privacy.collect.body": "이메일(필수), 사용자 테스트 참여 여부와 가까운 유형(선택), 신청·동의 시각을 수집합니다.",
+    "privacy.purpose.label": "이용 목적",
+    "privacy.purpose.body": "앱 출시 알림 발송과, 사용자 테스트 참여를 선택한 분께 테스트 안내를 위해 이용합니다.",
+    "privacy.retention.label": "보관 기간",
+    "privacy.retention.body": "출시 알림을 보낸 날로부터 6개월까지 보관한 뒤 지체 없이 파기합니다. 사용자 테스트 참여를 선택한 분은 테스트가 끝날 때까지 보관합니다. 삭제를 요청하면 바로 파기합니다.",
+    "privacy.processor.label": "처리 위탁",
+    "privacy.processor.body": "신청 정보의 저장·처리를 위해 Supabase(데이터 저장, 서울 지역)와 Vercel(웹사이트·신청 처리, 서울 지역)을 이용합니다.",
+    "privacy.refuse.label": "동의 거부",
+    "privacy.refuse.body": "동의하지 않을 수 있습니다. 다만 동의하지 않으면 출시 알림을 신청할 수 없습니다.",
+    "privacy.contact.label": "문의·삭제 요청",
+    "privacy.contact.body": "신청 정보 확인·삭제나 동의 철회는 pmr7348@naver.com 으로 요청하면 바로 처리합니다. 운영 주체는 먹었지입니다."
+  },
+  "notes": {
+    "hero.default.headline": "prd · 원본 PRD 부제를 두 줄에 들어오게 줄임. 줄바꿈은 코드가 아니라 keep-all 로 맡김",
+    "hero.default.expanded-line-1": "flows.md 장면 그림 기준 · 카드가 화면 꽉 차면 hero-alert 알림이 부르는 바로 그 메뉴(들기름막국수)를 말함",
+    "hero.default.expanded-line-2": "writing:원칙8 · prd §9 · 먼저 알려주는 동작은 앱 기능이라 '앱이 나오면'으로 시점을 붙임(프로젝트 규칙 §4)",
+    "hero.default.cta-note": "prd §9 · 재방문 알림은 앱(v1.0) 기능이라 '앱에서 만나요'로 시점을 붙임. 출시 알림(이메일)과 재방문 알림(앱)을 섞지 않음",
+    "hero.default.photo-alt": "순간 배정 표 · 들기름막국수 한 접시는 hero 만 가짐",
+    "hero.image-missing.*": "머리말·보조 문장·주 CTA 는 default 키와 같은 문구를 쓴다. 여기엔 대체 틀에 들어가는 문구만 둠(pc-09). 사진 카드는 새로고침 안내 없이 한 줄로 짧게",
+    "hero-alert.default.photo-alt": "pc-42 · 알림 속 두 줄을 alt 에 그대로 적음(writing:원칙8 · 그림 내용 설명)",
+    "hero-alert.default.desc": "pc-42 · 알림에 지난 메뉴와 남긴 평가를 함께 보여 준다는 뜻. prd §9 · 약속은 시점과 함께: '앱 출시 뒤에 만나요'. 동작 설명 두 문장 사이에만 마침표",
+    "hero-alert.default.notify-body": "pc-42 · 2026-11-12 사용자 결정 문장의 둘째 줄(지난 메뉴 + 남긴 평가). 첫 줄 '3번째 · 꿈결국수'는 visit-count-after + notify-place 로 조립되어 키 추가 없음. 폰 렌더 속 글자와 맞아야 함. 평가는 앱 출시 뒤 기능 예시",
+    "hero-alert.default.notify-place": "llm-inferred · 가상 식당 이름(사용자 결정 2026-11-05). 실제 가게와 겹치는지 공개 전 확인 필요",
+    "hero-alert.default.mock-caption": "writing:원칙8 · 목업 속 식당 이름은 가상이므로 예시임을 밝힘(제휴 오해 방지)",
+    "hero-alert.default.static-before-label": "flows.md reducedMotion · 알림 도착 폰과 3번째 결과를 위아래로 펼친 정적 배치의 두 칸 라벨",
+    "background.default.eyebrow": "prd §1 질문 1 '왜 이걸 만들었지?'. 머리표 5개를 이으면 왜 시작했나요? · 누구 얘기일까요? · 그게 왜 문제일까요? · 그래서 어떻게 풀었나요? · 쓰면 뭐가 남나요? (analysis vis-08)",
+    "background.default.piece-bookmark-line": "prd §2 · 인스타 저장은 '감상' 조각. 상호명(카드 문자)과 겹치지 않게 '마음에 든 곳은'",
+    "background.default.piece-receipt-line": "prd §4 L-02 방향 문구 '버려진 영수증' 반영",
+    "background.default.contrast-line": "prd §4 L-02 · 공개 리뷰 앱과의 대비 한 줄. 사회적 증거가 아니라 대비 설명이므로 §5 금지에 걸리지 않음",
+    "background.default.card-sms-body": "llm-inferred · 예시 금액. 가상 식당 이름 꿈결국수와 이어짐. 성과 수치가 아니라 조각 카드의 모양 내용",
+    "persona.default.eyebrow": "prd §1 질문 2 '누구 얘기지? 나도 그런가?'",
+    "persona.default.repeat-intro": "prd §2 주 방문자 A · 해요체 1인칭 소개. 물결표 범위는 writing:4.4 '~'",
+    "persona.default.repeat-quote": "원본 PRD §3 '가장 아쉬운 순간' 첫 항목을 사용자 목소리로. 인용 부호는 컴포넌트가 붙임. 메뉴판 앞 순간은 글로만(순간 배정)",
+    "persona.default.explore-quote": "원본 PRD §3 '가장 아쉬운 순간'을 사용자 목소리로. 인용 부호는 컴포넌트가 붙임. 사진첩 뒤적임은 글로만(순간 배정)",
+    "persona.default.repeat-alt": "writing:원칙8 · rv-08 · flows.md 순간 배정 = 면집 카운터, 사원증 멘 직장인 어깨 너머, 폰과 국수 그릇. 장면만 묘사",
+    "persona.default.explore-alt": "writing:원칙8 · rv-08 · flows.md 순간 배정 = 디저트 카페 앞 테이블, 빙수를 폰으로 가로로 찍는 두 손",
+    "background.default.card-photo-alt": "rv-05 · 사진첩 조각 사진(짬뽕). 신규 키, 카드 사진에 쓰는 대체 텍스트",
+    "background.default.card-mappin-alt": "rv-05 · 별 마커 지도 조각. 신규 키. 우리 앱 지도(방문 횟수 핀)와 다른 그림임",
+    "background.default.card-bookmark-alt": "rv-26 · 저장 표시가 있는 게시물 틀 속 호떡 사진. 신규 키. 계정 · 서비스명은 말하지 않음",
+    "background.default.card-receipt-alt": "rv-05 · 구겨진 영수증 실사. 신규 키. 앱이 읽은 결과 화면이 아님",
+    "problem-gap.default.eyebrow": "prd §1 질문 3 '그게 왜 문제지?'",
+    "problem-gap.default.statement-line-1": "flows.md 그림 기준 · 손으로 적는 수고는 매번(입력 칸 달린 기록 카드). 막대 위 줄",
+    "problem-gap.default.statement-line-2": "prd §4 L-04 · 쓸모는 6개월 뒤(비거나 흐린 알림 자리). 6개월은 원본 PRD §3 근본 원인 표현이며 성과 수치가 아님. 막대 아래 줄",
+    "problem-gap.default.statement-sub": "writing:원칙4 · PRD 의 '다들 안 해요'는 방문자를 탓하는 일반화로 읽혀 '기록은 쉽게 끊겨요'로 바꿈",
+    "problem-gap.default.field-memo": "프로젝트 규칙 §1 · 평가를 묻는 칸 이름(별점)은 쓰지 않고 '메모'로 둠. 그림은 입력 칸이 많다는 점만 말함",
+    "problem-gap.default.alert-slot-empty": "flows.md 그림 기준 · 6개월 알림 자리는 모을 기록이 없어 비어 있음. 해결 장면(기록이 모여 빛남)은 solution 몫이라 여기엔 해결 약속 없음. 사용자를 탓하지 않고 앱 쪽 상태로 말함(writing:원칙4)",
+    "problem-gap.default.tiles-alt": "접근성 · 기록 카드 그림을 말로 풀어 줌. 장식 썸네일은 alt 를 빈 값으로 둠",
+    "problem-effects.default.eyebrow": "flows.md 순간 배정 · 결과 3가지 장면 머리",
+    "problem-effects.default.effect-1-alt": "순간 배정 ① 메뉴판 앞에서 멈춘 손(persona 반복 인용 · problem-gap 문장에서는 글로만)",
+    "problem-effects.default.effect-2-alt": "writing:원칙8 · rv-08 · 순간 배정 ② 같은 가게 앞에 다시 멈춰 선 운동화. 접시 없음",
+    "problem-effects.default.effect-3-alt": "순간 배정 ③ 식탁에서 폰 사진첩을 뒤적이는 손. 얼굴 없음",
+    "problem-effects.default.effect-1-line": "원본 PRD §3 '같은 메뉴 고민 반복'을 방문자의 장면으로. 실사 위 흰 글자 자리(design-rules)라 한 줄로 짧게",
+    "problem-effects.default.effect-2-line": "원본 PRD §3 P5 '별로였던 집 재방문'",
+    "problem-effects.default.effect-3-title": "prd §4 L-04 '물어봐도 못 꺼냄'",
+    "solution-steps.default.eyebrow": "prd §1 질문 4 '그래서 어떻게 풀었지?'",
+    "solution-steps.default.step-1-popout-title": "flows.md 라운드 3 · 1단계 카드는 사진 고르기 결과(사진 9장에서 방문 3건). 식당은 사진의 시간·위치로 찾는다고만 말하고 영수증만으로 식당이 등록된다는 말·인증 개념 없음",
+    "solution-steps.default.step-1-row-1-date": "writing:4.5 날짜 · 문장 안 표기 'M월 D일'. 꿈결국수 8월 20일은 3단계 카드 날짜와 같은 날",
+    "solution-steps.default.step-1-row-3-date": "writing:4.5 날짜 · 문장 안 표기 'M월 D일'. 같은 페이지 기록 목록 캡처(솔바람막국수 7월 21일)와 맞춤 · 행 순서는 날짜 내림차순(8월 20일 · 8월 19일 · 7월 21일)",
+    "solution-steps.default.step-2-popout-title": "flows.md 장면 요청 · 2단계 카드 '꿈결국수로 저장했어요'(design-rules 와 같은 끝맺음), 아래 meta 는 '맞는 후보를 탭했어요'로 저장 표현 겹침 없음. 가상 식당 이름 유지",
+    "solution-steps.default.step-3-desc": "pc-42 · 지난 메뉴와 남긴 평가를 먼저 알려 준다는 뜻. prd §9 · '앱을 열지 않아도' 유지, 재방문 알림은 앱 기능이라 '앱 출시 뒤에 만나요'로 시점을 붙임",
+    "solution-steps.default.step-3-popout-item-1": "flows.md 장면 요청 · 3단계 카드 메뉴 줄. 1단계 영수증 4줄(들기름막국수 · 감자전 · 메밀전병 · 사이다 각 1)과 맞춤: item-1 '들기름막국수 1' · item-2 '감자전 1 외 2개'(카드 폭이 좁아 '외 n개' 한 줄, 키 추가 없음 · 2026-11-12). 뒤의 1은 먹은 횟수. design-rules 의 visit 계열 카드와 같은 데이터",
+    "solution-steps.default.step-2-desc": "2026-11-12 최신 앱 '식당 정하기' · 가장 가까운 후보가 맨 위와 맞춤(prd · usability:이해가능성). 영수증만으로 식당이 자동 등록된다는 말 · 인증 없음",
+    "solution-steps.default.step-2-phone-alt": "writing:원칙8 · 최신 앱 register 캡처(식당 정하기 · 꿈결국수 42m 맨 위)와 맞춤. 42m 는 solution-principles 원칙 2 카드 '식당 앞 42m'와 같은 값(앱 캡처를 42m 로 맞춤 · 사용자 결정 2026-11-12)",
+    "solution-steps.default.step-3-phone-alt": "pc-42 · 배너 속 두 줄(3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요)이 드러나게. writing:원칙8 · design-rules 라운드 3 부록 · home-alert-banner 캡처(앱을 열지 않은 홈 화면 위쪽 배너)와 맞춤. 잠금 화면 알림(hero-alert)과 다른 그림",
+    "solution-steps.image-missing.*": "단계 제목·설명은 default 키 그대로. 여기엔 폰 대체 틀 문구만 둠. 단계 설명을 읽는 데 지장이 없다고 알려 줌",
+    "solution-principles.default.principle-1-title": "원본 PRD 설계 원칙 1 '입력은 0에 수렴'. '0에 수렴'은 어려워 '0에 가깝게'로 풂(writing:원칙3)",
+    "solution-principles.default.principle-1-card-after": "flows.md 그림 기준 · 카드 속 값이 4개에서 0개로 바뀜. 제목 '0에 가깝게'와 달리 카드는 0개라 입력 칸 기준임을 card 문구에 명시('입력 칸')",
+    "solution-principles.default.principle-2-desc": "prd §9 · 먼저 말 거는 동작은 네이티브 앱 한정(원본 PRD 설계 원칙 2)이라 시점을 붙임",
+    "solution-principles.default.principle-3-card-tag": "rv-34 · 메뉴 줄이 아니라 카드 제목 아래 메타 한 줄. 두 메뉴가 같은 방문(steps 3단계 카드와 같은 8월 20일). llm-inferred",
+    "solution-records.default.record-1-alt": "2026-11-12 최신 앱 캡처 기준 · record-1~4 문구는 화면과 어긋나지 않아 변경 없음(기록 목록 · 지도 · 검색 결과 · 장소 상세)",
+    "solution-records.default.record-2-desc": "app-capture/map.webp(방문 횟수 핀)와 맞음. 방문 횟수 숫자 핀은 closing 에는 없고 여기에만 있음",
+    "solution-records.default.carousel-label": "design-rules M7 · 가로 스와이프 영역(region)의 스크린 리더 이름. 화면 표시 없음 · 명사형 · 마침표 없음",
+    "solution-records.default.carousel-position": "design-rules M7 · 스크린 리더용 위치 안내(해요체 아닌 안내 구 · 마침표 없음). 숫자는 코드가 {current} · {total} 에 넣음",
+    "solution-steps.default.steps-progress-label": "design-rules M7 · 단계 점의 스크린 리더 이름. 숫자는 코드가 {current} · {total} 에 넣음",
+    "solution-records.image-missing.*": "카드 이름·설명은 default 키 그대로. 여기엔 앱 화면 대체 틀 문구만 둠",
+    "value-compare.default.repeat-title-before": "flows.md 그림 기준 · 제목 한 단어 교체(마지막 단어: 그대로예요 → 줄어요). 정적 배치는 전후 제목 둘을 모두 보임",
+    "value-compare.default.explore-title-before": "flows.md 그림 기준 · 마지막 단어 교체(뒤적여요 → 꺼내요). 후 문장 '꺼내요'는 persona 탐색 인용(사진첩)에 답함",
+    "value-compare.default.repeat-before-alt": "writing:원칙8 · rv-08 · flows.md 순간 배정 = 점심 식탁 위 화면 꺼진 폰 · 덮인 메뉴판 · 물컵(손 없음). persona · problem-effects 순간을 다시 그리지 않음",
+    "value-compare.default.explore-before-alt": "writing:원칙8 · 공통 「전」 사진(value-compare-before: 꺼진 폰·덮인 메뉴판·물컵·접시 없음)과 내용 일치 확인. repeat-before-alt 와 같은 사물을 같은 순서로 말함. 정적 배치는 repeat-before-alt 만 씀",
+    "value-compare.default.repeat-tile-N-rating": "rv-23 · 좋음 · 별로는 본인의 지난 평가 말. 별점 · 후기 · 추천과 다름(용어 사전). 평가는 걸러 내지 않고 그대로(prd F6)",
+    "value-compare.default.repeat-tile-caption": "프로젝트 규칙 §4 · 미래 장면은 해요체 + 시점 어구('앱이 나오면')",
+    "value-compare.default.repeat-tile-title": "rv-23 · 후 타일 = 점심 어디 갈까 순간의 가본 곳 두 곳 비교. 가상 식당(근처 목록 캡처와 같음). llm-inferred · prd",
+    "value-compare.default.explore-tile-title": "후 UI 타일 = 한 번에 꺼내 보이는 기록 목록(flows.md). 방문 횟수 · 별점 · 평가 표시 없음",
+    "value-gains.default.gain-2-desc": "원본 PRD §4 F6 한 줄 평가에 기대는 기능이라 '남겨 두면'으로 조건을 붙임",
+    "value-gains.default.gain-1-line": "flows.md 그림 기준 · 문장 자체가 그림이므로 큰 글자 줄 4개. desc 는 작은 보조 글자",
+    "closing.default.closing-line-1": "flows.md 그림 기준 · 줄마다 선명해지는 안심 문장 4줄. 위쪽 두 줄이 '솔직'과 '나만', 아래 두 줄이 '공개 리뷰 없음'과 '다음 한 끼'",
+    "closing.default.closing-line-3": "prd §4 L-06 · 공개 리뷰 없음. '별점' 같은 금지어는 쓰지 않음",
+    "closing.default.pin-memo-1": "flows.md 그림 기준 · 남에게는 안 쓸 짧은 혹평 · 혼잣말. 사용자 1인칭 본문성 텍스트라 명사형 · 반말 허용(프로젝트 규칙 §4). 문장 사이에만 마침표, 끝에는 없음. 별점 · 리뷰 문구 없음",
+    "closing.default.pin-memo-3": "혹평 4개 사이에 긍정 한 줄을 섞어 실제 혼잣말처럼 보이게 함(llm-inferred)",
+    "closing.default.pin-memo-5": "design-rules 12절 · PC 4장 · 모바일 3장 카드를 쓰고 나머지는 예비. 5개 모두 가상 식당 이름을 쓰지 않음",
+    "closing.default.map-alt": "순간 배정 · 솔직한 한 줄 메모만 달린 밤의 내 지도. 방문 횟수 숫자 · 남들의 별점 · 리뷰 · 자물쇠 없음",
+    "closing.image-missing.*": "4줄 문장·주 CTA 는 default 키 그대로 제자리. 여기엔 대체 틀 문구만 둠(design-rules 폴백)",
+    "signup.default.eyebrow": "prd §1 이야기의 마지막 · 질문 이후 행동으로 이어지는 머리표",
+    "signup.default.section-title": "prd §4 L-07 방향 문구 '가장 먼저 써 보세요' · 보조용언 붙여쓰기(writing:4.2 UI 허용)",
+    "signup.default.consent-checkbox": "writing:2.2 약관 동의 → 하십시오체. 라벨이라 마침표 없음. 프로젝트 규칙 §4 에 예외로 등록",
+    "signup.default.persona-hint-label": "pc-12 · 선택 사항, 기본값 없음, 안 골라도 신청됨을 help 로 밝힘",
+    "signup.default.app-pending-title": "writing:4.2 의존명사 '준비 중'은 띄움. 모바일은 바텀시트로 같은 문구",
+    "signup.default.app-pending-desc": "prd §3 과업 7 · 안내 + 출시 알림으로 이어짐",
+    "signup.form-invalid.email-error": "writing:원칙9 · 무엇이 틀렸는지 + 예시. 사용자를 탓하지 않음. 두 안내는 각자 칸 아래에 따로",
+    "signup.form-invalid.consent-error": "writing:원칙9 · 신청하려면 무엇을 해야 하는지 안내",
+    "signup.form-submitting.submit-button-pending": "무엇을 기다리는지 알림. 버튼은 불러오는 중 표시, 다시 누르기 막음(prd)",
+    "signup.form-success.success-desc": "prd §9 · 약속은 시점과 함께: '출시하면'",
+    "signup.form-success.success-desc-test": "wants_user_test 를 체크하고 신청한 경우에만 보임",
+    "signup.form-duplicate.duplicate-banner-desc": "writing:원칙9 · 다시 신청할 필요가 없다는 안심 먼저, 다른 이메일 방법은 그다음. 사용자를 탓하지 않음",
+    "signup.form-error.error-banner-desc": "prd §4 상태 표 · 원인을 추측하지 않고 무엇을 하면 되는지만. 입력 내용이 남아 있음을 먼저 안심시킴",
+    "footer.default.contact-email": "사용자 결정 2026-11-05 · 실제 문의 주소로 확정",
+    "footer.default.copyright": "llm-inferred · 연도는 작성일 기준",
+    "common.privacy.retention.body": "사용자 확정 2026-11-13 · 출시 알림을 보낸 날부터 6개월 · 테스트 참여자는 테스트 종료까지 · 삭제 요청 시 바로 파기",
+    "common.privacy.collect.body": "prd §8 Signup 필드(email · wants_user_test · persona_hint · consent_at)를 사용자 말로 풀어 씀. source(접속 경로)는 실제로 저장하지 않아 뺐고, 실제 저장 칸(signups 표)과 맞춤 · 사용자 확정 2026-11-13",
+    "common.privacy.processor.body": "사용자 확정 2026-11-13 · Supabase(데이터 저장) · Vercel(웹사이트·신청 처리) 모두 서울 지역",
+    "common.privacy.contact.body": "사용자 확정 2026-11-13 · 신청 정보 확인·삭제·동의 철회 창구 · 운영 주체 표기는 서비스 이름 '먹었지'",
+    "common.privacy.title": "푸터 링크 이름과 같게 통째로 씀(writing:원칙6). signup 의 '자세히 보기'와 footer 링크가 같은 다이얼로그를 염",
+    "common.nav.anchors": "writing:원칙3 · '페르소나'는 방문자에게 낯설어 질문 흐름에 맞춘 쉬운 말로 바꿈. PC 내비와 모바일 메뉴가 같이 씀. 앵커 5개 도착 장면: background · persona · problem-gap · solution-steps · value-compare",
+    "accessibility.decorative": "alt 를 빈 값('')으로 두는 장식: problem-gap 기록 카드 썸네일, 밤 도시 지도의 창문 불빛, 도식 장식 부분. 내용이 있는 이미지만 키를 둠",
+    "global.copy-removed": "2차 리디자인 폐기: 점토 캐릭터 · 점토 달력(calendar-*) · 옛 시간차 도식(diagram-*, problem 키) · 옛 value 전후 4문장 · hero 폰 튀어나온 카드(popout) · 1차 hero 폰 alt",
+    "global.punctuation": "UI 크롬은 끝 마침표 없음(writing:4.4). 두 문장 이상이면 사이에만 찍음. 하십시오체 정책문(common.privacy.*)만 문장 끝 마침표를 씀",
+    "global.banned": "prd §5 · 인기 · 추천 · 맛집 랭킹 · 별점 · 후기 · 사용자 수 · 정확도 · 리텐션 수치는 문구에 없음",
+    "solution-steps.default.section-title": "writing:원칙3 · rv-35 · 1단계 사진·영수증 올리기를 함께 감싸는 '올리기'로 맞춤. 사진만 말하지 않음",
+    "solution-steps.default.step-1-desc": "prd · flows.md 라운드 3 · 사진은 고르기, 영수증은 찍기만 하면 읽는다는 뜻. 영수증만으로 식당이 자동 등록된다는 말 없음. 웹 프로토타입 문구 없음",
+    "solution-steps.default.step-1-phone-alt": "writing:원칙8 · receipt-two-photo 캡처(영수증 썸네일+읽은 4줄·합계 38,000원)와 맞춤. 8월 20일 꿈결국수 기록과 같은 값. 2026-11-12 최신 앱 캡처 기준",
+    "solution-steps.default.step-3-popout-title": "flows.md 라운드 3 · 3단계 카드 제목은 식당 이름, 날짜는 meta 로 분리",
+    "solution-records.default.record-3-desc": "flows.md 라운드 3 · 검색 결과 카드(냉면 검색으로 가본 곳 꺼내 보기). 영수증 카드 삭제에 따라 record-4 는 장소 상세 값으로 이동",
+    "solution-records.default.record-4-alt": "flows.md 라운드 3 · 장소 상세 카드(기존 record-3 값 이동). 영수증 값은 삭제",
+    "solution-principles.default.principle-2-card-after": "design-rules 라운드 3 부록 · 알림 도착 시각 11:52 는 hero-alert 와 같은 값 · 식당까지 거리(42m 는 앱 캡처 값). hero-alert 알림 문장 반복 없음"
+  }
+}

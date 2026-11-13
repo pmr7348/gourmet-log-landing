@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "rv-01",
+  "phase": "audit",
+  "screen": "hero",
+  "state": "default",
+  "overlay": null,
+  "url": "/hero?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:41778e4f13dc69c7de712868755994587c97695f3cbe12aea17c114b92699657",
+  "measuredAt": "2026-11-05T16:25:14.656Z",
+  "screenshot": "design/04-build/evidence/rv-01--hero--default@desktop--audit.png",
+  "elements": [
+    {
+      "selector": "h1.display",
+      "index": 0,
+      "tag": "h1.display.hero__s-title",
+      "text": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 119.6,
+        "width": 1190.2,
+        "height": 80
+      },
+      "fontSize": "64px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "h1.display.hero__s-title",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "section#hero.hero.hero--static"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 159.6
+          },
+          "rgb": "rgb(26, 28, 32)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 159.6
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 15.57,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 15.57
+      }
+    },
+    {
+      "selector": "[data-cta] button, .hero__s-copy button, .hero__s-copy a",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "출시 알림 받기",
+      "disabled": false,
+      "rect": {
+        "x": 510.2,
+        "y": 751.6,
+        "width": 141.7,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(185, 57, 1)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "section#hero.hero.hero--static"
+      },
+      "surface": "rgb(185, 57, 1)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 516.2,
+            "y": 777.6
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 506.2,
+            "y": 777.6
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 5.25,
+        "pixelSurfaceOnBackdrop": 5.25
+      }
+    }
+  ]
+}

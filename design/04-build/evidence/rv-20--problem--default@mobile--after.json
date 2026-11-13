@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "rv-20",
+  "phase": "after",
+  "screen": "problem",
+  "state": "default",
+  "overlay": null,
+  "url": "/problem?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0",
+  "measuredAt": "2026-11-04T23:53:12.679Z",
+  "screenshot": "design/04-build/evidence/rv-20--problem--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": ".problem__badges .seed-badge__root",
+      "index": 0,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "같은 메뉴 고민이 반복돼요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 1292.8,
+        "width": 195.8,
+        "height": 38.4
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgba(255, 255, 255, 0.125)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(55, 56, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 1312
+          },
+          "rgb": "rgb(54, 56, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 1312
+          },
+          "rgb": "rgb(26, 28, 32)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 11.68,
+        "surfaceOnBackdrop": 1.46,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    },
+    {
+      "selector": ".problem__badges .seed-badge__root",
+      "index": 1,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "별로였던 집에 또 가요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 1339.2,
+        "width": 168.2,
+        "height": 38.4
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgba(255, 255, 255, 0.125)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(55, 56, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 1358.4
+          },
+          "rgb": "rgb(54, 56, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 1358.4
+          },
+          "rgb": "rgb(26, 28, 32)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 11.68,
+        "surfaceOnBackdrop": 1.46,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    },
+    {
+      "selector": ".problem__badges .seed-badge__root",
+      "index": 2,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "누가 물어봐도 바로 꺼내지 못해요",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 1385.6,
+        "width": 241.2,
+        "height": 38.4
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgba(255, 255, 255, 0.125)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(26, 28, 32)",
+        "from": "section#problem.problem"
+      },
+      "surface": "rgb(55, 56, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 1404.8
+          },
+          "rgb": "rgb(54, 56, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 1404.8
+          },
+          "rgb": "rgb(26, 28, 32)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 11.68,
+        "surfaceOnBackdrop": 1.46,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    }
+  ]
+}

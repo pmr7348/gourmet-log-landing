@@ -1,0 +1,776 @@
+{
+ "viewport": "390x844",
+ "measuredAt": "2026-11-13T14:46:44.074Z",
+ "tool": "touch-eval (playwright · CDP 실제 터치 스크롤 · vite preview 4791 운영 빌드)",
+ "static": {
+  "fonts": {
+   ".body": {
+    "min": 16,
+    "max": 16,
+    "n": 10
+   },
+   ".lead": {
+    "min": 18,
+    "max": 18,
+    "n": 6
+   },
+   ".cap": {
+    "min": 13,
+    "max": 13,
+    "n": 4
+   },
+   ".h2": {
+    "min": 26,
+    "max": 26,
+    "n": 10
+   },
+   ".h3": {
+    "min": 20,
+    "max": 26,
+    "n": 11
+   },
+   ".stmt": {
+    "min": 26,
+    "max": 26,
+    "n": 3
+   },
+   ".display": {
+    "min": 28,
+    "max": 28,
+    "n": 1
+   }
+  },
+  "small": [],
+  "pins": {
+   "hero-alert": 1.2,
+   "solution-steps": 2.4,
+   "closing": 1.5
+  },
+  "scrollWidth": 390,
+  "clientWidth": 390
+ },
+ "walk": [
+  {
+   "y": 280,
+   "zone": "hero-alert",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup",
+    "hero-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 560,
+   "zone": "hero-alert",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup",
+    "hero-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 840,
+   "zone": "hero-alert",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 1120,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 1400,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 1680,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 1960,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 2240,
+   "zone": "background",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 2520,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 2800,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 3080,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 3360,
+   "zone": "persona",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 3640,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 3920,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 4200,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 4480,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 4760,
+   "zone": "problem",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 5040,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 5320,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 5600,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 5880,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 6160,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 6440,
+   "zone": "problem-effects",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 6720,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 7000,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 7280,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 7560,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 7840,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 8120,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 8400,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 8680,
+   "zone": "solution",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 8960,
+   "zone": "solution-principles",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 9240,
+   "zone": "solution-principles",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 9520,
+   "zone": "solution-principles",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 9800,
+   "zone": "solution-records",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 10080,
+   "zone": "solution-records",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 10360,
+   "zone": "solution-records",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 10640,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 10920,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 11200,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 11480,
+   "zone": "value",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 11760,
+   "zone": "value-gains",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 12040,
+   "zone": "value-gains",
+   "on": "1",
+   "bottomH": 76,
+   "btns": [
+    "bottom-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 12320,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 12600,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 12880,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 13160,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "nav-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 13440,
+   "zone": "closing",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "closing-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 13720,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "closing-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 14000,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "closing-signup"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 14280,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "signup-submit"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 280
+  },
+  {
+   "y": 14523,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "signup-submit"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 243
+  },
+  {
+   "y": 14523,
+   "zone": "signup",
+   "on": "0",
+   "bottomH": 76,
+   "btns": [
+    "signup-submit"
+   ],
+   "sw": 390,
+   "cw": 390,
+   "delta": 0
+  }
+ ],
+ "bottomCta": {
+  "maxHeight": 76,
+  "mismatches": [],
+  "hiddenOnFirstScreen": true,
+  "visibleSignupButtonsAfterFirstNotOne": [],
+  "hiddenZonesSeen": [
+   "hero-alert",
+   "solution",
+   "solution-records",
+   "closing",
+   "signup"
+  ],
+  "shownZonesSeen": [
+   "background",
+   "persona",
+   "problem",
+   "problem-effects",
+   "solution-principles",
+   "value",
+   "value-gains"
+  ]
+ },
+ "overflow": {
+  "maxScrollWidthMinusClient": 0
+ },
+ "jump": {
+  "steps": 257,
+  "median": 45,
+  "maxDeviationPx": 0,
+  "over2": 0,
+  "firstBad": []
+ },
+ "empty": {
+  "vh": 844,
+  "limit": 338,
+  "top3": [
+   {
+    "gap": 217,
+    "after": "모인 기록이 없어 알려줄 ",
+    "before": "그러면 이런 일이 생겨요",
+    "at": 5449
+   },
+   {
+    "gap": 200,
+    "after": "그 자리에서 기록을 바로 ",
+    "before": "쓰면 이런 게 남아요",
+    "at": 12275
+   },
+   {
+    "gap": 180,
+    "after": "감자전",
+    "before": "쌓인 기록은 어떻게 쓰나요",
+    "at": 10334
+   }
+  ],
+  "maxGap": 217,
+  "fill": {
+   ".tha": {
+    "stageH": 844,
+    "contentSpan": 722,
+    "ratio": 0.86
+   },
+   ".tst__track": {
+    "stageH": 844,
+    "contentSpan": 844,
+    "ratio": 1
+   },
+   ".tcl": {
+    "stageH": 844,
+    "contentSpan": 828,
+    "ratio": 0.98
+   }
+  }
+ },
+ "showZoneBottom": {
+  "background": 96,
+  "persona": 96,
+  "problem": 169,
+  "problem-effects": 63,
+  "solution-principles": 132,
+  "value": 112,
+  "value-gains": 80
+ },
+ "consoleErrors": []
+}

@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "screens": {
+    "nav": {
+      "rulesApplied": [
+        "C",
+        "D",
+        "F",
+        "L"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "LogoLockup": {
+          "kind": "custom",
+          "spacing": {
+            "logo-to-text": {
+              "value": "--seed-dimension-x2_5",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "pc-06": {
+          "value": "히어로 안(본문 CTA 가 같이 보임) = neutralWeak · 히어로를 지나면 brandSolid",
+          "source": "prd"
+        }
+      }
+    },
+    "nav-mobile": {
+      "rulesApplied": [
+        "C",
+        "F",
+        "L"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "LogoLockup": {
+          "kind": "custom"
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "notes": {
+        "pc-06": {
+          "value": "상단 신청 버튼 = neutralWeak(보조) 고정 · 하단 고정 버튼만 brandSolid(주)",
+          "source": "prd"
+        }
+      }
+    },
+    "hero": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "PhoneMockup3D": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "headline",
+              "value": "예외 hero-display 64px / 줄 간격 80px (≥1280) · t14(48px) (768~1279) · t11 (≤767)",
+              "source": "custom-spec"
+            },
+            "2": {
+              "slot": "sub-copy",
+              "value": "--seed-font-size-t7-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "caption",
+              "value": "--seed-font-size-t3-static",
+              "source": "ui-detail:A"
+            }
+          }
+        },
+        "ClayObject": {
+          "kind": "custom"
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScenePhoto": {
+          "kind": "custom",
+          "spacing": {
+            "photo-to-phone": {
+              "value": "--seed-dimension-x8",
+              "source": "ui-detail:B"
+            }
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "히어로 헤드라인 PC(≥1280) = 값 하나 64px · 줄 간격 80px (SEED 최대 t14 48px 초과 · 곱셈식 폐지)",
+          "reason": "토스급 큰 제목 위계(5초 테스트). 곱셈식 대신 값 하나로 프로젝트 규칙(design-rules §2)에 고정하고 줄 간격도 함께 정함. 사용자 승인(2026-11-05) · 시안 검수 찬성. SEED 예외",
+          "source": "prd"
+        },
+        {
+          "decision": "SEED 예외 ③ 주 버튼 바탕 = --seed-color-palette-carrot-800(hover · pressed carrot-900) — 모든 brandSolid 주 버튼 공통",
+          "reason": "brandSolid 기본 바탕(carrot-600)과 흰 글자 2.94:1 로 접근성 · PRD 성공 기준 대비 미달(rv-09). 한 단계 진한 주황으로 흰 글자 5.76:1(hover 8.90:1), 브랜드 색감 유지. 사용자 결정 2026-11-05. design-rules §3",
+          "source": "prd"
+        }
+      ],
+      "notes": [
+        "A 안 히어로: 실사 장면(둥근 r6 카드) + Blender 폰 정지 렌더 + 점토 악센트 2개 + 튀어나온 기록 카드 1개(강조는 이 카드 하나, 알림 쪽은 평범)",
+        "문구 대비는 크림 면 위에서만 — 글자가 실사 위에 올라가지 않는다"
+      ]
+    },
+    "background": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ClayObject": {
+          "kind": "custom",
+          "spacing": {
+            "icon-to-sentence": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "PhoneMockup3D": {
+          "kind": "custom"
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec",
+            "labelFontSize": "--seed-font-size-t3-static",
+            "note": "rv-20: 배지 라벨 13px 이상 (design-rules §2)"
+          }
+        }
+      },
+      "uncataloged": []
+    },
+    "persona": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "PersonaCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "type-name",
+              "value": "--seed-font-size-t8-static",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "intro",
+              "value": "--seed-font-size-t5-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "friction",
+              "value": "--seed-font-size-t3-static",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "image-to-meta": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            },
+            "title-to-body": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": []
+    },
+    "problem": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "G",
+        "I"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "TimeGapDiagram": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "node-label",
+              "value": "--seed-font-size-t5-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "duration",
+              "value": "--seed-font-size-t3-static",
+              "source": "ui-detail:A"
+            }
+          }
+        },
+        "MaskExpandScene": {
+          "kind": "custom"
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec",
+            "labelFontSize": "--seed-font-size-t3-static",
+            "note": "rv-20: 배지 라벨 13px 이상 (design-rules §2)"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "히어로 헤드라인 PC(≥1280) = 값 하나 64px · 줄 간격 80px (SEED 최대 t14 48px 초과 · 곱셈식 폐지)",
+          "reason": "토스급 큰 제목 위계(5초 테스트). 곱셈식 대신 값 하나로 프로젝트 규칙(design-rules §2)에 고정하고 줄 간격도 함께 정함. 사용자 승인(2026-11-05) · 시안 검수 찬성. SEED 예외",
+          "source": "prd"
+        },
+        {
+          "decision": "어두운 면 = --seed-color-palette-gray-1000 + 그 위 글자 · 버튼 · 내비 짝 토큰 한 묶음 (design-rules §3)",
+          "reason": "SEED 의미 토큰이 light-only 라 어두운 면을 만들 다른 길이 없다. 사용자 승인(2026-11-05) · 시안 검수 찬성. SEED 예외 — 대비는 P5 에서 measure",
+          "source": "prd"
+        }
+      ]
+    },
+    "solution": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "L"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "StepList": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "step-title",
+              "value": "--seed-font-size-t8-static",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "step-desc",
+              "value": "--seed-font-size-t7-static",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "step-to-step": {
+              "value": "--seed-dimension-x7",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "PhoneMockup3D": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "headline",
+              "value": "--seed-font-size-t14-static",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "sub-copy",
+              "value": "--seed-font-size-t7-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "caption",
+              "value": "--seed-font-size-t3-static",
+              "source": "ui-detail:A"
+            }
+          }
+        },
+        "PopoutCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "key",
+              "value": "--seed-font-size-t5-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "caption",
+              "value": "--seed-font-size-t3-static",
+              "source": "ui-detail:A"
+            }
+          }
+        }
+      },
+      "uncataloged": []
+    },
+    "value": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ValueTile": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "value-name",
+              "value": "--seed-font-size-t7-static",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "caption",
+              "value": "--seed-font-size-t3-static",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "icon-to-title": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "BeforeAfterPair": {
+          "kind": "custom"
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": []
+    },
+    "signup": {
+      "rulesApplied": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "TextField": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Checkbox": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ResponsiveDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PageBanner": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": []
+    },
+    "footer": {
+      "rulesApplied": [
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:C"
+        },
+        "header-to-content": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
+          "source": "ui-detail:D"
+        },
+        "exceptions": [
+          {
+            "what": "배경 · 실사 카드 full-bleed",
+            "full-bleed": true
+          }
+        ]
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": []
+    }
+  }
+}

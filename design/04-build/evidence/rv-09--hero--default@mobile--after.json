@@ -1,0 +1,83 @@
+{
+  "tool": "measure",
+  "tag": "rv-09",
+  "phase": "after",
+  "screen": "hero",
+  "state": "default",
+  "overlay": null,
+  "url": "/hero?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:24f448da49ba1033703b53e569c673d724a04b6f487fe50c31e8887f3243a0e4",
+  "measuredAt": "2026-11-04T17:12:45.315Z",
+  "screenshot": "design/04-build/evidence/rv-09--hero--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": "[data-testid=hero-cta]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "출시 알림 받기",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 305.8,
+        "width": 350,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(185, 57, 1)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(185, 57, 1)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 331.8
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 331.8
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 5.76,
+        "pixelSurfaceOnBackdrop": 5.25
+      }
+    }
+  ],
+  "compare": {
+    "against": "design/04-build/evidence/rv-09--hero--default@mobile--before.json",
+    "beforeCodeHash": "sha256:1c7b150f96fdd1aa9110c8b0671a714f523285b4950dd2ea47478fa206339ebd",
+    "changes": [
+      {
+        "element": "[data-testid=hero-cta][0]",
+        "field": "backgroundColor",
+        "before": "rgb(255, 102, 0)",
+        "after": "rgb(185, 57, 1)"
+      },
+      {
+        "element": "[data-testid=hero-cta][0]",
+        "field": "pixel.surface",
+        "before": "rgb(255, 102, 0)",
+        "after": "rgb(185, 57, 1)"
+      }
+    ]
+  }
+}

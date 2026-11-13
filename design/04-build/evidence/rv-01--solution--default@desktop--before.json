@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "rv-01",
+  "phase": "before",
+  "screen": "solution",
+  "state": "default",
+  "overlay": null,
+  "url": "/solution?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:1c7b150f96fdd1aa9110c8b0671a714f523285b4950dd2ea47478fa206339ebd",
+  "measuredAt": "2026-11-04T17:04:20.717Z",
+  "screenshot": "design/04-build/evidence/rv-01--solution--default@desktop--before.png",
+  "elements": [
+    {
+      "selector": ".solution__popout",
+      "index": 0,
+      "tag": "div.popout.solution__popout",
+      "text": "방문 11건 사진 42장에서 찾았어요",
+      "disabled": false,
+      "rect": {
+        "x": 1172.8,
+        "y": 269.4,
+        "width": 155.4,
+        "height": 68
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 0,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution.solution"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1178.8,
+            "y": 303.4
+          },
+          "rgb": "rgb(147, 155, 166)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1168.8,
+            "y": 303.4
+          },
+          "rgb": "rgb(206, 207, 202)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.79
+      }
+    },
+    {
+      "selector": ".solution__popout",
+      "index": 1,
+      "tag": "div.popout.solution__popout",
+      "text": "가장 가까워요 꿈결국수 42m · 1번 방문",
+      "disabled": false,
+      "rect": {
+        "x": 1217.1,
+        "y": 253.4,
+        "width": 111.1,
+        "height": 92
+      },
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "color": "rgb(225, 77, 0)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_medium",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution.solution"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1223.1,
+            "y": 299.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1213.1,
+            "y": 299.4
+          },
+          "rgb": "rgb(252, 251, 251)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.99,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 1.03
+      }
+    },
+    {
+      "selector": ".solution__popout",
+      "index": 2,
+      "tag": "div.popout.solution__popout",
+      "text": "지난번엔 들기름막국수 식당 앞에서 먼저 알려줘요",
+      "disabled": false,
+      "rect": {
+        "x": 1154.3,
+        "y": 269.4,
+        "width": 174,
+        "height": 68
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5StaticBold",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 0,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution.solution"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1160.3,
+            "y": 303.4
+          },
+          "rgb": "rgb(221, 214, 201)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1150.3,
+            "y": 303.4
+          },
+          "rgb": "rgb(107, 91, 57)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 1,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.57
+      }
+    }
+  ]
+}

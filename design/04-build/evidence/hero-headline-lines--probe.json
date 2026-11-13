@@ -1,0 +1,33 @@
+{
+  "tool": "playwright probe (측정 스크립트 아님 · 창 너비 1024·1280·1440 은 config viewports 밖이라 measure 불가)",
+  "measuredAt": "2026-11-04T17:13:11.128Z",
+  "results": [
+    {
+      "viewportWidth": 1024,
+      "text": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+      "fontSize": "48px",
+      "lineHeight": "60px",
+      "width": 483.53125,
+      "height": 120,
+      "lines": 2
+    },
+    {
+      "viewportWidth": 1280,
+      "text": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+      "fontSize": "64px",
+      "lineHeight": "80px",
+      "width": 655.640625,
+      "height": 160,
+      "lines": 2
+    },
+    {
+      "viewportWidth": 1440,
+      "text": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+      "fontSize": "64px",
+      "lineHeight": "80px",
+      "width": 700.859375,
+      "height": 160,
+      "lines": 2
+    }
+  ]
+}

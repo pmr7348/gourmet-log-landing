@@ -1,0 +1,23 @@
+{
+ "tool": "dbg5.mjs (playwright 마우스 다운 중 계산값 · 390×844 · 운영 빌드)",
+ "measuredAt": "2026-11-13T14:46:01.851Z",
+ "result": {
+  "logo": {
+   "active": true,
+   "scale": "0.954545",
+   "transitionDuration": "0.15s",
+   "transitionProperty": "scale",
+   "h": 42,
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  "hit": "seed-text seed-text--textStyle_t6StaticMedium seed|SPAN",
+  "menuLink": {
+   "active": true,
+   "scale": "0.977654",
+   "transitionDuration": "0.15s",
+   "transitionProperty": "scale",
+   "h": 47,
+   "bg": "rgb(243, 244, 245)"
+  }
+ }
+}

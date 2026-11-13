@@ -1,0 +1,15 @@
+# fix-list · 라운드 6 (2차 리디자인 · 실제 스크롤 QA 라운드 — G5 승인 뒤 사용자 결정으로 연 검수 한도 초과 라운드)
+
+> 라운드 5 판정(PASS)의 fix-list 는 history/fix-list-2nd-r5.md 에 보관. 이번 라운드는 배포 주소 실제 스크롤(8 크기 × 9 장면 × 진행 5 지점) 판정이다 — 근거 스크린샷 · 측정: `~\AppData\Local\Temp\claude\8bf8f5df0344a5aa\3e47dc49-86da-48cd-b4af-24025d8e5d3a\scratchpad\qa6\` (`{크기}/result.json` · `{크기}/{장면}--{진행}.png` · `sheets/` · `diag-fixed-*.png`).
+> 같은 원인끼리 묶었다. 1 → 2 → 3 순서로 고친다(2 는 1 을 고친 뒤에야 제대로 보인다).
+
+| 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |
+|---|---|---|---|---|---|---|
+| 1 | rv-44 | problem-gap.default (desktop 1024 이상 모든 크기 · 실제 스크롤) | Critical | **원인 A — 운영 빌드 CSS 압축이 `.rt__plane` 의 `translate: -50% 0` 을 지움**(같은 규칙에 `transform: rotateX(34deg)` 가 있어서 — 배포 CSS 에 translate 없음, dev 서버에서는 정상). 판이 창 가운데(left 50%)에서 시작해 1일 · 1주 눈금 위가 비고, 진행 막대가 가운데서 시작하고, 1개월 카드 · 6개월 빈 알림 자리가 오른쪽 창 밖으로 나간다. ① translate 를 transform 한 줄로 합친다: `transform: translateX(-50%) rotateX(34deg)`(transform-origin 50% 100% 그대로) — 또는 left 를 calc 로 잡아 translate 를 쓰지 않는다. ② 진행 막대(`.rt__fill`) 시작을 판 왼쪽 끝이 아니라 「1일」 눈금 자리(TICK_X[0])에 맞춘다. ③ 같은 위험(같은 규칙 안 translate + transform)이 다른 곳에 없는지 운영 빌드 CSS 를 소스와 대조한다(이번 대조에서는 `.rt__plane` 한 곳뿐). 확인은 **`vite build` → `vite preview`(또는 배포 주소)**에서 1920 · 1440 · 1366 · 1280 · 1024 진행 0.5 · 1 스크린샷 + 판 왼쪽 끝 ≈ 콘텐츠 왼쪽 · 카드 오른쪽 끝 ≤ 창 너비 · 진행 막대 시작 = 「1일」 눈금 측정을 build-log 에 | prototype-builder | prd · pyramid-2 · ui-detail:M · usability:가시성 |
+| 2 | rv-45 | problem-gap.default (1366×657 · 1280×609) | Major | **원인 B — 카드 크기는 판 너비로, 판 높이는 창 높이로 정해져 낮은 창에서 카드가 판 아래로 넘친다.** 1 을 고친 진단 상태에서도 1280×609 진행 1 에 카드가 「1일」 눈금 글자 · 「기록이 여기서 멈춰요」를 덮는다. 카드 폭을 판 높이에도 묶거나(min(판 너비 19%, 판 높이 × 비율)) 카드 세로 자리를 '카드 아래 끝 ≤ 판 아래 − 여백'으로 제한하고, 눈금 · 멈춤 문구 띠는 카드가 들어오지 않게 비운다. 1366×657 · 1280×609 진행 0.5 · 0.75 · 1 에서 카드 아래 끝 < 눈금 글자 위 끝 측정 | prototype-builder | usability:가시성 · law:근접성 · ui-detail:M · prd |
+| 3 | rv-46 | solution-records.default 외 hero-alert · persona · background (1366×657 · 1280×609) | Major | **원인 B' — 고정 장면 무대가 높이를 모른다**(같은 종류: 너비 · 고정 비율로만 배치). solution-records 제목이 내비 밑 · 카드 설명이 창 아래(664 > 657) · hero-alert 알림 머리가 내비 밑 · persona 마지막 줄(621 > 609) · background 결론 문장(615 > 609)이 잘린다. 고정 무대 안쪽을 '내비 아래 끝 + 여백 ~ 창 높이 − 여백'으로 두고 그림 크기를 min(너비 기준, 남은 높이 기준)으로 줄인다(solution-records 카드 높이 · hero-alert 확대 끝 배율 · persona 사진 높이) — 필요하면 `@media (max-height: 720px)` 한 묶음. 1366×657 · 1280×609 진행 5 지점에서 제목 위 끝 ≥ 내비 아래 끝 · 마지막 글자 아래 끝 ≤ 창 높이 측정 | prototype-builder | usability:가시성 · ui-detail:M · pyramid-3 |
+
+- 함께 고치면 좋은 prototype-builder 몫(Minor, review.json 에 열림): rv-47(value-compare 행 바뀜 구간 진행 0.49~0.55 무대 전체 빔 — 크로스페이드 · 사진은 그대로 두고 글자 · 타일만 바꿈) · rv-48(solution-steps 1024×768 진행 0.25 튀어나온 카드가 폰 화면 「감자전」 · 「합계」를 가림 — rv-39 와 같은 증상) · rv-50(problem-gap 768 세로 시간 축 오른쪽 절반 빔) · rv-49(배포본 GET /api/landing 404 콘솔 오류 — 운영 빌드에서는 부르지 않거나 정적 JSON) · rv-43(라운드 5 그대로 — 카드 문자 본문 「·」 줄바꿈).
+- **확인 필요(코디네이터 · 사용자):** 배포본에 /api/signup 도 없을 가능성(GET 404). 실제 신청 POST 는 데이터가 생겨 시험하지 않았다 — 출시 알림 신청이 실제로 접수되는지 확인할 것.
+- 다시 판정할 때는 정식 캡처(dev · 정적 배치)만으로 끝내지 않고, 운영 빌드(배포 주소)에서 qa-01~08 을 같은 8 크기 × 진행 5 지점으로 다시 돈다.
+- 이 라운드는 검수 한도(3라운드)를 넘긴 사용자 결정 라운드다. 다음 수정 · 재검수 라운드를 열지는 사용자가 정한다.

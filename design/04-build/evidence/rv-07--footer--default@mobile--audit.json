@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "rv-07",
+  "phase": "audit",
+  "screen": "footer",
+  "state": "default",
+  "overlay": null,
+  "url": "/footer?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:10d8095d8fc0fef4f6076bcc73e4951e6b62fdc66b8464c08148a624452738d0",
+  "measuredAt": "2026-11-04T16:46:30.104Z",
+  "screenshot": "design/04-build/evidence/rv-07--footer--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=footer-privacy-link]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "개인정보처리방침",
+      "disabled": false,
+      "rect": {
+        "x": 203.1,
+        "y": 107,
+        "width": 124.8,
+        "height": 36
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "footer#footer.footer"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 209.1,
+            "y": 125
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 199.1,
+            "y": 125
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

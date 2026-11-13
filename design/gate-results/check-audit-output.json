@@ -1,0 +1,22 @@
+{
+  "script": "check-audit-output",
+  "gate": "audit",
+  "verdict": "FAIL",
+  "exitCode": 1,
+  "passed": 0,
+  "total": 1,
+  "failed": [
+    {
+      "label": "인자 (--mode · --since)",
+      "errors": [
+        "알 수 없는 인자 \"final\"",
+        "--mode 없음 — precheck · preview · final",
+        "--since 없음 — 에이전트 배정 직전 시각 (date -Iseconds)"
+      ]
+    }
+  ],
+  "waiting": [],
+  "held": [],
+  "unverified": 0,
+  "at": "2026-11-12T23:35:34+09:00"
+}

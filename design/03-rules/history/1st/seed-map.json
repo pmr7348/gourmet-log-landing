@@ -1,0 +1,825 @@
+{
+  "seedVersion": "2.6.1",
+  "screens": {
+    "nav": {
+      "default": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8",
+            "--seed-radius-r2_5"
+          ]
+        },
+        {
+          "element": "section-anchors",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t4-static",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        }
+      ],
+      "scrolled": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "active-anchor",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        }
+      ]
+    },
+    "nav-mobile": {
+      "default": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "signup-button-secondary",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "nav-menu-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "layout": "iconOnly",
+            "size": "medium"
+          }
+        },
+        {
+          "element": "menu-icon",
+          "kind": "seed",
+          "component": "Icon"
+        },
+        {
+          "element": "mobile-menu",
+          "kind": "seed",
+          "component": "ResponsiveDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        }
+      ],
+      "scrolled": [
+        {
+          "element": "logo-lockup",
+          "kind": "custom",
+          "component": "LogoLockup",
+          "tokens": [
+            "--seed-dimension-x8"
+          ]
+        },
+        {
+          "element": "signup-button-secondary",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "nav-menu-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "layout": "iconOnly",
+            "size": "medium"
+          }
+        },
+        {
+          "element": "bottom-signup-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-dimension-x13"
+          ]
+        },
+        {
+          "element": "menu-icon",
+          "kind": "seed",
+          "component": "Icon"
+        }
+      ]
+    },
+    "hero": {
+      "default": [
+        {
+          "element": "headline",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t14-static",
+            "--seed-font-weight-bold",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "sub-copy",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t7-static",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "primary-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-dimension-x13"
+          ]
+        },
+        {
+          "element": "scene-photo",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-shadow-s3"
+          ]
+        },
+        {
+          "element": "phone-mockup",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-palette-gray-1000"
+          ],
+          "asset": "design/assets-src/blender/l01-phone-tilt-render.webp"
+        },
+        {
+          "element": "clay-object",
+          "kind": "custom",
+          "component": "ClayObject",
+          "tokens": [
+            "--seed-shadow-s3"
+          ],
+          "asset": "design/assets-src/blender/l02-receipt-clay-render.webp · l02-bookmark-clay-render.webp"
+        },
+        {
+          "element": "scene-sticky",
+          "kind": "custom",
+          "component": "StickyScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter"
+          ]
+        },
+        {
+          "element": "popout-card",
+          "kind": "custom",
+          "component": "PopoutCard",
+          "tokens": [
+            "--seed-shadow-s3",
+            "--seed-radius-r4"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "headline",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t14-static",
+            "--seed-font-weight-bold",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "sub-copy",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t7-static",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "primary-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-dimension-x13"
+          ]
+        },
+        {
+          "element": "phone-mockup-fallback",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "scene-photo-fallback",
+          "kind": "custom",
+          "component": "ScenePhoto",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "background": {
+      "default": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "fragment-sentence",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t7-static",
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "clay-object",
+          "kind": "custom",
+          "component": "ClayObject",
+          "tokens": [
+            "--seed-shadow-s3"
+          ],
+          "asset": "design/assets-src/blender/l02-{photo,sms,bookmark,mappin,receipt}-clay-render.webp"
+        },
+        {
+          "element": "gather-scene",
+          "kind": "custom",
+          "component": "StickyScene",
+          "tokens": [
+            "--seed-duration-d6",
+            "--seed-timing-function-enter"
+          ]
+        },
+        {
+          "element": "phone-mockup",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-radius-r6"
+          ]
+        },
+        {
+          "element": "fragment-chip",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "tone": "brand",
+            "variant": "weak",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-weak"
+          ]
+        }
+      ]
+    },
+    "persona": {
+      "default": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "persona-card",
+          "kind": "custom",
+          "component": "PersonaCard",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-layer-default",
+            "--seed-shadow-s2"
+          ],
+          "asset": "design/assets-src/codex/l03-persona-{repeat,explore}-clay.webp"
+        },
+        {
+          "element": "clay-object",
+          "kind": "custom",
+          "component": "ClayObject",
+          "tokens": [
+            "--seed-shadow-s3"
+          ]
+        },
+        {
+          "element": "moment-quote",
+          "kind": "seed",
+          "component": "Callout",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        }
+      ]
+    },
+    "problem": {
+      "default": [
+        {
+          "element": "mask-sentence",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t14-static",
+            "--seed-font-weight-bold",
+            "--seed-color-palette-gray-00"
+          ]
+        },
+        {
+          "element": "scene-mask",
+          "kind": "custom",
+          "component": "MaskExpandScene",
+          "tokens": [
+            "--seed-color-palette-gray-1000",
+            "--seed-duration-d6"
+          ],
+          "asset": "design/assets-src/codex/l05-revisit-storefront.webp"
+        },
+        {
+          "element": "time-gap-diagram",
+          "kind": "custom",
+          "component": "TimeGapDiagram",
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "asset": "design/assets-src/claude/l04-timegap-diagram-{horizontal,vertical}.svg"
+        },
+        {
+          "element": "consequence-badge",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "tone": "neutral",
+            "variant": "weak",
+            "size": "large"
+          }
+        }
+      ]
+    },
+    "solution": {
+      "default": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "step-list",
+          "kind": "custom",
+          "component": "StepList",
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-bg-brand-weak",
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "phone-mockup",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-radius-r6"
+          ]
+        },
+        {
+          "element": "popout-card",
+          "kind": "custom",
+          "component": "PopoutCard",
+          "tokens": [
+            "--seed-shadow-s3",
+            "--seed-radius-r4"
+          ]
+        },
+        {
+          "element": "scene-sticky",
+          "kind": "custom",
+          "component": "StickyScene",
+          "tokens": [
+            "--seed-duration-d6"
+          ]
+        }
+      ],
+      "image-missing": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "step-list",
+          "kind": "custom",
+          "component": "StepList",
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-bg-brand-weak",
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "phone-mockup-fallback",
+          "kind": "custom",
+          "component": "PhoneMockup3D",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ]
+        }
+      ]
+    },
+    "value": {
+      "default": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "value-tile",
+          "kind": "custom",
+          "component": "ValueTile",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-layer-default",
+            "--seed-shadow-s2"
+          ]
+        },
+        {
+          "element": "before-after",
+          "kind": "custom",
+          "component": "BeforeAfterPair",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-brand-weak"
+          ]
+        },
+        {
+          "element": "primary-cta",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        }
+      ]
+    },
+    "signup": {
+      "default": [
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t13-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "consent-checkbox",
+          "kind": "seed",
+          "component": "Checkbox"
+        },
+        {
+          "element": "persona-hint-chip",
+          "kind": "seed",
+          "component": "Chip",
+          "tokens": [
+            "--seed-color-bg-neutral-weak"
+          ]
+        },
+        {
+          "element": "submit-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        },
+        {
+          "element": "app-download-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          }
+        },
+        {
+          "element": "app-pending-dialog",
+          "kind": "seed",
+          "component": "ResponsiveDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        },
+        {
+          "element": "privacy-dialog",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        }
+      ],
+      "form-invalid": [
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "consent-checkbox",
+          "kind": "seed",
+          "component": "Checkbox"
+        },
+        {
+          "element": "submit-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        },
+        {
+          "element": "field-error",
+          "kind": "seed",
+          "component": "Field",
+          "tokens": [
+            "--seed-color-fg-critical"
+          ]
+        },
+        {
+          "element": "consent-error",
+          "kind": "seed",
+          "component": "Field",
+          "tokens": [
+            "--seed-color-fg-critical"
+          ]
+        }
+      ],
+      "form-submitting": [
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "consent-checkbox",
+          "kind": "seed",
+          "component": "Checkbox"
+        },
+        {
+          "element": "submit-button-pending",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid"
+          ]
+        },
+        {
+          "element": "pending-indicator",
+          "kind": "seed",
+          "component": "LoadingIndicator"
+        }
+      ],
+      "form-success": [
+        {
+          "element": "success-callout",
+          "kind": "seed",
+          "component": "Callout",
+          "tokens": [
+            "--seed-color-bg-positive-weak"
+          ]
+        },
+        {
+          "element": "clay-object",
+          "kind": "custom",
+          "component": "ClayObject",
+          "tokens": [
+            "--seed-shadow-s3"
+          ]
+        }
+      ],
+      "form-duplicate": [
+        {
+          "element": "email-field",
+          "kind": "seed",
+          "component": "TextField",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "duplicate-banner",
+          "kind": "seed",
+          "component": "PageBanner",
+          "props": {
+            "variant": "weak",
+            "tone": "warning"
+          },
+          "tokens": [
+            "--seed-color-bg-warning-weak"
+          ]
+        },
+        {
+          "element": "use-other-email-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "large"
+          }
+        }
+      ],
+      "form-error": [
+        {
+          "element": "error-banner",
+          "kind": "seed",
+          "component": "PageBanner",
+          "props": {
+            "variant": "weak",
+            "tone": "critical"
+          },
+          "tokens": [
+            "--seed-color-bg-critical-weak"
+          ]
+        },
+        {
+          "element": "retry-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralSolid",
+            "size": "large"
+          }
+        }
+      ]
+    },
+    "footer": {
+      "default": [
+        {
+          "element": "service-name",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t6-static",
+            "--seed-font-weight-bold"
+          ]
+        },
+        {
+          "element": "contact-email",
+          "kind": "seed",
+          "component": "Text",
+          "tokens": [
+            "--seed-font-size-t4-static",
+            "--seed-color-fg-neutral-muted"
+          ]
+        },
+        {
+          "element": "privacy-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          }
+        },
+        {
+          "element": "privacy-dialog",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-floating"
+          ]
+        }
+      ]
+    }
+  }
+}

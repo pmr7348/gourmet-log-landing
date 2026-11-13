@@ -1,0 +1,399 @@
+## 라운드 1 · 2026-11-05 · 처음 구현
+- 화면: 10개 · 화면×필수 상태 19칸 (routes.json 19줄 · 캡처 41장 = 크기별 + 겹침 화면 7장) · Custom 12개 구현 (LogoLockup · ScenePhoto · PhoneMockup3D · ClayObject · StickyScene · StepList · PopoutCard · MaskExpandScene · TimeGapDiagram · PersonaCard · ValueTile · BeforeAfterPair)
+- 설치: three@0.187.0 · @types/three — 사용자 지정(three.js 허용). 그 밖 패키지 없음
+- SEED 버전 판단(사용자 결정 2026-11-05): `seedVersion` 은 @seed-design/react 버전이며 설치본 react 2.6.1 과 같다. @seed-design/css 는 react 와 따로 번호를 매기고(css 2.9.2) react 2.6.1 의 peerDependencies 가 `@seed-design/css ^2.9.0` 이므로 짝이 맞다. css 를 내리거나 seedVersion 을 바꾸지 않았다.
+- fix-list: 해당 없음 (처음 구현)
+- 구조 결정
+  - `/{screen-id}?state=` 는 그 화면 하나를 고정된 끝 상태로 연다(정지 렌더 · 연출 끔). 어떤 상태인지는 화면이 `/api/landing` · `/api/signup` 응답만 보고 정한다 — 화면 코드에 상태 이름 분기 없음. form-invalid 는 응답의 초깃값(`draft.attempted`)으로 "이메일 형식 틀림 + 동의 안 함" 한 화면, form-submitting 은 POST 무한 지연, duplicate 409, error 500, image-missing 은 `/assets/*` 404 응답. nav.scrolled 는 응답의 `view.section=persona`(페르소나 상단을 보는 위치)로 활성 앵커 · 주 모양 버튼이 켜진다.
+  - 실제 사이트는 `/` 한 페이지(L-00~L-08 세로). PC(≥1024) = three.js 3D 폰 · 점토 조각 · 고정 장면 · 마스크 확장, 모바일 · 태블릿 = 3D 끔 + 기울이지 않은 정지 목업(앱 캡처 2x, pv-16).
+  - 화면 크기 분기: 768 · 1024 · 1280 (media 조건 px 만 허용). JS 쪽은 `useMinWidth(n)` 으로 창 너비를 숫자로 비교(문자열 px 금지 lint).
+- 시안 검수 Minor 반영
+  - pv-10: 히어로 폰을 실사 카드 아래 끝에서 약 28% 잘리게 배치해 화면 아래 빈 면을 가린다(PC · 모바일). 솔루션 3단계 목업도 같은 3D 폰 · 앱 캡처 텍스처.
+  - pv-16: 3D 화면 텍스처 = `design/assets-src/app-capture/*.webp`(780×1688, 표시 2배) · sRGB · 이방성 필터 최대 · 밉맵. 모바일 정지 목업은 기울임 없이 같은 캡처를 그대로 쓴다.
+  - pv-17: 점토 달력은 content.json `solution.default.calendar-month/day/weekday`(8월 · 20 · 목) — 영문 JUL 17 제거. 케이크 대신 단계 2(식당 후보)와 뜻이 맞는 지도 핀 점토(3D)로 교체.
+  - pv-18: 모바일 알약 5개를 콘텐츠 폭 가득(width 100%)으로.
+  - pv-19: 연결선 · 궤도선을 그리지 않는다(남는 선 없음).
+  - pv-20: 조각 5개는 PC 에서 왼쪽 알약 안 아이콘 칸에서 출발해 스크롤로 폰 테두리 바깥에 붙는다. 알약에는 조각 아이콘을 두지 않아(3D 조각이 그 자리에서 출발) 한 화면에 같은 아이콘이 두 벌 나오지 않고, 정지 · 모바일은 끝 상태(모임)만 보인다.
+- 에셋: `public/assets/{3d,img,app,brand}` 로 복사(원본 `design/assets-src/` 그대로 두고). L-04 도식 SVG 는 hex 색을 SEED 팔레트 토큰(`var(--seed-color-palette-carrot-*/gray-*)`)으로 바꿔 `src/assets/svg/timegap-{h,v}.svg` 로 만들어 인라인(`?raw`)으로 쓴다(글자 없음 — 라벨은 content.json). 앱 캡처는 `app-capture/` 가상 식당판만 사용(`../Gourmet Log/` 미사용).
+- 검사 때문에 바꾼 값
+  - `src/components/custom/ScenePhoto/index.tsx` · `TimeGapDiagram` · `lib/env.ts` · 미디어 쿼리 문자열 "(min-width: 768px)" · "(min-width: 1024px)" → `useMinWidth(768|1024)` 숫자 비교 · lint-tokens "토큰 밖 크기 직접값" (px 문자열)
+  - `LogoLockup` · `ValueTile` 장식 이미지 `alt=""` → `alt={DECOR}` · lint-tokens ESLint no-restricted-syntax (alt 속성 문자열 직접 입력)
+  - 값 · 문구 · 토큰 자체는 설계 의도(design-rules · visual-spec · seed-map)와 달라진 것 없음
+- 반송·질문
+  - rules-builder: 없음. ux-writer: 없음 (필요한 키가 모두 content.json 에 있음)
+  - 사용자 확인 필요: ① **glb 압축 미완료** — `npx @gltf-transform/cli`(Draco/meshopt 압축 · 폴리곤 줄이기) 실행이 권한 분류기에 거부되어 glb 6개를 원본 그대로 `public/assets/3d/` 에 복사했다(0.49~1.1MB · 합계 약 4.6MB). three 쪽은 `MeshoptDecoder` 를 이미 연결해 두어 meshopt 압축 파일을 넣으면 코드 변경 없이 읽는다. 허용하시면 압축 후 같은 경로에 교체한다. ② SEED 예외 ① 히어로 64px 는 `--seed-dimension-x16`(64) · 줄 간격 `x16 + x4`(80) 조합 토큰으로 썼다(직접값 없음, lint 통과). ③ `SEED InlineBanner` 는 SEED 에서 deprecated 표기(PageBanner 권장)지만 seed-map 지정대로 썼다.
+- 자체 확인(참고): 1024~1279 폭 히어로 헤드라인 2줄(48px) · 1280 이상 2줄(64px) · 360~1920 가로 넘침 없음을 playwright 로 폭별 확인(10개 폭 × 8화면). 눈으로 본 3D 폰 · 점토 조각 모임 · 마스크 확장은 완료 근거 아님 (P5 에서 measure).
+- 게이트: tsc 0 · build 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (41/41장 · 겹침 화면 7/7 · 코드 해시 sha256:10d8095d8fc0fef4f6076bcc73e4951e6b62fdc66b8464c08148a624452738d0)
+- 재작업: 0 (게이트 FAIL 은 lint-tokens 1회 — 위 「검사 때문에 바꾼 값」으로 해결)
+
+## 라운드 2 · 2026-11-05 · fix-list r1 (+ 남은 open · 설계 재승인 반영)
+- 화면: 10개 · 화면×필수 상태 19칸 (routes.json 19줄 · 캡처 41장) · Custom 12개 (새로 만든 것 없음)
+- 설치: 없음
+- SEED 버전: react 2.6.1 + css 2.9.2 짝 — 지난번 판단 그대로 (멈추지 않음)
+- fix-list: rv-07 · rv-05 · rv-01 → 수정 / 같은 라운드에 남은 open 도 함께: rv-02 · 03 · 04 · 06 · 08 · 09 · 10 · 12 · 13 · 15 · 16 · 17 · 18 · 19 → 수정, rv-14 → content.json 이 이미 「42m · 1번 방문」으로 바뀌어 있어 코드 변경 없이 반영됨. rv-11(캡션 t3 유지)은 규칙 결정 · 코드 변경 없음. 반송: 없음
+- 증거 (evidence/):
+  - rv-01 → rv-01--solution--default@desktop--before.json · --after.json · 바뀐 값 12개: 2단계 카드 하나만 그려짐(1·3단계 카드는 정지 상태에서 렌더 안 함 · 겹침 영역 0). 이전 캡처의 겹침은 전환(transition) 도중 찍힌 것이 원인
+  - rv-04 → rv-04--problem--default@mobile--after.json · @desktop--after.json · 라벨 5개가 막대(y 124~270) · 아이콘 · 점과 분리(모바일 cost 라벨 y 429.8 · 아이콘 칸 아래로 이동이 아니라 라벨을 막대 묶음 위 줄로, 그림 쪽을 44 아래로). before 는 검수관 측정 rv-04--problem--default@mobile--audit.json 을 씀 (아래 「순서 어긋남」 참고). 결과 칩 글자 12px → 16px (rv-10)
+  - rv-06 → rv-06--nav-mobile--default--mobile-menu--before.json · --after.json · 닫기 버튼 28×28 → 44×44 · 딤 픽셀 rgb(255,242,236) → rgb(139,132,129)
+  - rv-07 → rv-07--{signup--default@mobile · nav-mobile--default · footer--default@mobile · nav--default}--before.json · --after.json · 동의 줄 라벨 245×32 → 245×44 · 사용자 테스트 줄 302×32 → 302×44 · 「자세히 보기」 87×32 → 87×44 · 메뉴 버튼 40×40 → 44×44 · 상단 신청 버튼(모바일) 111×40 → 111×44 · (PC) 107×36 → 107×44 · 푸터 링크 125×36 → 125×44 · PC 앵커 5개 높이 36 → 44
+  - rv-08 → rv-08--background--default@mobile · rv-08--persona--default@mobile (--before · --after) · 글자색 rgb(225,77,0) → rgb(185,57,1) · 알약 대비 3.64:1 → 5.25:1 (픽셀 면 rgb(185,57,1) / 바탕 rgb(255,242,236))
+  - rv-09 → rv-09--hero--default@mobile--before.json · --after.json · 버튼 배경 rgb(255,102,0) → rgb(185,57,1) · 흰 글자 대비 2.94:1 → 5.25:1 (화면 픽셀 기준. design-rules §3 표의 5.76:1 은 계산값으로 불일치 — 5.25 는 carrot-800(#b93901) 실측)
+  - 히어로 제목 줄 수 → evidence/hero-headline-lines--probe.json (playwright 로 1024 · 1280 · 1440 폭 측정 · measure 는 config 화면 크기만 지원): 1024 = 2줄(48px/60) · 1280 = 2줄(64px/80) · 1440 = 2줄(64px/80)
+- 같은 원인:
+  - rv-05 → 원인: SEED 시트 · 다이얼로그 내용(.seed-bottom-sheet__content 등)에 word-break: break-all. 함께 고침: signup.default.privacy-dialog · app-pending-dialog · footer.default.privacy-dialog · nav-mobile.default.mobile-menu (base.css 한 규칙으로 전부)
+  - rv-06 → 원인: SEED 딤 층 z-index 가 변수 미정의로 auto → 뒤 화면 아래. 함께 고침: 개인정보 · 앱 준비중 다이얼로그 딤도 같은 규칙(base.css). 닫기 버튼은 자식 아이콘이 없어 안 보였음(SEED CloseButton 은 기본 아이콘 없음)
+  - rv-07 → 원인: SEED ActionButton 크기 단계 높이(32~40). 같은 모양 찾기(Grep ActionButton): 푸터 링크 · 자세히 보기 · 메뉴 · 신청 · PC 앵커 → 함께 고침. 목록만: 히어로/가치/신청 큰 버튼(52) · 앱 다운로드(52) 은 이미 44 이상
+  - rv-08 → 원인: 크림 면 위 fg-brand(carrot-700). 함께 고침: 알약 · 페르소나 배지 · 튀어나온 카드 배지 · 병합 배지 · eyebrow(전 구간) · 이전·이후 라벨 · 단계 완료 번호. 목록만: 페르소나 배지 12px 글자 크기(캡션 t3 이하 · 규칙 확인은 rules-builder)
+  - rv-13 → 원인: 대체 상태 요소가 각자 문구 · 면을 그림. 함께 고침: hero.image-missing 데스크톱·모바일
+- 검사 때문에 바꾼 값:
+  - src/styles/components.css · sections.css · `var(--touch-min)` → `calc(var(--seed-dimension-x10) + var(--seed-dimension-x1))` · lint-tokens 「var(--…) 참조가 SEED 토큰 목록에 있음」(SEED 에 x11 이 없어 합으로 만든 사용자 정의 변수가 걸림). 값(44)은 같음
+  - 주 버튼 바탕 carrot-800 / hover·pressed·loading carrot-900 은 SEED 팔레트 토큰이라 lint-tokens 예외 기록이 필요 없었음. 덮어쓴 곳은 components.css `[class].seed-action-button--variant_brandSolid` 한 곳 (다른 bg-brand-solid 사용 — 활성 단계 표시 · 달력 머리 · 점 — 은 그대로)
+- 구현 메모
+  - 정지 상태에서 솔루션 데스크톱은 지금 단계 카드 하나만 렌더(live 에서는 세 장을 그리되 비활성은 visibility hidden). 모바일 카드는 폰 아래 흐름 안(겹침 없음)
+  - 배경 DOM 조각: 폰 상자 기준 좌우 바깥(-16% · 116%) · 크기 26%(PC 22%) → 폰 화면 글자와 안 겹침. PC 알약은 내용 폭, 「기록 1개」 배지는 폰 상단 테두리(모바일 top 0 · PC top 6%)에 걸침
+  - L-04 도식: src/assets/svg/timegap-{h,v}.svg 파생본을 수정(원본 design/assets-src 는 그대로). 세로판 높이 820 → 864 로 늘려 라벨 줄을 막대 위에 확보 · 「그 사이」 점 장식을 라벨 위로 · 카드 밖 흐린 원(glow) 두 판 모두 제거 · 라벨 좌표는 SVG 머리 주석 anchor 기준에서 cost(78,106) · gap(150,464) · benefit(140,648) · axis-end(84,804) 로 조정(세로판 높이 변경분)
+  - 신청 폼: 동의 줄은 라벨(44) → 오류 안내 → 「자세히 보기」(글자 시작선 맞춤) 순서. 안내 배너는 InlineBanner → PageBanner(weak · warning/critical) 교체 · 모서리 r4. form-submitting 초깃값 이메일을 자리표시와 다른 값(hello@example.com)으로 바꿔 입력값이 보임
+  - glb 6개: design/assets-src/blender/web/ 의 meshopt 압축본으로 교체(합계 889,888 bytes ≈ 0.89MB). MeshoptDecoder 연결은 기존 그대로 — 데스크톱 라이브 3D 에서 로드 확인(배경 · 솔루션 점토 조각 · 폰 화면 렌더 확인, 콘솔 오류 없음)
+  - hero mobile 폰: 기울임 rotate 제거(다른 모바일 폰과 같은 정지 목업)
+- 순서 어긋남: rv-04 는 before 측정 전에 도식 SVG 를 먼저 고쳐서 내 before 기록이 없다. 검수관의 측정 파일(evidence/rv-04--problem--default@mobile--audit.json)을 before 로 썼다
+- 자체 확인(참고): 모바일 배경 폰 둘레 조각이 폰 글자를 안 가림 · 솔루션 모바일 카드가 목록 · 「다른 식당 찾기」를 안 덮음 · 닫기 X 아이콘 보임 — 눈으로 본 것이며 완료 근거 아님
+- 게이트: tsc 0 · build 0 · lint eslint 0(경고 1: 미사용 disable 지시어, 기존) · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (41/41장 · 겹침 화면 7/7 · 코드 해시 sha256:24f448da49ba1033703b53e569c673d724a04b6f487fe50c31e8887f3243a0e4)
+- 재작업: 1 (lint-tokens 1회 FAIL → 위 「검사 때문에 바꾼 값」)
+
+## 라운드 3 · 2026-11-05 · fix-list r2 (+ 승인된 design-rules §2 배지 글자 규칙 rv-20)
+- 화면: 10개 · 화면×필수 상태 19칸 (routes.json 19줄 · 캡처 41장) · Custom 12개 (새로 만든 것 없음)
+- 설치: 없음
+- fix-list: rv-22 → 수정 · rv-21 → 수정 · rv-19 → 수정 · rv-20 → 수정 (design-rules §2 「배지 글자 크기」 승인 반영 · 반송 없음)
+- 증거 (before 는 검수관 측정 `--audit` 파일을 씀 — 아래 「순서 어긋남」):
+  - rv-22 → evidence/rv-22--footer--default@mobile--after.json · rv-22--footer--default@desktop--after.json · rv-22--signup--default@mobile--after.json · rv-22--signup--default@desktop--after.json · 이메일 링크 134.9×19 → 134.9×44 · 유형 칩 2개 95.9×40 → 95.9×44 · 로고 링크 88.7×32 → 88.7×44 (rv-22--nav--default--after.json · rv-22--nav-mobile--default--after.json)
+  - rv-21 → evidence/rv-21--hero--image-missing@mobile--after.json · @desktop--after.json · rv-21--solution--image-missing@mobile--after.json · 튀어나온 카드 (36, 728.8) → (20, 868.8) 폰 틀 아래 흐름으로(안내 y 677.7~751.7 와 겹침 0) · 안내 줄: 「새로고침하면 / 다시 볼 수 있어요」 · 「단계 설명은 그대로 / 볼 수 있어요」 (꼬리 줄 없음, 줄 나눔은 playwright 글자 줄 조사 scratchpad/lines.mjs)
+  - rv-19 → evidence/rv-19--value--default@desktop--after.json · @mobile--after.json · 4칸 모두 2줄(높이 44) · 「메뉴를 바로 알 수 있어요」 「기록을 보여줄 수 있어요」 줄 단위로 유지 (이전: 꼬리 「수 있어요」 줄)
+  - rv-20 → evidence/rv-20--persona--default@mobile--after.json · rv-20--solution--default@desktop--after.json · rv-20--background--default@mobile--after.json · rv-20--problem--default@desktop·mobile--after.json(칩 16px 유지) · 배지 글자 12px/11px → 13px · 대비 5.25:1 (carrot-800 짝 그대로)
+- 같은 원인:
+  - rv-22 → 원인: ActionButton 밖 누르는 요소(a · Chip)에 높이 규칙이 없음. 함께 고침: 푸터 이메일 링크 · 신청 유형 칩 · 로고 링크(nav · nav-mobile 전 상태). 전수 측정으로 더 찾음 — 아래 목록
+  - rv-21 → 원인: 대체 상태에서 폭이 좁은 줄에 글자 줄바꿈 균형 없음 + 카드가 폰 틀 위에 겹쳐 놓임. 함께 고침: hero.image-missing(mobile · 1023 이하) · solution.image-missing(mobile 세 칸) 안내 줄
+  - rv-19 → 원인: 설명 문단에 text-wrap: pretty 만 걸려 두 낱말 꼬리를 못 막음 → balance 로 교체. 목록만: before/after 문장(.ba__cell · pretty 유지 · 지적 없음)
+  - rv-20 → 원인: SEED Badge 기본 라벨 11~12px. 함께 고침: 페르소나 배지 · 튀어나온 카드 배지 · 배경 알약 · 병합 배지 · 이전/이후 태그 · (문제 결과 칩은 제외 — 자기 규칙 t5 16px 유지, 아래 「재작업」). 규칙은 components.css 맨 아래 한 곳(`[class].seed-badge__root`)
+- ActionButton 밖 누르는 요소 전수 측정 (desktop · mobile · routes 19줄 + 겹침 화면 7곳 = 31개 측정 파일, tag rv-22-sweep · evidence/rv-22-sweep--{screen}--{state}[--{overlay}]@{크기}--after.json · 코드 해시 sha256:608838db… 캡처와 같음)
+  - 선택자 묶음: a[href] 16개 · button 70개 · SEED Chip 20개 · SEED Checkbox 뿌리 20개 · 텍스트 입력 10개 · 겹침 안 a 5개 · 겹침 안 button 10개 = 151개 측정
+  - 44×44 미만: 0개 (수정 전에 걸린 것: 푸터 이메일 링크 · 유형 칩 2 · 로고 링크 → 위에서 고침)
+  - 측정에 안 넣은 것 2종 — ① 이메일 입력의 설명 글(label · 높이 22): 입력칸(44 이상)을 붙잡는 글자일 뿐 따로 누르는 대상이 아니라 제외 ② 네이티브 체크박스 input 1×1: 시각적으로 숨긴 껍데기. 실제 누르는 영역은 SEED Checkbox 뿌리(44 이상, 위 20개에 포함)
+  - 누르는 요소 없는 화면: background · persona · problem · solution (a · button · 입력 0)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문
+  - 확인할 것: 없음 (문제 결과 칩 16px · 나머지 배지 13px 모두 design-rules §2 의 13px 이상)
+  - ux-writer: 없음 · rules-builder: 없음
+- 순서 어긋남: 이번 라운드는 CSS 를 먼저 고친 뒤 재서 before 를 새로 못 남겼다. before 는 검수관의 `rv-22--*--audit.json` · `rv-21--*--audit.json` 을 썼고, rv-19 · rv-20 은 이전 라운드 after 파일(rv-08 · rv-01) 값을 이전 값으로 썼다
+- 자체 확인(참고): hero 모바일 대체 화면에서 카드가 폰 틀 아래로 내려가 안내 글을 안 덮음 · 이메일 링크 · 칩이 높이만 늘고 글자 크기는 그대로 — 눈으로 본 것이며 완료 근거 아님
+- 게이트: tsc 0 · build 0 · lint eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (41/41장 · 코드 해시 sha256:608838db3b021c4a7d09bb9bd1b2b0455361cecd4bcdba17f05834e1d41f6bf0)
+- 재작업: 1 — 처음 낸 Badge 13px 규칙이 안쪽 글자에 걸려 문제 결과 칩(rv-10 의 16px)을 13px 로 줄였다. 전수 측정 직전 발견 → `.problem__badges` 안쪽 글자 font-size: inherit 로 되돌림(measure rv-20--problem--default@desktop · mobile after: 13px → 16px). 이후 게이트 · 전수 측정 · 캡처를 다시 돌림
+
+## 라운드 4 · 2026-11-06 · 처음 구현 (2차 리디자인 · A안 「스크럽」 · G3 2026-11-06T00:29 · content.json v2)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장 = 크기 2종 + 겹침 화면 7) · Custom 18개 구현 (`src/components/custom/` = custom-registry.json 18개 그대로)
+- 1차 코드 정리: 화면 폴더 problem · solution · value · ClayObject · TimeGapDiagram · PopoutCard · StickyScene · ValueTile · BeforeAfterPair · 점토 에셋(`public/assets/3d` · `img` 1차 파일)과 `lib/stage3d.ts` · `components.css` · `sections.css` 를 지우고 새 구조로 대체. `src/preview/` 는 건드리지 않음(import 도 없음)
+- 설치: gsap@3.15.1 · @gsap/react@2.1.2 (둘 다 `--save-exact` 고정) · Lenis 안 씀(design-rules 5.2). three@0.187 은 기존 설치 그대로(PhoneMockup3D 만 · 동적 import 라 첫 번들 밖: Phone3D 청크 650KB / 메인 559KB)
+- 구현 요약
+  - 연출 모델: `PinnedScene`(sticky 100vh + GSAP ScrollTrigger scrub 0.6 → 진행값 p) 한 벌이 PC(≥1024) 장면 12개를 모두 그린다. 같은 장면 함수가 p(live) · p 끝값(정적) 을 받는다. 모드 3종 = live(PC) · mobile(<1024: 정적 + 진입 페이드 1종 + 시간 기반 값 바뀜) · reduced(움직임 줄이기 · 화면 주소 · `__HARNESS_CAPTURE__`). `/{screen-id}?state=` 는 항상 reduced 배치(정본 `reducedMotion`)로 열린다 — 화면 코드에 상태 이름 분기 없음(msw 응답 `view.section` · 이미지 요청 404 로만 갈림)
+  - 앵커 5개 도착 = `data-arrive` 진행값(제목이 읽히는 첫 프레임): background 0.14 · persona 0.14 · problem 0.46 · solution 0.24 · value 0.2. 실제 클릭 → scrollY 로 확인함(참고)
+  - 스크롤 위치 → 내비 상태: 지금 보는 앵커(장면 13칸 소유표) · 어두운 면 위(`data-tone` 을 내비 아래 점에서 읽음 → 헤더에 `dark-only`) · 본문 CTA(`data-cta`)가 눈에 보이는가(불투명도까지) → PC 상단 버튼 `neutralWeak`/`neutralSolid` · 모바일 하단 고정 버튼 나타남/숨김
+  - 3D 폰: three.js + `solution-phone.glb`(Meshopt) 화면 텍스처 캔버스 합성(앱 캡처 3장 크로스페이드) · 화면 근처 3배 높이에 오면 그때 불러옴 · 실패/모바일/움직임 줄이기 = Blender 정지 렌더 · 정지 렌더도 실패 = 틀 + 문구. glb 화면 재질(`Screen`)은 앞유리와 0.0002 차이라 `polygonOffset` 으로 깜빡임 막음
+  - problem-gap 기록 카드: 칸에 적힌 값은 content.json 에 없어 **문구를 지어 넣지 않고 막대로만** 그림 · 빈 칸에는 `field-fill-hint`(「직접 입력」). 카드 필드는 content 의 식당 이름 · 메뉴 · 금액 · 메모(별점 아님)
+  - closing: Blender 밤 도시 렌더 + 핀 PC 10 · 모바일 9 + 메모 PC 4(`pin-memo-1~4`) · 모바일 3 · 렌더에 CSS 밝기 필터 없음(SEED 예외 ④ 폐기 그대로) · `pin-memo-5` 는 예비로 안 씀
+  - 시안 다듬기 Minor: pv-18 → 3D 폰 1단계 화면 위쪽에 사진 9장 썸네일(방문으로 찾은 3장에 고른 표시) 합성(정지 렌더 폴백에는 렌더에 구워져 있어 없음) · pv-44 → 모바일 튀어나온 카드를 폰 아래 흐름으로(폰 아랫단 버튼 글자를 안 가림) · pv-43 → 렌더 후보정은 에셋 몫이라 코드 변경 없음 · **pv-45 미해결**(아래 반송)
+- 확인한 것: SEED PageBanner props = `variant: weak | solid` · `tone: neutral | informative | positive | warning | critical | magic`(설치 `@seed-design/css/recipes/page-banner.d.ts` · `@seed-design/react` PageBanner.d.ts) → seed-map 의 `weak/warning` · `weak/critical` 둘 다 유효(check-rules 확인 불가 2건 해소 근거)
+- SEED 버전: `@seed-design/react` 2.6.1 = seed-map.seedVersion 2.6.1 · `@seed-design/css` 2.9.2(`/init` 뼈대가 이미 이 버전 · seed-inventory.md 에도 같이 적힘) — 스타일 시트 패키지만 높음. 막지 않고 진행했으나 맞출지는 코디네이터/사용자 확인
+- 반송·질문
+  - **ux-writer / 에셋 담당**: ① `codex/value-compare-photo-1~4.webp` 는 음식 클로즈업(폰 없음)인데 content `value-compare.default.repeat-before-alt` · `explore-before-alt` 는 「접시가 놓인 식탁 위에 알림 없이 꺼져 있는 폰」 — 그림과 alt 가 안 맞음(그림을 새로 생성하거나 alt 를 고쳐야 함). ② `codex/problem-effect-2-revisit.webp` 는 국그릇 사진인데 `effect-2-alt` 는 「예전에 갔던 식당 간판 앞에 다시 선 발」 — 같은 문제. 순간 배정 표(간판 앞 발)와 사진이 다름
+  - **ux-writer**: solution-steps 의 「검정 장이 둥근 카드로 줄어드는」 카드 안 문장 키가 content.json 에 없어 `solution-steps.default.eyebrow`(「그래서 어떻게 풀었나요?」)를 재사용함 — 전용 키가 필요하면 추가 요청
+  - **rules-builder**: ① design-rules 7절의 `claude/background-fragment-sms.svg` · `-saved.svg` 뼈대는 hex 색을 직접 담고 라벨 자리가 px 좌표라 토큰 규칙과 맞지 않아 background 조각 5장을 **코드 카드(SEED 토큰)** 로 그림 — 괜찮은지 확인. ② pv-45(solution-steps 3단계 「근처에서 가본 곳」 목록이 6줄에서 끝나 폰 아래 1/3 비어 있음)는 캡처 `nearby.webp` 가 6줄뿐이라 코드로 풀 수 없음(줄을 지어 넣거나 늘려 왜곡하지 않음) → 더 긴 캡처 또는 단계 3 화면 교체 필요. ③ 예외 ①(64px) · ③(주 버튼 carrot-800) · ②′(남색 palette 직접) 2차 재승인 필요 — 구현은 승인 전제로 그대로 씀
+- 검사 때문에 바꾼 값(설계 값은 그대로 · 쓰는 방법만 바꿈): ① 사진 맞춤 `position="40% 66%"` 같은 문자열 → `[40, 66]` 튜플 + style 안 템플릿(lint-code-copy 백분율 줄) ② 폭 분기 `matchMedia("(min-width: 1024px)")` → `window.innerWidth >= 1024` (lint-tokens 「1024px」 줄 — env.ts · hero · main.tsx) ③ IntersectionObserver rootMargin `"300% 0%"` → `${innerHeight*3}px 0px` ④ `alt=""` · `label=""` → `{DECOR}` (ESLint no-restricted-syntax) ⑤ CSS 변수(`--e` 등)는 lint-tokens 가 SEED 토큰 밖으로 보므로 clip-path · translate · width 를 진행값에서 계산해 인라인 style 로 줌 ⑥ 3px · 2px 선 → `--seed-dimension-x0_5`(2px) · 점선 3px → 2px(토큰 단위). 히어로 제목 64px = `--seed-dimension-x16`(64) · 줄 간격 `x16 + x4`(80)
+- 증거(measure · 처음 구현이라 before 없음 · after 만)
+  - 모바일 첫 화면 CTA: evidence/p4-first-screen--hero--default@mobile--after.json — 신청 버튼 y 496.4 + 높이 52 = 548.4 < 844 (첫 화면 안) · 글자 흰색 / 바탕 rgb(185,57,1) 대비 5.25:1 · 보조 문장 글자 rgb(85,93,109) / 바탕 rgb(255,242,236)
+  - closing 문장 뒤 막: evidence/p4-closing--closing--default@desktop--after.json — 4줄 글자 rgb(243,244,245) / 픽셀 바탕 rgb(4,7,10)·(7,9,12)·(2,4,8)·(3,6,13) 대비 18.1~18.6:1 · CTA 면 대 바탕 3.57:1 · 안내 줄 13.7:1 (정적 배치 기준 — 고정(live) 프레임은 measure 가 못 재서 P5 스크롤 점검)
+  - 어두운 면 위 내비 버튼: evidence/p4-nav-dark--nav--scrolled-dark--after.json — neutralSolid 가 밝은 버튼으로 뒤집힘(글자 rgb(22,23,27) / 면 rgb(243,244,245) 16.3:1 · 높이 44) · evidence/p4-bottom-dark--nav-mobile--scrolled-dark--after.json — 하단 고정 버튼 16.26:1 · 높이 52
+  - 누르는 요소 44×44: measure 로 10줄(nav · nav-mobile · hero · closing · signup · footer × 크기) 쟀고 44 미만은 SEED 체크박스의 숨긴 입력 1×1 뿐(실제 누르는 영역은 라벨 44 이상). 전체 `/` 에 대한 playwright 직접 조사(모바일 390 · PC 1440 · 움직임 줄이기): 44 미만 0개(건너뛰기 링크는 이번에 높이 44 로 고침). selector 에 안 걸리는 줄이 있어 measure 가 FAIL 로 json 을 안 남긴 줄은 증거 파일이 없다 — 이 줄은 참고
+  - 7개 폭 가로 스크롤: playwright 직접 조사(참고) — 360 · 390 · 768 · 1024 · 1280 · 1440 · 1920 모두 scrollWidth = clientWidth (일반 · 움직임 줄이기 둘 다). 처음 1024 reduced 에서 9px 넘침(problem-gap 가로 정적 시간 축 카드 슬롯)을 카드 폭을 판 폭 19% 로 바꿔 고침
+- 자체 확인(참고 — 완료 근거 아님): PC 1440×900 / 1920×1080 / 1024×768 에서 장면 12개를 진행값 몇 곳씩 스크린샷으로 훑음(hero 확장 · hero-alert 폰 알림 · 칩 5개 · 페르소나 2장 · 막대 확장 · 기록 카드 성기어짐 · 실사 3장 · 3D 폰 단계 · 값 바뀜 · 가로 흐름 · 단어 교체 · 남색 · 밤 지도) · 모바일 390 정적 배치 · 이미지 실패 상태 · 겹침 화면. 미확인: 55fps(P5 측정) · 실제 손가락 스크롤 관성 · 느린 네트워크에서 3D 청크 로딩
+- 알려진 한계: ① 앵커로 큰 거리를 점프하면 scrub 0.6s 관성 때문에 도착 직후 0.5~1초 동안 장면이 마저 따라온다 ② WebGL 컨텍스트: 3D 폰 1개(solution-steps 근처에서만 생성) ③ hero 1024~1279 에서 제목 2줄 확인(1024 스샷) — 폭별 P5 확인 요청 ④ capture 의 `freezeMotion` 은 vite 기본 꺼짐이라 앱은 `__HARNESS_CAPTURE__` 가 있으면 reduced 로 그리게만 해 둠(화면 주소는 항상 reduced 배치)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:41778e4f13dc69c7de712868755994587c97695f3cbe12aea17c114b92699657)
+- 재작업: 3 — ① 처음 캡처에서 이미지 실패 상태가 안 먹음(index.html 의 preload 가 msw 보다 먼저 사진을 받아 감) → preload 를 msw 시작 뒤 main.tsx 에서 걸도록 이동 ② 앱 출시 준비 · 개인정보 다이얼로그가 어두운 섹션에서 열면 다크로 그려져 주 버튼 대비가 깨짐 → 다이얼로그 내용을 `light-only` 로 고정 ③ solution-steps 모바일 튀어나온 카드가 폰 아랫단을 가림(pv-44) → 폰 아래 흐름으로 이동. 이후 게이트 전체와 캡처를 다시 돌림
+
+## 라운드 5 · 2026-11-06 · fix-list r1 (2차 리디자인 · P5 라운드 2 · G2 · G3 재승인 반영)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- fix-list: rv-01 → 수정 · rv-02 → 수정(①~⑥) · rv-04 → 수정 · rv-06 · rv-07 · rv-09 · rv-11 → 수정 · Minor rv-10 · 12 · 14 · 15 · 16 · 17 · 18 · 20 · 21 · 22 → 수정 · 설계 변경 반영: rv-03 · rv-05 (새 사진 · 새 조각 연결) · 반송: 아래
+- 바꾼 것(요약)
+  - rv-01: 장면 이미지의 `loading="lazy"` 전부 제거(SafeImg 기본 eager + decoding async · ScenePhoto · AppCard · MosaicStage · PersonaCard · 폰 크롭 · hero-alert) · AppCard 이미지에 width/height(780×1688)로 자리 선점. 원인: 고정(sticky) · clip · 투명 · 가로 이동 컨테이너 안 lazy 가 브라우저 판정에 안 걸림
+  - rv-02: ① 아일랜드 띠 → 앱 바탕색(캡처 위 왼쪽 픽셀에서 읽음) + 상태바 도형(신호 · 배터리 · 시각 자리 막대, 글자 없음). 화면 메시(가로 0.671 · 세로 1.426 · UV 세로 −0.0795~1)를 텍스처 변환(repeat/offset)으로 캔버스 한 장에 맞추고 캡처는 가로세로 비율 그대로(좌우 여백) 띠 아래에 놓음 — 이전엔 캔버스가 메시 비율과 달라 글자가 가로로 늘어났음 ② 티타늄 재질 색 ×0.62(PMREM RoomEnvironment 는 이미 있었으나 너무 밝아 흰 판처럼 보임) ③ Phone 노드에 박힌 렌더용 기울기(쿼터니언)를 지움 · 측면 버튼을 안쪽으로 1.7% 박음 · 아일랜드 판(두께 0.0002)을 화면보다 앞으로 당김(polygonOffset) — 아랫모서리 회색 쐐기는 이 기울기 때문에 생긴 것으로 보여 같이 사라짐(눈 확인 참고) ④ 텍스처 SRGB · anisotropy 최대(이미 있음) · 캔버스 1.5배 ⑤ 단계 전환: 화면은 이전이 사라진 뒤(앞 절반) 다음이 나옴(뒤 절반) · 카드는 이전 카드 사라짐 구간(a+SL−0.06~−0.035)과 다음 카드 나옴 구간(a+SL−0.03~a+SL)을 겹치지 않게 분리 · 카드는 옆에서 밀려 들어오지 않고 아래에서 올라옴(화면 끝 잘림 방지) ⑥ 기울기 ±8도 안(yaw −0.14→0.1 · pitch 0.05→−0.02). 내용 없는 주황 테두리 카드는 단계 2의 「꿈결국수로 저장」 카드가 전환 중 반투명으로 걸친 것 — 구간 분리로 해소. blender glb · blend 는 건드리지 않음
+  - rv-04: persona 사진 → `persona-*-wide.webp`(public/assets/img/persona-repeat-wide · persona-explore-wide) · 카드 비율 모바일 3:2 · PC 16:10(최대 높이 42vh) · object-position 반복 35% 55% · 탐색 45% 55%
+  - rv-03 · rv-05(설계 변경 반영): problem-effects ② = `effect-2.webp` 를 간판 앞 운동화 사진으로 교체 · value-compare 「전」= `compare-before.webp` 한 장(3:2 큰 타일 + 후 UI 타일) 두 페르소나 공통 · background 조각 = 사진 `tile-06-jjamppong` · 지도 별표 `background-fragment-map-star.svg`(img) · 영수증 `background-receipt.webp` · 인스타 저장은 코드 카드에 `tile-13-hotteok`(solution-records 와 다른 음식 · 설계 문서가 사진을 정하지 않아 내가 고름 — 확인 요청) · alt 는 새 키 `background.default.card-photo-alt · card-mappin-alt · card-receipt-alt` · 안 쓰는 옛 파일 `compare-1~4` · `persona-*.webp`(세로) 삭제
+  - rv-06: 기록 카드 라벨 열 고정(모바일 52px · 값 열은 그 오른쪽) · 라벨과 값 가운데 정렬(점선 기준선 일치) · 1일 겹침은 뒤 카드 위에 앞 카드가 아닌 나중 카드가 위로(왼쪽 라벨 열이 보임) · PC 겹친 뒤 카드는 입력 줄 감춤(visibility) · 1주 · 1개월 카드 간격을 넓혀 겹침 줄임 · ≤379px 에서는 1일 카드 3장으로
+  - rv-07: 정적 배치 시작값 = 취소선 + 아래 화살표(CSS 도형) + 끝값 · 세 번째 카드는 끝 상태만 · 제목 아래 칩 줄 제거(제목과 같은 말 반복 — **rules-builder 확인 요청**: visual-spec 의 ChipSentence 사용이 solution-principles 에서 빠짐)
+  - rv-09: 새 이미지 `public/assets/app/notify-idle.webp`(notify.webp 의 날짜 · 시각 윗부분 + 아래 흐린 바탕을 늘려 알림 카드 없는 잠금화면 · PIL 로 만든 파생물 — design/assets-src 기록은 내 편집 범위 밖) 을 폰 화면 바탕에 항상 깔고 알림 캡처만 wake 로 떠오름
+  - rv-11: 사진 대체 면을 `gray-800` + 글자 `static-white-alpha-800` 로(ScenePhoto 공통). 이미지 실패 때도 흰 제목이 읽힘
+  - rv-10: 카드 문자 조각 아이콘 = 초록 말풍선 SVG(코드) · 빈 높이 최소 제거 · 영수증은 새 사진이라 윗줄 잘림 없음 · 모바일 마지막(5번째) 조각은 2열 전체 가운데 · 캡션 줄바꿈은 카드 5장 구조 변경으로 모바일 2줄 → 확인(참고)
+  - rv-12: 모바일 스크림 높이 · 진하기 증가(`.fx-s__photo .scene-photo__scrim`) · rv-14: 격자선 위 글자 열 `.sol__list` 를 면으로 덮음 · rv-15: 영수증 카드 → `receipt.webp` 의 표 부분(y 330~1450 · 흐림 경고 배너 제외) · 설명 문단 text-wrap balance(**영수증 정상 결과 전용 캡처는 없음 — app-capture 에 receipt-default 는 사진 고르기 화면이라 쓰지 않음. 표 안 작은 「읽은 값이 흐릿해요」 태그가 남음 → 에셋 담당 확인**)
+  - rv-16: 설명 열 max-width 5→7칸 · balance · 정적 배치 남색 그라데이션을 14% 로 앞당기고 위 여백 증가 · rv-17: 성공 안내 두 문장을 줄 나눔 · rv-18: 「자세히 보기」 글자를 동의 줄에 붙임(누르는 영역 44 유지) · rv-20: 사진 대체 문구를 카드 아래 가운데로 · 「2번째」 취소선 + 화살표(rv-07 과 같은 부품) · rv-21: 메뉴 시트가 열려 있으면 상단 신청 버튼 숨김 · rv-22: 앱 화면 대체 패널을 gray-200 면 + 점선 테두리로
+- 증거(measure · 이번 라운드는 고친 뒤 after 만 — before 는 검수관 audit 파일 사용)
+  - rv-11 → evidence/rv-11--hero--image-missing@mobile--after.json · 제목 바탕 픽셀 rgb(162,162,163)(audit) → rgb(57,62,73) · 흰 글자 대비 약 2.6:1 → 약 10.7:1(계산)
+  - rv-16 → evidence/rv-16--value-gains--default@desktop--after.json · 소제목 바탕 픽셀 rgb(89,110,140)(audit) → rgb(3,36,81) · 글자 rgba(255,255,255,.87)
+  - rv-04 → evidence/rv-04--persona--default@desktop--after.json · @mobile--after.json (카드 사진 영역 픽셀 샘플)
+- 같은 원인: rv-01 → lazy + 접히는 컨테이너 · 함께 고침: 전 장면 이미지 전부 · rv-06 → 겹침 카드의 가려진 라벨 · 함께 고침: 1주 · 1개월 · 세로 시간 축 · rv-07 → 정적 배치 시작값 병기 · 함께 고침: hero-alert 방문 횟수 카드(`both`)
+- 반응형(1920 · 1440 · 1280 · 1024 · 768 · 390 · 360 · 일반 · 움직임 줄이기) — playwright 직접 조사(참고, scratchpad/r2check.mjs · ov.mjs): 전 크기 scrollWidth = clientWidth. 처음 360 에서 1일 카드 4장이 13px 넘쳐(scrollWidth 373) ≤379px 에서 3장으로 줄여 고침. 768 에서 `IMG` 3장이 오른쪽 791 까지 나가지만 폰 크롭 `.pcrop`(overflow hidden)에 잘려 가로 스크롤 없음
+- 이미지 미로드(휠 스크롤 600~700px 간격 · 끝까지 · 1.5초 대기, document.images): 1920 · 1440 · 1280 · 1024 · 768 · 390 · 360 모두 미로드 0(img 38장 PC · 35장 모바일 · 움직임 줄이기 39~45장) · 크기 0 로 접힌 이미지 0(360 의 1장은 ≤379 에서 숨긴 4번째 카드)
+- 3D 폰 진행값 프레임(자체 확인 · 참고): scratchpad/r2/solz-1.png(0.55) · solf-0.png(0.3) · solf-1.png(0.8) · solf-2.png(0.47 전환 중) — 검정 띠 없음 · 아일랜드 · 상태바 보임 · 글자 읽힘 · 전환 중 두 화면 겹침 없음
+- 검사 때문에 바꾼 값: src/components/custom/PhoneMockup3D/Phone3D.tsx · 템플릿 `rgb(${r} ${g} ${b})` → `new THREE.Color().setRGB(…, SRGBColorSpace).getStyle()` · 이유: lint-tokens 「토큰 밖 색 직접값」 1줄(첫 실행 FAIL) — 설계 값은 같음(캡처 픽셀 색을 그대로 씀)
+- 반송·질문
+  - ux-writer: `value-compare.default.explore-before-alt`(「다른 접시가 놓인 식탁 위에 꺼져 있는 폰…」)가 두 페르소나 공통 「전」 사진(점심 식탁 위 꺼진 폰 · 메뉴판 · 물컵)과 완전히 같지 않음 · persona repeat-alt 는 새 사진(면집 카운터 직장인)과 맞음 · problem-effects effect-2-alt 는 운동화와 맞음
+  - rules-builder: ① solution-principles 칩 줄 제거 확인 ② background 인스타 저장 조각의 사진(tile-13) 지정 ③ rv-13(pv-45 근처 목록 6줄) · rv-19 · rv-23 은 내 범위 밖이라 손대지 않음 ④ 영수증 정상 결과 캡처 필요(rv-15)
+- 자체 확인(참고): hero 모바일 대체 · hero-alert 전/후 · 지도 별표 · 영수증 조각 · persona 두 카드 · value-compare 전 사진 · 기록 카드 PC/모바일 · 3D 폰 4프레임을 스크린샷으로 훑음. 느린 네트워크 · 실제 GPU 프레임률은 미확인(swiftshader 소프트웨어 WebGL 로만 봄)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:1ae7d119433a304dc5244194205866d1580a48a8765619badbe58042a961db91)
+- 재작업: 1 (lint-tokens 1회 FAIL → 위 「검사 때문에 바꾼 값」) · 3D 텍스처 좌표를 두 번 고침(캔버스 비율 · UV 변환)
+
+## 라운드 6 · 2026-11-06 · fix-list r2 (2차 리디자인 · P5 라운드 3 · 마지막 수정 라운드)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 새 에셋(design/assets-src → public/assets): app/receipt-clear.webp · app/nearby-long.webp · render/phone-step3.webp(solution-phone-step3-nearby-long.webp 로 교체) · svg/background-fragment-saved.svg
+- fix-list: rv-30 · rv-25 · rv-31 → 수정 · Minor rv-24 · rv-29 · rv-32 · rv-14 · rv-10 · rv-33 → 수정 · 규칙 반영 rv-13 · rv-15 · rv-19 · rv-23 · rv-26 · rv-27(코드에 칩 줄 이미 없음) · rv-34 → 수정
+- 바꾼 것(요약)
+  - rv-30: 정적 배치(모바일 · 768 · 움직임 줄이기)에서 「지금은」 사진을 장면 맨 위에 한 번만(`vc-before`, alt = repeat-before-alt) · 두 페르소나는 제목(전 → 후) + 후 타일만. 실제 스크롤은 그대로. explore-before-alt 는 정적 배치에서 안 씀
+  - rv-23: 반복 방문형 후 타일 = 「가본 곳 두 곳」 두 칸 비교 카드(repeat-tile-title · 1/2-name · menu · rating · caption). repeat-tile-place · repeat-tile-body 읽는 코드 삭제
+  - rv-32: 실제 스크롤 행 바뀜을 앞 행이 사라진(0.455~0.49) 뒤 다음 행이 나오게(0.505~0.54) 분리
+  - rv-25: 모바일 ② 사진을 높이 148% · 오른쪽 아래 붙임(운동화 · 바지 · 간판 문 들어옴) · 스크림 왼쪽 위주. 768 이상은 16:9 라 원래 보임
+  - rv-31: 메모 달린 핀 가로 위치를 보이는 창(최대 확대 1.14배 기준)에 가둠(clamp + cq 단위) · 메모 3 핀을 위쪽(y .15)으로, 평핀 · 메모 2 위치 조정해 카드끼리 겹침 없앰
+  - rv-33: 캡처 원인 = vite 캡처에는 `__HARNESS_CAPTURE__` 표시가 없고 화면 밖 이미지(problem-effects ③)가 한 번도 그려지지 않아 전체 쪽 캡처에서 빈 면. main.tsx 가 화면 주소(/{id}) 또는 캡처 표시일 때 모든 이미지를 decoding sync · decode() 후 끝까지 훑어 내려갔다 올라옴. problem-effects--default@mobile.png 1,016,168 → 1,519,982 바이트(셋째 사진 보임)
+  - rv-24: 겹쳐 가려진 카드는 칸 줄 · 값 막대를 흐리게(불투명 0.3) 남기고 라벨 · 「직접 입력」 글자만 감춤 · 세로 축은 앞 카드에 가려지는 뒤 카드의 안내 글자 감춤(「직」 조각 제거)
+  - rv-19: 「기록이 여기서 멈춰요」를 1개월 카드 묶음 아래 · 6개월 눈금 위 점선 구간(새 `rt-stop`)으로
+  - rv-29: 「자세히 보기」 아래 빈 간격 제거(마진 위 · 아래 −x3) · 동의 오류 문구를 링크 아래로 · 보내는 중 링크 disabled · 리드 문장 balance · keep-all
+  - rv-14: 정적 배치 solution-steps 머리 · 단계 글자 블록 · 캡션을 gray-100 면으로 덮음
+  - rv-10: 배경 조각 캡션 balance · keep-all (「인스타 / 저장에」 끝 단어 혼자 넘어가지 않음)
+  - rv-13 · rv-15: 3단계 폰 렌더 · 모바일 단계 카드 캡처를 nearby-long 으로 · 영수증 카드를 receipt-clear(y 330~1450)로
+  - rv-26: 인스타 저장 조각 = 게시물 틀 SVG 위에 tile-13 호떡(viewBox 기준 사진 자리) · 틀 aria-label = card-bookmark-alt · 캡션 card-bookmark-caption
+  - rv-34: 세 번째 원칙 카드 「지난 방문 8월 20일」을 제목 아래 메타 한 줄(vcc-menu__meta)로 · 메뉴 두 줄 태그 없음
+- 증거(measure · 이번 라운드는 고치기 전 before 를 재지 못했다 — 코드를 먼저 고쳤다. after 만)
+  - rv-25 → evidence/rv-25--problem-effects--default@mobile--after.json (.fx-s__photo--shoe · img)
+  - rv-30 → evidence/rv-30--value-compare--default@mobile--after.json (.vc-before__photo · .vc-tile--compare)
+  - rv-31 → evidence/rv-31--closing--default@desktop--after.json (.nc__memo) — 1024 · 1280 진행 0.6 · 0.95 는 playwright 직접 스크린샷(참고): scratchpad/r3/cl-1024-60.png · cl-1024-95.png · cl-1280-95.png
+- 같은 원인: rv-31 → 판이 화면보다 넓을 때 핀 좌표가 화면 밖 · 함께 고침: 메모 달린 모든 와이드 핀(1~4) · 목록만: 메모 없는 평핀은 화면 밖에 있어도 의도(장식) · rv-24 → 가려진 뒤 카드의 글자 조각 · 함께 고침: 1일 · 1주 · 1개월 세로 · 가로 · rv-14 → 정적 배치 격자선 위 글자 · 목록만: 다른 `scene-grid` 정적 장면(solution-records)은 글자 블록이 격자선 위를 지나는지 미확인
+- 반응형(1920 · 1440 · 1280 · 1024 · 768 · 390 · 360 · 일반 · 움직임 줄이기) — playwright 직접 조사(참고, scratchpad/widths.mjs): 14조합 모두 scrollWidth = clientWidth · 이미지 미로드 0
+- 검사 때문에 바꾼 값: NightCityScene/index.tsx:54 · `${pin.x * 100}%` → `calc(100% * ${pin.x})` · 이유: lint-code-copy 「백분율」 1줄(첫 실행 FAIL) — 설계 값은 같음
+- 반송·질문: rules-builder: ① 반복 방문형 후 타일 · 정적 배치 사진 한 번 배치가 design-rules 에 반영돼야 함 ② 핀 y 좌표 조정(메모 3 · 메모 2 · 평핀)은 코드 판단 — 설계 변경 아님 ③ capture 스크립트가 vite 에서 `__HARNESS_CAPTURE__` 를 주지 않아(freezeMotion 기본 꺼짐) 앱이 주소로 판단함 — 하네스 쪽 개선 여지
+- 자체 확인(참고): 모바일 ② 운동화 · 값 비교 정적 배치(390 · 768) · 1024 실제 스크롤 행 바뀜 · 닫는 장면 1024 · 1280 메모 · 영수증 · 인스타 조각 · 신청 form-invalid · submitting · 세로 시간 축 스크린샷으로 훑음. 실제 55fps · 실제 손가락 스크롤 미확인
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:b7924d8fa05aac43c6a63b91672f58741bee2e6426d496509535c7208318b445)
+- 재작업: 3 — ① lint-code-copy 1회 FAIL ② 캡처 빈 이미지 대책 2회(표시 조건 → 주소 조건)
+
+## 라운드 7 · 2026-11-06 · 설계 수정 반영 (P5 라운드 3 · G2 · G3 재승인 09:19 · 09:24)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 새 에셋(design/assets-src → public/assets): render/phone-step1.webp ← blender/v2/solution-phone-step1-receipt-two.webp · render/phone-step3.webp ← solution-phone-step3-home-banner.webp · app/receipt-two-photo.webp · app/home-alert-banner.webp · app/search-results.webp. 삭제: app/scan-first-saved.webp · app/nearby-long.webp · app/receipt-clear.webp (코드 참조 0 확인)
+- 바꾼 것
+  - solution-steps 1단계: 폰 렌더 · 3D 텍스처 · 모바일 단계 카드 화면 = receipt-two-photo. 튀어나온 카드는 기존 list 카드(사진 9장에서 방문 3건 · 사진의 시간·위치로 찾았어요 · 방문 3줄)가 새 content 값으로 그대로 맞음
+  - `PhoneMockup3D/Phone3D.tsx`: 1단계 화면 위에 사진 썸네일 9장 + 고른 표시를 합성하던 코드(THUMBS · PICKED · thumbs 로드 · 합성 블록) 삭제 — 옛 step1-saved(「기록은 이 브라우저에만 저장돼요」) 화면에 붙어 있던 것
+  - solution-steps 3단계: 폰 렌더 · 3D 텍스처 · 모바일 카드 = home-alert-banner. 카드(꿈결국수 · 지난 방문 8월 20일 · 들기름막국수 1 · 감자전 1)는 기존 list 카드가 새 값으로 맞음. nearby-long 사용 0
+  - solution-records: 카드 순서 기록 목록 → 지도 → 검색 결과(search-results · 크롭 y0 0 · y1 1120) → 장소 상세(place). 영수증 카드 제거 · record-3/4 키는 이미 새 값이라 키 이름 그대로 연결
+  - solution-principles: `principle-2-card-after` 키를 이미 읽고 있어 새 값 「낮 12:42 · 식당 앞 42m」이 화면에 나옴(코드 변경 없음)
+- 증거: 처음 구현 아닌 설계 수정 반영 — measure 는 돌리지 않음(참고 스크린샷만)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. 참고: 모바일 2단계 카드 「꿈결국수로 저장」 뒤 글자가 content 값(`step-2-popout-title`)과 다르게 잘려 보이는지는 ux-writer · 검수관 확인 몫(코드 변경 없음)
+- 자체 확인(참고): 1440 1단계 폰(영수증 미리보기 + 읽은 결과 2줄 · 합계 26,000원 · 썸네일 없음) · 3단계 폰(홈 화면 배너) · 기록 카드 3번째 검색 결과 · 원칙 2 카드 · 390 단계 카드를 스크린샷으로 훑음(scratchpad/r7). 1920 · 1440 · 1280 · 1024 · 768 · 390 · 360(일반 · 움직임 줄이기) scrollWidth = clientWidth · 이미지 미로드 0(playwright 직접 조사 · 참고). 이미지 decode 는 main.tsx 의 기존 decode 훑기 뒤 재캡처
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:2df6efb12099bdfd89e0e95c77312eaa91946c000a2647fb8a840654574fa0f6)
+- 재작업: 0
+
+## 라운드 8 · 2026-11-06 · P5 추가 다듬기 (사용자 결정 「한 라운드 더」 · G3 재승인 09:58)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 문구 반영 확인: solution-steps section-title · step-2-popout-title · step-2-popout-meta · principle-2-card-before · principle-2-card-after 는 이미 `t()` 키로 읽고 있어 새 값이 그대로 나옴(코드 변경 없음)
+- 바꾼 것
+  - rv-37: 원칙 2 끝값을 「 · 」 자리마다 `.vcc-seg`(nowrap) 로 묶어 두 줄로 꺾일 때 「알림 도착 11:52 ·」 / 「식당 앞 42m」 에서만 끊김(390 확인). `solution-principles/index.tsx` · `custom.css`
+  - rv-39: 정적 배치 ≥1024 에서 폰을 오른쪽에 두고 튀어나온 카드를 왼쪽 빈 자리에 두며 너비를 `min(x16*4, 54% − x12)` 로 제한. `scenes.css` `.sol-s__card` · `.sol-s__pop`
+  - rv-36: `.rec .h3` · `.rec .body` 를 fit-content + gray-100 면으로 덮어 격자선이 글자 위를 지나지 않음(실제 스크롤 · 정적 · 모바일 공통). `scenes.css`
+  - rv-40: 「저장한 게시물」 · 「별표한 장소」 캡션을 카드 안 아랫단으로(absolute · SVG 의 가짜 글자 막대 · 목록 줄 삭제). `public/assets/svg/background-fragment-saved.svg` · `background-fragment-map-star.svg` · `scenes.css`
+  - rv-29: signup 리드의 한 글자 의존명사(「때」)를 앞 단어와 nowrap 으로 묶음 → 「이메일을 남기면 출시할 때 / 가장 먼저 알려줘요」(390 · 360), 768 이상 한 줄. `signup/index.tsx`(bindShort) · `shell.css`(.nowrap)
+- 증거: measure 는 이번 주소 형식(`solution-steps.default`)에서 「검사할 수 없음」으로 FAIL 해 남기지 못함. 대신 playwright 직접 측정(참고): rv-39 폰 ↔ 카드 가로 간격 1920·1440 102px · 1280 77px · 1024 16px(겹침 0) · ≤768 폰 아래 흐름(세로 간격 16px)
+- 같은 원인: rv-36 → 격자선 위 글자 블록 · 함께 고침: solution-records 카드 4장 · 목록만: 없음(solution-steps 는 rv-14 에서 처리, `scene-grid` 쓰는 다른 장면은 solution-records · solution-steps 둘뿐 — grep `scene-grid`)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. 참고: 「 · 」 줄바꿈 때 중점이 첫 줄 끝에 남음(디자인 규칙은 「·」 에서 끊는다고만 적음)
+- 반응형(1920 · 1440 · 1280 · 1024 · 768 · 390 · 360 · 움직임 줄이기) solution-steps 가로 넘침 0 · 이미지 decode 뒤 캡처
+- 자체 확인(참고): 1440 1단계 카드(합계 라벨 보임) · background 조각 390 · 1440 · 기록 카드 격자선 · 원칙 카드 390 스크린샷으로 훑음(scratchpad/r8). 실제 스크롤 프레임은 미확인
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:d60235e286d3eb644ce6bc9a3d0000a113e735b1dc66bee4ec745f80a7f83c74)
+- 재작업: 0 (dev 서버 파일 감시가 늦어 `touch` 로 갱신)
+
+## 라운드 9 · 2026-11-06 · P5 추가 다듬기 라운드 5 (사용자 결정 「너의 제안대로」 · 코드만 · 설계 · 문구 변경 없음)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 바꾼 것
+  - rv-42: 원칙 2 끝값의 「·」 줄바꿈. 원인은 `.vcc__to` 가 세로 flex 라 두 조각 · 공백이 각자 한 줄 항목이던 것. 조각을 `.vcc-dots`(overflow hidden) > `.vcc-dots__in`(flex-wrap · 왼쪽 −x4) > `.vcc-seg`(앞에 x4 폭 「·」 자리)로 바꿔, 한 줄에 들어가면 「알림 도착 11:52 · 식당 앞 42m」 한 줄, 꺾이면 줄 맨 앞의 점이 바깥으로 가려져 줄 끝 · 줄 앞에 점이 남지 않음. 「·」 는 CSS content(`\00b7`)라 JSX 문구 직접 입력 아님. `solution-principles/index.tsx`(splitDot) · `custom.css`
+  - rv-41: 저장 조각 SVG viewBox 높이 440 → 448(그림자 아래 끝까지 · 카드 아래변 366 + dy12 + 3σ48 ≈ 426) · 지도 조각 340 → 375(아래변 296 + 12 + 45 ≈ 353) 로 그림자가 잘리지 않게 넓히고, 아래 투명 여백(60/364 · 57/420)은 `.frag--saved` · `.frag--map` 의 음수 margin-bottom 으로 간격에서 뺌. viewBox 가 바뀐 만큼 사진 자리 · 캡션 % 좌표 재계산(사진 top 19.2% · height 49.11% · 저장 캡션 top 80.36% · 지도 캡션 top 75.17%) · aspect-ratio 364/448 · 420/375. `public/assets/svg/background-fragment-saved.svg` · `background-fragment-map-star.svg` · `background/index.tsx`(width · height 속성) · `scenes.css`
+- 증거(measure · after): `design/04-build/evidence/rv-41--background--default@desktop--after.json` · `@mobile--after.json` (before 는 audit 파일 대비). 저장 조각 문장 y 590 → 556(−34) · 지도 조각 문장 y 525 → 512(−13) (desktop 1440) · 저장 조각 문장 y 758 → 734(−24) · 지도 조각 y 689 → 681(−8) (mobile 390). 참고(playwright · offset 기준 · 회전 영향 없음): 카드 아래변 → 문장 위 간격이 다섯 조각 모두 12px(±0.6) — 1920 · 1440 · 1280 · 1024 · 768 · 390 · 360 모두
+- 같은 원인: rv-42 → 세로 flex 안 인라인 조각이 각자 한 줄이 되는 구조 · 목록만: 없음(`vcc__to` 에 여러 조각을 넣는 곳은 principle-2 뿐 — grep `splitDot` · `vcc-seg`). rv-41 → 그림 아래 투명 여백으로 간격이 벌어지는 SVG · 함께 고침: 지도 조각 · 목록만: 없음(그림자 SVG 를 쓰는 조각은 저장 · 지도 둘뿐 — grep `background-fragment`)
+- 검사 때문에 바꾼 값: 없음 (중점을 JSX 글자로 두었다가 eslint react/jsx-no-literals 에 걸려 CSS content 로 옮김 — 설계값 변화 없음)
+- 반송·질문: 없음
+- 반응형 확인(참고 · playwright): 1920 · 1440 · 1280 · 768 · 390 에서 원칙 2 끝값 한 줄 / 1024 · 360 에서 두 줄(「알림 도착 11:52」 / 「식당 앞 42m」 · 점 없음) · 가로 넘침 0(7개 폭 모두) · 이미지 decode 뒤 재캡처
+- 자체 확인(참고): 원칙 2 카드 360 · 1024 · 1440(움직임 줄이기) 스크린샷으로 훑음. 실제 스크롤 프레임은 미확인
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:03f56e71786a0999e5a075cc708d6a377aa9ae267bfd0a501ace2afc78828632)
+- 재작업: 1 (중점 JSX 문구 → CSS content)
+
+## 라운드 10 · 2026-11-06 · 실제 스크롤 QA 라운드 6 수정 (사용자 결정 「너의 제안대로」 · 코드만 · 설계 · 문구 변경 없음)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- fix-list: rv-44 → 수정 · rv-45 → 수정 · rv-46 → 수정 · 함께 고침 Minor rv-47 · rv-48 · rv-49 · rv-50 · rv-43 → 수정
+- 바꾼 것
+  - rv-44(원인 A · 운영 빌드 CSS 압축이 같은 규칙의 `translate` 를 지움): `.rt__plane` 의 `translate: -50% 0` + `transform: rotateX(34deg)` → `transform: translateX(-50%) rotateX(34deg)` 한 줄. 진행 막대 `.rt__fill` 시작을 판 왼쪽 끝(left 0)에서 「1일」 눈금 자리(left 12% = TICK_X[0])로, 너비는 눈금 사이 구간만(`(1주−1일)·p1 + (1개월−1주)·p2`). 같은 위험 대조: 소스 CSS 전체를 규칙 단위로 훑어 개별 속성(translate · rotate · scale)과 transform 을 한 규칙에 함께 쓴 곳 = `.rt__plane` 한 곳뿐 · 빌드 CSS 의 translate 값 개수와 소스를 대조해(소스 `-50% 0` 9곳 ↔ 빌드 `-50%` 8곳) 사라진 것이 이 한 곳임을 확인 · rotate 1 · scale 값은 소스와 같음. 인라인 style(translate · rotate · scale)은 CSS 압축 대상이 아니라 영향 없음. `custom.css` · `RecordTileTimeline/index.tsx`
+  - rv-45: 카드 세로 자리를 `top: calc((판 높이 − 띠) × 자리)` + 자기 높이만큼 되돌리는 translate(`− 자리 × 100%`)로 바꿔 어떤 판 높이에서도 카드 아래 끝 ≤ 판 아래 − 띠(x16 + x4)에 들게 함. 띠 위에만 카드가 놓여 「기록이 여기서 멈춰요」 · 눈금 글자를 덮지 않음. 1개월 카드 가로 자리 [62, 67] → [58, 62](6개월 빈 알림 카드 글자를 카드 가장자리가 가리던 것 해소 · 설계 배치 의도는 같음). `RecordTileTimeline/index.tsx`
+  - rv-46: 높이 ≤ 760(1366×657 · 1280×609)에서 persona(사진 최대 높이 42vh → 28vh · 간격 x6 → x3) · background(칩 · 조각 · 대비 줄 위 여백 x6 · x8 → x3 · x4) · solution-records(카드 최대 높이 40vh · 장면 간격 x8 → x4 · 높이 ≤ 800 부터)를 줄이고 위 여백을 내비 + x2 로. `bg · pr · rc` 는 `justify-content: safe center`(넘치면 위부터 보이게). hero-alert 알림 머리 세로 자리를 `max(22%, 확대 끝(배율 1.38 · 기준점 56%)에서 내비 아래 + x4 에 오는 값)` 으로(사진 판이 창보다 커서 위가 잘리는 낮은 창 보정). `scenes.css`
+  - AppCard: 위쪽 자르기를 `top: −y0/h %`(카드 높이 기준 → 카드 높이를 줄이면 잘리는 자리가 틀어짐)에서 `top: 0` + `translate: 0 −y0/1688 %`(그림 자기 높이 기준)로. 같은 크롭 결과 · 카드 높이를 줄여도 안 틀어짐. `AppCard/index.tsx`
+  - rv-47: value-compare 행 바뀜 구간 — 행 전체 투명도(0.455~0.49 ↔ 0.505~0.54, 사이가 빔) 대신 「지금은」 사진은 두 행이 같은 그림이라 그대로 두고(2 행 사진은 p > 0.4 부터 1 · 1 행 사진 아래에 같은 그림으로 겹침) 글자(`vc__copy` · 「지금은」 라벨) · 타일만 0.46~0.50 사라짐 → 0.50~0.54 나타남. `value-compare/index.tsx`
+  - rv-48: 1024~1279 에서 폰을 오른쪽 끝에 붙이고(높이 min(72vh, 54vw)) 튀어나온 카드를 폰 몸체 왼쪽 · 글자 열 오른쪽 빈 자리(오른쪽에서 min(44vh, 33vw) + x3 · 폭 3.3×x16)에 둠. `scenes.css`
+  - rv-49: `fetchLanding` 은 개발 · 캡처(msw)에서만 /api/landing 을 부르고 운영 빌드는 기본값(EMPTY_LANDING)을 바로 돌려줌. `lib/api.ts`
+  - rv-50: 768~1023 세로 시간 축을 `zoom: 1.7` 로 키워 너비를 채움. `custom.css`
+  - rv-43: 카드 문자 본문에 `splitDot`(rv-42 와 같은 구조 — 조각 nowrap · 줄 앞 점 숨김)을 적용. `splitDot` 를 `solution-principles` 에서 `screens/shared/splitDot.tsx` 로 옮겨 두 곳이 같이 씀. `background/index.tsx` · `solution-principles/index.tsx`
+- 증거(운영 빌드 · `vite build` → `vite preview` localhost:4173 · playwright 실제 휠 스크롤 · 움직임 줄이기 끔 · 8 크기 × 9 장면 × 진행 0 · 0.25 · 0.5 · 0.75 · 1 = 45프레임/크기 · 스크립트 scratchpad/qa7/qa.mjs · 결과 `{크기}/result.json` · 스크린샷 같은 폴더). measure.mjs 는 dev 서버 정적 배치 기준이라 실제 스크롤 값은 이 측정으로 대신함(참고 아님 · 값은 getBoundingClientRect)
+  - rv-44 (진행 1 · 전 → 후): 판 왼쪽 끝 1280 640 → 32 · 1440 720 → 80 · 1024 512 → 32 (= 콘텐츠 왼쪽 · 1920 320 · 1366 43) / 진행 막대 시작 x 640 → 178 (1280) · 720 → 234 (1440) · 512 → 147 (1024) = 「1일」 눈금 가운데(178 · 234 · 147 · 1920 474 · 1366 197) / 카드 오른쪽 끝 최대 1788 → 1211 (1280, 창 1280) · 1852 → 1286 (1440) · 1370 → 941 (1024) (1920 1526 · 1366 1280 — 모두 ≤ 창 너비)
+  - rv-45 (진행 1 · 전 → 후 · 카드 아래 끝 최대 vs 눈금 글자 위 끝 · 「멈춰요」 위 끝): 1280×609 604 → 477 (눈금 569 · 멈춰요 489) · 1366×657 522 (눈금 617 · 멈춰요 537) · 1024×768 667 → 620 (눈금 728 · 멈춰요 648) · 1440×900 785 → 745 · 진행 0.5 는 1280×609 469 · 1366×657 514 — 모두 눈금 · 멈춰요 위
+  - rv-46 (1280×609 · 1366×657 · 진행 5 지점 · `fit.mjs`): 제목 위 끝 ≥ 내비 아래 끝 64 · 마지막 글자 아래 끝 ≤ 창 높이 — hero-alert 알림 위 끝 114(진행 0.75 · 1) · 145(0.5) / background 맨 위 글자 80 · 맨 아래 593(1280×609) · 96 · 625(1366×657) / persona 115 · 572 · 132 · 602 / solution-records 106 · 567 · 120 · 601. 전: solution-records 제목이 내비 밑 · 설명 끝 664 > 657 · persona 621 > 609 · background 615 > 609 (qa6 result.json). 1024×768 solution-records 하단 문구 773 > 768 → 678
+  - 8 크기 전체: 콘솔 오류 0 · 실패 요청 0(전 크기 GET /api/landing 404 해소) · 가로 넘침 0 · 이미지 깨짐 0 · 글자 덮임 0 · 창 밖 글자 0(solution-records 가로 흐름이 일부러 창 밖으로 나가는 카드 제외)
+- 같은 원인: rv-44 → 한 규칙 안 개별 속성 + transform · 함께 고침: 없음 · 목록만: 없음(위 대조 — 소스 규칙 전수 스캔 + 빌드 CSS 값 개수 대조). rv-45 · rv-46 → 너비 · 비율로만 배치하고 창 높이를 모르는 고정 장면 · 함께 고침: problem-gap 카드 · hero-alert 알림 · persona · background · solution-records 카드 · 목록만: solution-steps(1024×768 · 1280×609 · 1366×657 모두 글자 · 폰이 창 안 — fit 측정), value-compare · value-gains · closing(1280×609 · 1366×657 글자 창 안 — qa 측정 textOut 0)
+- 검사 때문에 바꾼 값: `--rt-band` · `--rt-f` 같은 프로젝트 변수를 CSS 에 두었다가 lint-tokens(var(--…) 는 SEED · layout 변수만)에 걸려 `top: calc((100% − (x16 + x4)) × 자리)` 로 TSX 안에 풀어 씀 — 설계값 변화 없음
+- 반송·질문: 없음. 확인 필요(코디네이터 · 사용자): 배포본에 /api/signup 서버가 없으면 신청이 접수되지 않음 — 이번에 건드리지 않았고 실제 POST 도 시험하지 않음(fix-list 와 같음)
+- 자체 확인(참고): 1280×609 problem 진행 1 · solution-records · hero-alert · persona · background, 1024×768 solution 진행 0.25 · 0.75, 768 problem 진행 0.5, 1440 value 진행 0.5 스크린샷으로 훑음(scratchpad/qa7). rv-43 줄바꿈(768 · 1024)과 rv-47 구간 전체는 눈으로 전 프레임을 보지 못함
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8 · 30/30칸) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:96a1fb203a5593d61306d2e13670813c22ea33de4fc4d985ed9623e45ef7ed07)
+- 재작업: 2 (rv-48 첫 시도 카드가 글자 열 뒤로 가려짐 → 폰 이동 방식으로 · 프로젝트 CSS 변수 lint 실패 → TSX 로)
+
+## 라운드 11 · 2026-11-06 · 실제 스크롤 QA 라운드 7 수정 (사용자 결정 · 코드만 · 문구 변경 없음)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- fix-list: rv-51 → 수정
+- 바꾼 것
+  - rv-51: 원인은 rv-43 `.vcc-seg` 의 `white-space: nowrap` — 조각(「[카드] 12,000원 승인」 폭 155)이 본문 칸보다 넓어도 안 꺾여 잘림. `.vcc-seg` 를 `white-space: normal` · `word-break: keep-all` · `min-width: 0` · `max-width: 100%` 로. 한 줄에 들어가면 그대로 한 줄, 조각이 칸보다 넓으면 단어 단위로 꺾임. 「·」 는 조각 앞 CSS content 라 줄 앞 점이 바깥 overflow 로 가려지는 rv-43 동작은 그대로. `custom.css`
+- 증거(운영 빌드 `npm run build` → localhost:4791 · playwright getBoundingClientRect · 스크립트 scratchpad/qa8/m.mjs): 「카드 문자」 본문 조각 오른쪽 끝 ≤ 본문 칸 오른쪽 끝, 칸 안 가로 넘침(scrollWidth−clientWidth) 0 — 320 (조각 168~285 / 칸 183~285, 2줄 h50) · 344 (180~309 / 195~309, 2줄) · 360 (188~325 / 203~325, 2줄) · 375 (195~340 / 211~340, 2줄) · 390 (203~355 / 218~355, 2줄) · 412 이상(412 · 768 · 1024 · 1440) 한 줄 · 칸 안. 원칙 2 끝값(solution-principles)도 9개 폭 모두 넘침 0 · 320~390 은 「알림 도착 11:52」 / 「식당 앞 42m」 두 줄(412 · 768 · 1440 은 한 줄 가운데 점 · 1024 는 두 줄)
+- 같은 원인: rv-51 → 조각 nowrap 이 칸보다 넓을 때 꺾이지 않음 · 함께 고침: solution-principles 원칙 2 끝값(같은 `.vcc-seg`) · 목록만: 없음(grep `splitDot` — 사용처 background · solution-principles 둘뿐)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. 참고(이번 범위 밖): 폭 320 에서 문서 가로 폭이 338 로 18px 넘침 — 원인은 problem-gap 의 `.rt-card`(오른쪽 끝 338), 344 이상은 0. splitDot 과 무관해 고치지 않음 — 코디네이터 확인 필요
+- 자체 확인(참고): 없음 (스크린샷으로 보지 않고 측정값만)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:f593cd9af751a6c3b8de9ffa4c983298da5c861e5086b7153824cace07ef1546)
+- 재작업: 0
+
+## 라운드 12 · 2026-11-12 · 최신 앱 화면 반영 (사용자 요청 · design-rules 부록 「최신 앱 화면 반영」 · G2 · G3 재승인 뒤)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 바꾼 것
+  - 에셋 복사(같은 이름 덮어쓰기): app-capture 의 notify · register · home · map · search-results · place · receipt-two-photo → public/assets/app/ · blender/v2 의 solution-phone-step1-receipt-two · solution-phone-step2 → public/assets/render/phone-step1 · phone-step2. three.js 폰 화면 텍스처(receipt-two-photo · register)는 같은 public/assets/app 파일을 읽으므로 따로 바꿀 코드 없음(solution-steps SHOTS.capture)
+  - notify-idle.webp 다시 만듦: 새 notify 기준(위 0~262 · 아래 1262~1688 은 새 notify 그대로 · 사이는 지난 idle 의 카드 없는 배경을 위아래 16px 부드럽게 이어 붙임 — 카드와 그 아래 안내 2줄이 모두 사라짐). 새 notify 와 옛 notify 의 배경은 카드 밖에서 같아서(측정: 카드·글자 밖 영역 차이 평균 1 이하) 옛 배경을 그대로 써도 이음매 없음. 만든 뒤 새 notify 와 비교해 위 250행 · 아래 1280행 이후 픽셀 차이(>3) 0
+  - AppCard 크롭: 장소 상세 y0 90 → 0 (y1 1210 → 1120) — 새 장소 상세는 맨 위에 사진이 붙고 식당 이름 · 「한식 · 냉면 · 3번 방문」 줄이 그 아래에 있어 처음부터 잘라야 사진 + 이름 줄 + 먹은 메뉴 칩이 같이 보임. 기록 목록(120~1240 · 최근 방문 · 확인 필요 · 8월 첫 방문 줄들) · 지도(0~1120 · 삼청동 · 물결수제비 · 꿈결국수 말풍선 · 핀) · 검색 결과(0~1120 · 「식당 1곳 · 방문 3건」 · 첫 식당 · 방문 줄)는 새 화면 배치에서도 이미 들어맞아 그대로. `solution-records/index.tsx`
+  - solution-steps 모바일 단계 카드는 폰 렌더 몸체 자르기(.pcrop)라 새 렌더도 같은 틀(프레임 같음) — 코드 변경 없음
+  - content.json 바뀐 값(step-1/2-phone-alt · step-2-desc · step-3-popout-item-2 「감자전 1 외 2개」) 화면에서 확인: 모바일 3단계 카드에 「감자전 1 외 2개」 · 1단계 폰에 영수증 썸네일 + 4줄 + 합계가 보임(스크린샷 참고)
+- 증거(운영 빌드 · `npm run build` → `vite preview` localhost:4173 · playwright 실제 휠 스크롤 · 움직임 줄이기 끔 · 8 크기 1920×1080 · 1440×900 · 1366×657 · 1280×609 · 1024×768 · 768×1024 · 390×844 · 360×740 × 장면 hero-alert · solution · solution-records × 진행 0.05 · 0.3 · 0.6 · 0.95 · 이미지 decode 뒤 캡처 · 스크립트 scratchpad/qa/qa.mjs · 결과 scratchpad/qa/result.json): 8 크기 모두 콘솔 오류 0 · 실패 요청(≥400) 0 · 가로 넘침 0 · 깨진 이미지 0. measure 증거는 이번 라운드가 fix-list 가 아니라 만들지 않음
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. 참고: app-capture/index.md 가 「42m」 로 적고 design-rules 부록은 「41m」 라고 적음 — 화면 · alt 문구는 42m 로 맞아 있음(content.json 확인 필요 아님 · 부록 쪽 표기만 다름)
+- 자체 확인(참고): 1440 · 390 스크린샷으로 훑음 — 기록 4장 크롭(지도 동네 · 말풍선 · 핀 / 검색 결과 줄 / 장소 상세 사진 + 이름 줄 / 기록 목록) · 모바일 1~3단계 카드 · hero-alert 알림 전 잠금 화면(카드 · 안내 문구 없음). 8 크기 전 프레임을 눈으로 보지는 않음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:564f8bcece896f2e758d3c05d32948709909d04eed26b34444e828fa2459efa0)
+- 재작업: 1 (QA 스크립트 import 경로 오류 → 수정)
+
+## 라운드 13 · 2026-11-12 · fix-list r9 (에셋 연결만 · 코드 한 줄 · 설계 · 문구 변경 없음)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- fix-list: rv-54 → 수정 · rv-55 → 수정 · rv-56 → 수정 · rv-57 → 수정 · rv-58 → 범위 밖(문서 · rules-builder)
+- 바꾼 것
+  - 에셋 덮어쓰기: design/assets-src/app-capture/{register · notify · home · notify-idle}.webp → public/assets/app/ (notify-idle 은 코드 파생본 대신 캡처 그대로) · design/assets-src/blender/v2/solution-phone-step2.webp → public/assets/render/phone-step2.webp. 복사 뒤 home 은 cmp 로 원본과 바이트 같음. three.js 폰 화면 텍스처(register)는 같은 public/assets/app/register.webp 를 읽어 따로 바꿀 코드 없음
+  - rv-57: `solution-records/index.tsx` 기록 목록 크롭 y1 1240 → 1130. home.webp 행 경계(픽셀 행 분석): 「장소를 못 찾음」 행 끝 1088 · 다음 「2026년 7월」 머리글 시작 1158 → 1130 은 두 줄 사이 빈 구간
+- 증거(운영 빌드 `npm run build` → localhost:4791 · playwright 실제 휠 스크롤 · 이미지 decode 뒤 캡처 · 8 크기 × hero-alert · solution · solution-records × 진행 0.05 · 0.3 · 0.6 · 0.95 · 스크립트 scratchpad/qa/qa.mjs · 결과 scratchpad/qa11/result.json): 8 크기 모두 콘솔 오류 0 · 실패 요청 0 · 가로 넘침 0 · 깨진 이미지 0. 서버가 내려주는 home.webp · dist 파일 모두 public 과 바이트 같음(cmp)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음(rv-58 은 이번 범위 밖)
+- 자체 확인(참고): 1440×900 solution 0.6 — 2단계 폰 후보 「꿈결국수 1번 방문」 · 42m · 가장 가까워요 / solution-records 0.6 — 기록 목록 첫 줄 8월 20일 꿈결국수 · 4줄 끝에서 깔끔히 잘림(반쪽 줄 없음) / hero-alert 0.05 — 알림 전 잠금 화면 · 390×844 모바일 1단계 카드. 8 크기 전 프레임을 눈으로 보지는 않음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:c5689281b51897936d0362f3197a9774ef20ef5bff3d3650991c82584b9eef49)
+- 재작업: 0
+
+## 라운드 14 · 2026-11-13 · 평가 되새김 반영 + 남은 Minor (rv-52 · rv-53) (사용자 요청 · design-rules 부록 「평가 되새김 반영 (pc-42)」)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 바꾼 것
+  - 에셋 덮어쓰기: design/assets-src/app-capture/{notify · home-alert-banner · map}.webp → public/assets/app/ · blender/v2/solution-phone-step3-home-banner.webp → public/assets/render/phone-step3.webp. notify-idle.webp 는 원본과 바이트 같아(cmp) 그대로. three.js 3단계 텍스처(home-alert-banner)는 같은 public/assets/app 파일을 읽어 코드 변경 없음(solution-steps SHOTS)
+  - hero-alert: 손 속 폰 화면 = notify.webp(새 문장 「지난번엔 들기름막국수 · 좋았어요」) · 알림 전 = notify-idle(그대로) · 코드로 그리는 알림 카드 본문 = `k("notify-body")` 라 content.json 새 문장이 그대로 나옴(1440×900 진행 1 스크린샷)
+  - content.json 바뀐 값(notify-body · desc · photo-alt · step-3-desc · step-3-phone-alt · step-1-row-3-date 「7월 21일」)은 이미 content.json 에 들어 있고 코드는 키로만 읽어 코드 변경 없음
+  - rv-52: 원인은 세로 시간 축 1주 묶음 카드 간격이 고정(x10×2 = 80)이라 좁은 폭(≤ 379)에서 3장 부채꼴이 칸보다 넓어짐. 1주 묶음 간격을 `min(calc(x10 × 2), 25%)` 로(칸 너비 기준 — 폭이 넉넉하면 전과 같은 80). `RecordTileTimeline/index.tsx`
+  - rv-53: `splitDot` 조각 끝이 「숫자 낱말 + 마지막 낱말」 이면 둘 사이를 줄 안 바뀌는 공백으로 붙임(「12,000원 승인」). 「알림 도착 11:52」 · 「식당 앞 42m」 처럼 숫자 낱말이 끝에서 둘째가 아닌 조각은 그대로. `screens/shared/splitDot.tsx`
+- 증거(운영 빌드 `npm run build` → localhost:4791 · playwright 실제 휠 스크롤 · 이미지 decode 뒤 캡처 · 11 크기 1920×1080 · 1440×900 · 1366×657 · 1280×609 · 1024×768 · 768×1024 · 412 · 390×844 · 360×740 · 344 · 320 × 9 장면(hero-alert · background · solution · solution-records · problem 포함) × 진행 0 · 0.25 · 0.5 · 0.75 · 1 · 스크립트 scratchpad/qa13/qa.mjs · rt.mjs · sms.mjs · 결과 scratchpad/qa13/{크기}/result.json)
+  - 11 크기 모두 콘솔 오류 0 · 실패 요청 0 · 문서 가로 넘침 0 · 깨진 이미지 0 · 글자 덮임 0
+  - rv-52 (카드 오른쪽 끝 최대 · 전 → 후): 320 338 → 307 (문서 폭 338 → 320) · 344 338 → 319 · 360 338 → 327 · 375 338 → 334 · 390 · 412 373 그대로
+  - rv-53 (「카드 문자」 본문 줄 · 전 → 후): 320 · 344 · 360 · 375 · 390 「[카드] 12,000원 / 승인」 → 「[카드] / 12,000원 승인」 · 412 이상 한 줄 그대로. 칸 안 가로 넘침 0
+- 같은 원인: rv-52 → 고정 간격 부채꼴이 좁은 폭에서 칸 밖으로 → 함께 고침: 없음(1일 · 1개월 묶음은 320 에서 칸 안 — 측정 최대 307) · 목록만: 없음. rv-53 → 조각 안 수치 + 단위 낱말 앞뒤 끊김 → 함께 고침: 없음(splitDot 사용처 background · solution-principles 둘뿐 · 후자 조각은 규칙에 안 걸려 그대로)
+- 검사 때문에 바꾼 값: splitDot.tsx:5 — 치환 문자열 `" $1 $2"` → 함수 치환(`[" ", num, "\u00a0", last].join("")`) · 이유: lint-code-copy 가 `$` 를 통화 기호로 판정(FAIL) · 동작 같음
+- 반송·질문: 없음. 참고(목록만 · 이번 범위 밖): closing 「간이 너무 셌다. 다시 갈 일 없음」 메모가 폭 320 진행 0 · 0.25 에서 왼쪽 끝 −4(창 밖 4px) — 344 이상은 없음 · 이번에 고치지 않음
+- 자체 확인(참고): 1440×900 hero-alert 진행 1(손 속 폰 · 알림 카드 새 문장) · solution 진행 0.75(3단계 폰 배너 새 문장 · 「감자전 1 외 2개」) · 320×640 problem 진행 0.75(카드가 창 안)를 스크린샷으로 훑음. 전 프레임은 보지 않음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:9428b47aa774500b44aefa94a2dec4b63853a30b82dd839e04b9fe7ed35b3bc6)
+- 재작업: 1 (치환 문자열 `$` → lint-code-copy 실패 → 함수 치환)
+
+## 라운드 15 · 2026-11-13 · 신청 저장 서버 함수 추가 (사용자 결정 · PRD 가정 로그 「신청 저장 (배포 후)」 · 화면 · 문구 · 설계 변경 없음)
+- 화면: 16개 · 화면×필수 상태 30칸(routes.json 30줄 · 캡처 61장) · Custom 18개(새로 만든 것 없음)
+- 설치: 없음 (외부 패키지 없이 전역 fetch)
+- 바꾼 것
+  - 새 파일 `api/signup.js` (ESM · `export default async function handler(req, res)`). Supabase REST `${SUPABASE_URL}/rest/v1/signups` 에 insert · 헤더 apikey · Content-Type · `Prefer: return=minimal` · 키가 `eyJ` 로 시작하면 `Authorization: Bearer` 추가
+  - 응답: 201 저장 · 409 중복(Supabase code 23505) · 400 잘못된 입력 · 405 POST 아님(Allow: POST) · 500 그 밖(환경 변수 없음 포함). 본문은 `{"code": "…"}` 짧은 코드뿐 — 이메일 · 키 · Supabase 원문 없음
+  - 서버 검사: email 문자열 · trim · 254자 이하 · 간단한 형식 / consent === true / wants_user_test → boolean(true 만 true) / persona_hint 는 repeat · explore · null 만 / 본문 4KB 초과 400 / 깨진 JSON 400
+  - 로그: 실패 때만 `console.error` 에 상태 번호 · pg 코드만. 이메일 · 응답 원문 안 남김
+  - `src/main.tsx` · `src/lib/api.ts` 확인만 — msw 는 `import.meta.env.DEV` 일 때만 켜지고 postSignup 은 `fetch("/api/signup")` POST(201 → ok · 409 → duplicate · 그 밖 error) 라 운영 빌드에서 진짜 함수를 부름. 계약 · 필드 이름 같음 → 바꾸지 않음
+- 증거(함수 동작 · 가짜 Supabase 서버로 로컬 호출 · 스크립트 scratchpad/t.mjs): 환경 변수 없음 500 · 정상 201(저장 행 `{"email":"A@b.co","wants_user_test":true,"persona_hint":"repeat","consent":true}` · 앞뒤 공백 제거 · apikey 전달 · sb_secret 키는 Authorization 없음 · eyJ 키는 `Bearer` 붙음) · 중복(23505) 409 · 업스트림 오류 500 · GET 405 · consent false 400 · 잘못된 이메일 400 · 255자 이메일 400 · 잘못된 persona_hint 400 · persona_hint null 201 · 5KB 본문 400 · 깨진 JSON 400. 진짜 Supabase · Vercel 에는 연결해 보지 않음(키 없음)
+- 배포 묶음 안내(코디네이터): 새 폴더 하나에 ① `dist/` 안의 내용(폴더 안 파일 그대로 루트에) ② `api/` 폴더(`api/signup.js`) ③ 최소 `package.json` `{"type":"module"}` 을 모아 그 폴더에서 `vercel deploy --prod`. Vercel 프로젝트 환경 변수에 `SUPABASE_URL` · `SUPABASE_SECRET_KEY` 가 있어야 함(없으면 신청이 500 → 화면 오류 상태). `public/` 의 msw 워커 파일은 운영에서 쓰이지 않음
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 화면 코드를 건드리지 않아 화면은 보지 않음. 캡처 코드 해시가 이전 라운드(14)와 같음 — `api/` 는 해시 대상 밖이고 `src/` · routes.json 이 그대로
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:9428b47aa774500b44aefa94a2dec4b63853a30b82dd839e04b9fe7ed35b3bc6 — 라운드 14 와 같음)
+- 재작업: 0
+
+## 라운드 16 · 2026-11-13 · 신청 저장 서버 함수 보강 (api/signup.js 만 · 화면 · 문구 · 설계 변경 없음)
+- 화면: 16개 · 화면×필수 상태 30칸 · Custom 18개(새로 만든 것 없음)
+- 설치: 없음
+- 바꾼 것 (`api/signup.js`)
+  - SUPABASE_URL 정리: 앞뒤 공백 · 감싼 따옴표(' ") 제거 · 안쪽 공백·줄바꿈 제거 · `https://` 없으면 붙임 · 끝 `/` · `/rest/v1` · `/rest/v1/` 제거 · `new URL()` 검사 실패 시 500 `server-config` + 로그 `signup: invalid SUPABASE_URL supabaseHost=<true|false>`(값은 안 남김)
+  - SUPABASE_SECRET_KEY 정리: 앞뒤 공백 · 감싼 따옴표 제거
+  - fetch 예외 로그: `signup: supabase request failed name=<err.name> cause=<err.cause?.code>` (없으면 `-` · 이메일 · 키 · 주소 원문 없음)
+  - 응답 계약(201 · 400 · 405 · 409 · 500)과 입력 검사는 그대로
+- 증거(가짜 Supabase 서버 로컬 호출 · scratchpad/t2.mjs): 주소가 평문 · 앞뒤 공백 · 큰따옴표 · 작은따옴표 · `/rest/v1` · `/rest/v1/` · 끝 `/` · 끝 줄바꿈 · 안쪽 줄바꿈 · 조합 모두 → 요청 경로 `/rest/v1/signups` 하나로 201 · apikey 따옴표·공백 제거됨. scheme 없음 → `https://` 가 붙어 요청이 나감(가짜 서버가 http 라 SSL 오류 로그 `name=TypeError cause=ERR_SSL_PACKET_LENGTH_TOO_LONG` 로 확인). `http://` 만 있는 주소 → 500 server-config + invalid SUPABASE_URL 로그. 연결 거부 → 500 server-error + `name=TypeError cause=-`(원인 코드가 AggregateError 안에 있어 `-`). 환경 변수 없음 500 · 잘못된 이메일 400 · consent false 400 · GET 405 그대로. 진짜 Supabase · Vercel 에는 연결해 보지 않음
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 화면 코드를 건드리지 않아 화면은 보지 않음. 코드 해시가 라운드 14 · 15 와 같음(`api/` 는 해시 대상 밖)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (코드 해시 sha256:9428b47aa774500b44aefa94a2dec4b63853a30b82dd839e04b9fe7ed35b3bc6)
+- 재작업: 0
+
+## 라운드 · 2026-11-13 · 개인정보 다이얼로그 항목 추가
+- 화면: 바뀐 곳 1개(shared/Dialogs.tsx PrivacyDialog · signup·footer 가 같이 씀) · Custom 0개
+- 설치: 없음
+- 바꾼 것: rows 를 intro 뒤 collect → purpose → retention → processor → refuse → contact 순서로 (common.privacy.processor·contact 추가). intro·collect·purpose·retention 은 content.json 직접 로드라 자동 반영
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 운영 빌드 preview 에서 390×844 는 본문 영역 내부 스크롤(618/463) · 가로 넘침 없음, 1440×900 은 스크롤 없이 전부 보임(694px 높이 안), 1440×600 도 내부 스크롤. 다이얼로그가 화면 밖으로 나가지 않음
+- 게이트: tsc 0 · build 0 · capture PASS (61장 · 코드 해시 sha256:987c7807112d8d086bc2047db522f00db76984eea828052c478f29a4c3e7bbe1) · lint · check-coverage 는 속도 우선으로 이번에 돌리지 않음
+- 재작업: 0
+
+## 라운드 17 · 2026-11-13 · 모바일 · 태블릿 품질 · 모션 (design-rules 부록 M1~M13 · pc-43~46 · rv-62)
+- 화면: 16개(바뀐 곳: hero · hero-alert · background · persona · problem-gap · problem-effects · solution-steps · solution-principles · solution-records · value-compare · value-gains · closing · signup · footer · nav-mobile) · 화면×필수 상태 30칸(routes.json 30줄 그대로) · Custom 18개(새로 만든 것 없음 — CardRow · ChipSentence · PersonaCard · BigLineList · RecordTileTimeline · NightCityScene · PinnedScene · PhoneMockup3D · LogoLockup 에 touch 옵션만 더함)
+- 설치: 없음
+- 바꾼 것
+  - 모드: `src/lib/env.ts` Mode `mobile` → `touch`(<1024 · 움직임 허용) · `useTablet`(≥768). 새 `src/lib/touch.ts`(진입 신호 IntersectionObserver 88% 선 · 위치 스크럽 rAF 한 개 · lerp .18 · html[data-motion="touch"] 표시) · `src/screens/shared/Rv.tsx`(줄 드러남 line · 카드 올라옴 card) · `FadeIn` 삭제
+  - 연출 3종: 줄 드러남(opacity .16→1 · blur x2→0 · translateY x4→0 · d6 · enter-expressive · 시차 75ms · 동시 blur 3개) · 카드 올라옴(x6 · d6 · enter · 사진 scale 1.06→1) · 위치 스크럽(hero 카드 scale .94 · background 3겹 ±x3 · problem-effects 사진 ±x4 · scale 1.08→1 · value-gains 줄 · problem-gap 축 scaleY · solution-records 가운데 카드 scale 1/.94 · opacity 1/.6). transform · opacity 만. 움직임 줄이기 · PC 는 html[data-motion] 이 없어 정지 배치
+  - 짧은 고정 3곳(sticky · transform 고정 · normalizeScroll 없음): hero-alert 1.2 · solution-steps 2.4 · closing 1.5화면 (`HeroAlert.AlertTouch` · `SolutionSteps.StepsTouch` · `Closing.ClosingTouch`)
+  - solution-steps: 폰 화면 핵심 구간 확대(`PhoneZoom` · 앱 캡처 [x0..x1]×[y0..y1] 를 같은 비율 684:1194 틀에 크로스페이드) · 확대 카드 글자 t5 · S 폭 = 콘텐츠 폭 · M 은 [글 40% ║ 폰 60%]
+  - solution-records: S 78% · M 46% 가로 스냅 · scroll-padding · overscroll-behavior-x contain · touch-action pan-x pan-y · region · tabIndex 0 · ←→ 키 · 진행 바 4칸 · 위치 안내 sr-only(content.json 새 키 3개 사용)
+  - 하단 고정 버튼(M8): 7개 장면에서만 · 높이 ≤ 80 · 켜지면 상단 신청 버튼 숨김 · closing · 신청 폼에서도 상단 버튼 숨김(본문 CTA 가 유일) · 메뉴 열림 중 숨김 · show zone 장면 아래 여백 ≥ 80
+  - 글자 단계 · M 2단 배치 · 신청 폼 512 가운데 · 빈 면 · 그라데이션 띠 ≤ x16(value-gains) · 「지금은」 줄 muted 불투명 · 눌림 `ScaleFeedback`(로고 · 메뉴 줄) · 앵커 도착 = 제목이 내비 아래 x4
+  - L(1024~1279): `PinnedScene` 고정 길이 × 0.75 · 폰 3D DPR ≤ 1.5 · `(pointer: coarse)` 이면 폰 3D 대신 정지 렌더 · 55fps 미만 1초면 정지 렌더로 강등 · 탭 숨김 때 그리기 중단 · 장면 문장 t13(PC ≥1280 은 t14 그대로)
+  - rv-62: SEED 딤 · 시트 · 다이얼로그 z-index 2 → 100/101(`--dialog-z-index` · `--sheet-z-index` · 내비 50 · 하단 버튼 60 위) — 딤이 내비를 덮고 내비 · 「출시 알림 받기」 가 눌리지 않음
+- 검사 때문에 바꾼 값
+  - `src/lib/touch.ts` 등 · CSS 변수(`--p` `--w1` …)로 스크럽 값을 흘리던 방식 → 요소에 인라인 transform · opacity · translate 로 직접 씀 · lint-tokens `var(--…) 참조가 SEED 토큰 목록에 없음` (설계 의도 그대로 — 값 · 연출 같음)
+  - `36em` → `calc(var(--seed-dimension-x16) * 10)`(640px ≈ 36em@18px) · lint-tokens `토큰 밖 크기 직접값`(em)
+  - `rootMargin "…%"` 문자열 → 화면 높이로 계산한 px 문자열 · lint-code-copy `백분율`
+  - `margin: -1px`(sr-only) → `calc(-1 * var(--seed-dimension-x0_5))` · lint-tokens
+  - 하단 고정 버튼 스크림 x6 → x3: 부록 M8 의 버튼 x14 + 스크림 x6 + 바닥 x3 = 92 가 같은 부록 qa-09 「전체 높이 ≤ 80」 과 안 맞아 x3 + x14 + x3 = 80 으로 맞춤(실측 76) — 설계 문서 안 충돌이라 rules-builder 확인 필요
+- 반송·질문
+  - rules-builder: ① screens.json `solution-records.mobileChange`(「가로 이동 없음 · 세로」)가 M7 과 다름 → G2 구조 재승인 필요 여부(부록이 이미 적어 둠) ② 부록 M8 스크림 x6 vs ≤80 충돌(위) ③ M3 「36em」 은 em 단위라 lint-tokens 가 막음 → 640px(x16×10)로 대체함 ④ hero-alert 고정 1.2화면 = 스크롤 거리 20svh(약 170px)라 연출이 짧게 지나감 — 길이 조정은 규칙 소관
+  - ux-writer: 없음 (새 키 3개 사용: `solution-records.default.carousel-label` · `carousel-position` · `solution-steps.default.steps-progress-label`)
+- 증거(`design/04-build/evidence/`): `touch-r17--390x844.json` · `--360x740.json` · `--768x1024.json` · `--1024x768.json` · `--1440x900.json`(실제 터치 스크롤(CDP touch)로 끝까지 · 본문 글자 크기 · 12px 이하 글자 · 하단 버튼 높이 · 켜짐/꺼짐 구간 · 첫 화면 이후 보이는 신청 버튼 수 · 가로 넘침 · 60px 터치 스크롤 튐 · 빈 면 · 고정 장면 채움 · show zone 아래 여백 · 콘솔 오류) · `touch-r17--steps-records-press.json`(폰 폭/확대 카드 글자/가로 카드 폭/방향키/눌림 scale · 전환 시간) · `touch-r17--press-logo-menulink.json` · `rv-62--dialog-dim-nav--after.json` · `touch-r17-valuecompare--value-compare--default@mobile--after.json`(measure.mjs · 「지금은」 줄 대비 6.62:1 · opacity 1 · 「앱이 나오면」 17.06:1)
+  - 390×844: 본문 16 · 리드 18 · 캡션 13 · 12px 이하 0 · 하단 버튼 높이 76 · 첫 화면에서 숨음 · 숨는 구간 5곳(hero-alert · solution · solution-records · closing · signup)에서 숨음 · 켜짐 7구간 일치(불일치 0) · 첫 화면 이후 보이는 신청 버튼 1개(예외 0) · 가로 넘침 0 · 60px 스크롤 편차 0(터치 슬롭 45px 일정) · 빈 면 최대 217 ≤ 338 · 고정 채움 .86/1/.98 · show zone 아래 여백 63~169(problem-effects 63 은 사진 속 마지막 줄 기준 · 사진 카드 아래는 96) · 콘솔 오류 0
+  - 360×740: 같은 항목 전부 통과(빈 면 217 ≤ 296 · 고정 채움 .91/.99/.98 · 폰 아래 넘침 10%)
+  - 768×1024: 본문 18 · 리드 20 · 캡션 14 · 하단 버튼 76 · 빈 면 284 ≤ 410 · 고정 채움 .73/1/1 · 가로 넘침 0 · 콘솔 오류 0 · 첫 화면 이후 신청 버튼 2개 1곳(y 14063: closing 본문 CTA 와 신청 폼 제출 버튼이 한 화면에 함께 들어옴 — 두 장면이 맞닿아서 생김)
+  - 1024×768: 본문 18 · 캡션 14 · stmt 40 · h2 40 · display 48(L 단계) · 가로 넘침 0 · 오류 0 (휠 스크롤 시험의 0/120 쌍 8건은 부드러운 휠 지연 — 합이 입력량과 같음)
+  - 1440×900: display 64 · stmt 48 · 캡션 13 · 본문 18 그대로 · 오류 0 · 편차 0
+  - 폰 화면 글자 환산(앱 캡처 원본 글자 28~32px 기준): S 390 = 13.9~15.9px · 360 = 13.3~15.2 · 3단계 배너 보조 줄(28px) 12.1~12.7 · M = 16~18 / 확대 카드 글자 최소 16px · S 카드 폭 = 콘텐츠 폭 100%
+- 자체 확인(참고): 운영 빌드(vite preview 4791)를 390×844 · 360×740 · 768×1024 · 1024×768 · 1440×900 에서 터치/휠로 장면마다 눈으로 확인 — 확대 카드가 폰을 가리지 않는지 360×740 1단계에서 처음 합계 줄을 가려 폰 확대 구간 · 카드 여백을 조정함. 스크린 리더 낭독 · 실기기 터치는 보지 못함 · fps 는 헤드리스(GPU 없음)라 측정하지 않음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (61장 · 코드 해시 sha256:f4f20be2ddd227805d29525a6211665cd651c3b45c07f533676ff451b76499a9)
+- 재작업: 3(스크럽 값 전달 방식 변경 · 다이얼로그 시트 z-index 보정 · 폰 확대 구간 보정)

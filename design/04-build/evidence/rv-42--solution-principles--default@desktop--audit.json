@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "rv-42",
+  "phase": "audit",
+  "screen": "solution-principles",
+  "state": "default",
+  "overlay": null,
+  "url": "/solution-principles?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:03f56e71786a0999e5a075cc708d6a377aa9ae267bfd0a501ace2afc78828632",
+  "measuredAt": "2026-11-06T01:36:34.365Z",
+  "screenshot": "design/04-build/evidence/rv-42--solution-principles--default@desktop--audit.png",
+  "elements": [
+    {
+      "selector": ".sp__vcc >> nth=1",
+      "index": 0,
+      "tag": "div.vcc.sp__vcc",
+      "text": "앱을 열어야 보여요 알림 도착 11:52 식당 앞 42m",
+      "disabled": false,
+      "rect": {
+        "x": 545.3,
+        "y": 440.7,
+        "width": 349.3,
+        "height": 91.3
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgba(0, 0, 0, 0.455)",
+      "textFrom": "span.vcc__from",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(239, 246, 255)",
+        "from": "li.sp__panel"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 551.3,
+            "y": 486.4
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 541.3,
+            "y": 486.4
+          },
+          "rgb": "rgb(233, 240, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 3.41,
+        "surfaceOnBackdrop": 1.09,
+        "pixelSurfaceOnBackdrop": 1.15
+      }
+    },
+    {
+      "selector": ".vcc-dots",
+      "index": 0,
+      "tag": "span.vcc-dots",
+      "text": "알림 도착 11:52 식당 앞 42m",
+      "disabled": false,
+      "rect": {
+        "x": 561.3,
+        "y": 490.3,
+        "width": 317.3,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(0, 0, 0)",
+      "textFrom": "span.vcc-seg",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.vcc.sp__vcc"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 567.3,
+            "y": 505.2
+          },
+          "rgb": "rgb(0, 0, 0)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 557.3,
+            "y": 505.2
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 21,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 21
+      }
+    },
+    {
+      "selector": ".vcc-seg >> nth=0",
+      "index": 0,
+      "tag": "span.vcc-seg",
+      "text": "알림 도착 11:52",
+      "disabled": false,
+      "rect": {
+        "x": 545.3,
+        "y": 490.3,
+        "width": 156.3,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(0, 0, 0)",
+      "textFrom": "span.vcc-seg",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.vcc.sp__vcc"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 551.3,
+            "y": 505.2
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 541.3,
+            "y": 505.2
+          },
+          "rgb": "rgb(233, 240, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 21,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.15
+      }
+    },
+    {
+      "selector": ".vcc-seg >> nth=1",
+      "index": 0,
+      "tag": "span.vcc-seg",
+      "text": "식당 앞 42m",
+      "disabled": false,
+      "rect": {
+        "x": 701.6,
+        "y": 490.3,
+        "width": 130.5,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(0, 0, 0)",
+      "textFrom": "span.vcc-seg",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.vcc.sp__vcc"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 707.6,
+            "y": 505.2
+          },
+          "rgb": "rgb(255, 183, 87)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 697.6,
+            "y": 505.2
+          },
+          "rgb": "rgb(0, 15, 87)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 21,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 10.09
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "tool": "measure",
+  "tag": "rv-07",
+  "phase": "after",
+  "screen": "footer",
+  "state": "default",
+  "overlay": null,
+  "url": "/footer?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:24f448da49ba1033703b53e569c673d724a04b6f487fe50c31e8887f3243a0e4",
+  "measuredAt": "2026-11-04T17:12:36.189Z",
+  "screenshot": "design/04-build/evidence/rv-07--footer--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": "[data-testid=footer-privacy-link]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "개인정보처리방침",
+      "disabled": false,
+      "rect": {
+        "x": 203.1,
+        "y": 107,
+        "width": 124.8,
+        "height": 44
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "footer#footer.footer"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 209.1,
+            "y": 129
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 199.1,
+            "y": 129
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ],
+  "compare": {
+    "against": "design/04-build/evidence/rv-07--footer--default@mobile--before.json",
+    "beforeCodeHash": "sha256:1c7b150f96fdd1aa9110c8b0671a714f523285b4950dd2ea47478fa206339ebd",
+    "changes": [
+      {
+        "element": "[data-testid=footer-privacy-link][0]",
+        "field": "rect.height",
+        "before": 36,
+        "after": 44
+      }
+    ]
+  }
+}
