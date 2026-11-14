@@ -8,6 +8,7 @@ import { useScrub } from "../../lib/touch";
 import { t } from "../../lib/content";
 import { easeInOut, easeOut, lerp, seg } from "../../lib/motion";
 import { SafeImg } from "../shared/SafeImg";
+import { splitDot } from "../shared/splitDot";
 
 const k = (key: string) => t(`screens.hero-alert.default.${key}`);
 const missing = () => t("screens.hero-alert.image-missing.photo-missing");
@@ -53,8 +54,8 @@ function AlertPlate({ wide, wake, pop, rolled, both, zoom = 1, vars }: PlateProp
             <span>{k("notify-app-name")}</span>
             <span className="ha-notif__time">{k("notify-time")}</span>
           </div>
-          <p className="ha-notif__place">{k("notify-place")}</p>
-          <p className="ha-notif__body">{k("notify-body")}</p>
+          <p className="ha-notif__place">{splitDot(k("notify-place"))}</p>
+          <p className="ha-notif__body">{splitDot(k("notify-body"))}</p>
         </div>
         <ValueCounterCard tone="white" from={k("visit-count-before")} to={k("visit-count-after")} rolled={rolled} both={both} className="ha-count" />
       </div>
@@ -62,7 +63,7 @@ function AlertPlate({ wide, wake, pop, rolled, both, zoom = 1, vars }: PlateProp
   );
 }
 
-/** 2 번째 장면 — 식당 앞 실사 속 폰에 알림이 도착하고 방문 횟수가 3번째로 굴러간다. PC 는 카메라가 폰으로 다가가고, S · M(touch)은 1.2화면 sticky 고정 + 위치 스크럽, 움직임 줄이기는 전 · 후 두 칸 */
+/** 2 번째 장면 — 식당 앞 실사 속 폰에 알림이 도착하고 방문 횟수가 3번째로 굴러간다. PC 는 카메라가 폰으로 다가가고, S · M(touch)은 1.9화면 sticky 고정 + 위치 스크럽, 움직임 줄이기는 전 · 후 두 칸 */
 export function HeroAlert() {
   const mode = useMode();
   const wide = useWide();
@@ -109,14 +110,14 @@ function AlertStage({ p }: { p: number }) {
   );
 }
 
-/** S · M: sticky 100svh 무대 · 전체 1.2화면. p 0~.3 사진 확대 · .25~.55 알림 카드 내려옴(+ 횟수 롤링 1회) · .55~1 문장 줄 드러남 (M4 hero-alert) */
+/** S · M: sticky 100svh 무대 · 전체 1.9화면(고정 거리 .9화면). p 0~.06 정지 · .06~.30 사진 scale · .30~.52 알림 카드 내려옴 · .52 횟수 롤링 1회 · .58~.92 문장 줄 드러남 · .92~1 정지 (M4 hero-alert) */
 function AlertTouch() {
   const tablet = useTablet();
   const [rolled, setRolled] = useState(false);
   const ref = useScrub<HTMLElement>("pin", (p, el) => {
-    const z = easeOut(seg(p, 0, 0.3));
-    const wake = easeOut(seg(p, 0.15, 0.3));
-    const pop = easeOut(seg(p, 0.25, 0.55));
+    const z = easeOut(seg(p, 0.06, 0.3));
+    const wake = easeOut(seg(p, 0.28, 0.4));
+    const pop = easeOut(seg(p, 0.3, 0.52));
     const q = (s: string) => el.querySelector<HTMLElement>(s);
     const plate = q(".ha-plate");
     if (plate) plate.style.scale = String(1 + 0.06 * z);
@@ -128,16 +129,16 @@ function AlertTouch() {
       card.style.translate = `0 calc(var(--seed-dimension-x8) * ${(-(1 - pop)).toFixed(3)})`;
       card.style.scale = String(1 / (1 + 0.06 * z));
     }
-    // 문장: .55~.75 제목 · .7~.9 설명 줄 드러남(opacity .16 → 1 · translateY x4 → 0)
+    // 문장: .58~.76 제목 · .74~.92 설명 줄 드러남(opacity .16 → 1 · translateY x4 → 0) · .92~1 정지
     [".tha__t1", ".tha__t2"].forEach((s, i) => {
       const e = q(s);
-      const v = easeOut(i === 0 ? seg(p, 0.55, 0.75) : seg(p, 0.7, 0.9));
+      const v = easeOut(i === 0 ? seg(p, 0.58, 0.76) : seg(p, 0.74, 0.92));
       if (e) {
         e.style.opacity = (0.16 + 0.84 * v).toFixed(3);
         e.style.translate = `0 calc(var(--seed-dimension-x4) * ${(1 - v).toFixed(3)})`;
       }
     });
-    setRolled(p > 0.45);
+    setRolled(p > 0.52);
   });
   return (
     <section id="hero-alert" ref={ref} className="tha" data-tone="dark" data-seed-color-mode="dark-only">

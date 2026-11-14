@@ -96,9 +96,12 @@ function useScrollSpy(): Spy {
         if (el && el.getBoundingClientRect().top <= vh * 0.8) zone = id;
       }
       const ctaVisible = Array.from(document.querySelectorAll("[data-cta]")).some((el) => inView(el) && shown(el));
-      const signup = document.getElementById("signup");
-      const signupVisible = signup ? signup.getBoundingClientRect().top < vh * 0.85 : false;
-      const next: Spy = { zone, past: window.scrollY >= vh, active, scrolled: window.scrollY > vh * 0.7, tone, ctaVisible, signupVisible };
+      // 신청 폼 제출 버튼이 화면에 들어왔는가 — 들어오면 closing 본문 CTA 는 물러난다(S · M · 한 화면 주 버튼 1개 · rv-67)
+      const submit = document.querySelector('[data-testid="signup-submit"]');
+      const signupVisible = submit ? inView(submit) : false;
+      if (window.innerWidth < 1024 && signupVisible) document.documentElement.dataset.signupBtn = "1";
+      else delete document.documentElement.dataset.signupBtn;
+      const next: Spy = { zone, past: window.scrollY >= vh, active, scrolled: window.innerWidth < 1024 ? window.scrollY > 0 : window.scrollY > vh * 0.7, tone, ctaVisible, signupVisible };
       setSpy((s) => (s.zone === next.zone && s.past === next.past && s.active === next.active && s.scrolled === next.scrolled && s.tone === next.tone && s.ctaVisible === next.ctaVisible && s.signupVisible === next.signupVisible ? s : next));
     };
     const on = () => {
@@ -112,6 +115,7 @@ function useScrollSpy(): Spy {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
       window.clearInterval(id);
+      delete document.documentElement.dataset.signupBtn;
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

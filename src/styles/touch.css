@@ -253,20 +253,24 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
     display: grid;
     grid-template-columns: minmax(0, calc(var(--seed-dimension-x16) * 10)) auto;
     column-gap: var(--seed-dimension-x8);
-    align-items: end;
+    /* rv-68: 부제 블록과 CTA 블록의 윗변을 같은 선에서 시작한다 */
+    align-items: start;
   }
 
   .hero__s-copy .lead {
     grid-row: 1 / span 2;
+    grid-column: 1;
   }
 
   .hero__s-copy .hero__s-cta {
     grid-column: 2;
+    grid-row: 1;
     justify-self: end;
   }
 
   .hero__s-copy .cap {
     grid-column: 2;
+    grid-row: 2;
     justify-self: end;
   }
 }
@@ -279,11 +283,11 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
   width: 100%;
 }
 
-/* ── hero-alert: 고정 1.2화면 (touch) ── */
+/* ── hero-alert: 고정 1.9화면 (touch · rv-64) ── */
 .tha {
   position: relative;
-  height: calc(1.2 * 100vh);
-  height: calc(1.2 * 100svh);
+  height: calc(1.9 * 100vh);
+  height: calc(1.9 * 100svh);
   background: var(--seed-color-bg-layer-default);
   color: var(--seed-color-fg-neutral);
 }
@@ -626,9 +630,10 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
   position: relative;
   overflow: hidden;
   border-radius: var(--seed-radius-r5);
-  background: var(--seed-color-palette-static-white);
+  background: var(--seed-color-palette-static-black);
 }
 
+/* rv-71: 3단계 = 앱 화면 전체 폭(배너 · 아이콘 열 잘림 없음) · 폰 화면을 끝까지 채운다 */
 .pz__shot {
   position: absolute;
   inset: 0;
@@ -1082,5 +1087,54 @@ html[data-motion="touch"] .signup-form [role="alert"] {
 
   [class].footer__copy {
     grid-column: 1 / -1;
+  }
+}
+
+/* rv-67: 신청 폼 제출 버튼이 화면에 들어오면 closing 본문 CTA 는 물러난다 — 한 화면 주 버튼 1개 (S · M) */
+html[data-signup-btn] .tcl__cta {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--seed-duration-d6) var(--seed-timing-function-exit),
+    visibility var(--seed-duration-d6);
+}
+
+/* rv-65: M(768~1023)의 캡션 · 배지 · 폼 안내 · closing 메모 · 확대 카드 둘째 줄 = t4(14) 이상 (S 는 t3 그대로 · PC 는 건드리지 않는다) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  [class].seed-badge__root,
+  [class].seed-badge__root > span,
+  .pop__s,
+  .pop--list li span:last-child,
+  .vcc-menu__meta,
+  .nc__memo,
+  .nc--tall .nc__memo,
+  [class].signup-form__hint,
+  [class].signup-form__detail {
+    font-size: var(--seed-font-size-t4-static);
+  }
+
+  .tst .pop__s,
+  .tst .pop--list li span:last-child {
+    font-size: var(--seed-font-size-t5-static);
+  }
+}
+
+/* rv-69: M 조각 카드 3열 격자 — 둘째 줄 2장을 열 사이 기준 가운데로 모은다(6칸 격자에서 2칸씩) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bg__frags {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .bg__frag {
+    grid-column: span 2;
+  }
+
+  .bg__frag:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .bg__frag:nth-child(5) {
+    grid-column: 4 / span 2;
   }
 }

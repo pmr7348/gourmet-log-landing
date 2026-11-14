@@ -125,8 +125,8 @@ function StepsStatic() {
  */
 const ZOOM = [
   { x0: 24, x1: 708, y0: 335 },
-  { x0: 20, x1: 704, y0: 560 },
-  { x0: 14, x1: 766, y0: 0 },
+  { x0: 0, x1: 780, y0: 320 },
+  { x0: 0, x1: 780, y0: 0 },
 ] as const;
 const ZOOM_ASPECT = 684 / 1194;
 

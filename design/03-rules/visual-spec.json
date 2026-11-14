@@ -426,7 +426,7 @@
           "source": "prd"
         },
         "touch-motion": {
-          "value": "touch: sticky 1.2화면(100svh) · p0~.3 사진 scale 1→1.06 · .25~.55 알림 카드 translateY -x8→0 + opacity(--seed-dimension-x8) · 횟수 롤링 ≤600ms 1회 · .55~1 문장 reveal: 윗변 88% 선 · opacity .16→1 · blur --seed-dimension-x2→0 · translateY --seed-dimension-x4→0 · --seed-duration-d6 · --seed-timing-function-enter-expressive · 시차 calc(--seed-duration-d3*0.5)",
+          "value": "touch: sticky 1.9화면(100svh · 고정 스크롤 0.9화면) · p .06~.30 사진 scale 1→1.06 · .30~.52 알림 카드 translateY -x8→0 + opacity(--seed-dimension-x8) · 횟수 롤링 ≤600ms 1회(p .52) · .58~.92 문장 reveal: 윗변 88% 선 · opacity .16→1 · blur --seed-dimension-x2→0 · translateY --seed-dimension-x4→0 · --seed-duration-d6 · --seed-timing-function-enter-expressive · 시차 calc(--seed-duration-d3*0.5)",
           "source": "llm-inferred"
         },
         "touch-type-steps": {

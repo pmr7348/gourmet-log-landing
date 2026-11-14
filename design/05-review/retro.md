@@ -170,6 +170,13 @@
 | structure-builder | /structure (모바일·태블릿 연출 pc-43~46) | 2026-11-13T23:01:47+09:00 | 2026-11-13T23:03:29+09:00 | - | check-contract PASS 9/9 |
 | rules-builder | /rules (모바일·태블릿 부록 검토·보완 — 글자 수치 · 눌림 SEED · M13) | 2026-11-13T23:01:47+09:00 | 2026-11-13T23:04:04+09:00 | - | 코디네이터 재확인 check-rules · lint-copy (아래 보고) |
 | prototype-builder | /build (라운드 17 — 모바일·태블릿 배치·터치 모션 · rv-62) | 2026-11-13T23:04:57+09:00 | 2026-11-13T23:54:33+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage PASS (코디네이터 재확인) · capture PASS 61 |
+| ux-auditor | /audit final (라운드 13 — 모바일·태블릿 · qa-09·10) | 2026-11-13T23:54:42+09:00 | 2026-11-14T00:18:17+09:00 | - | check-audit-output PASS · check-review FAIL (Major rv-63 · 위계 3) |
+| rules-builder | /rules (라운드 13 수정 — rv-64 · rv-70 · 명확화) | 2026-11-14T00:18:48+09:00 | 2026-11-14T00:19:45+09:00 | - | check-rules --draft PASS (structure 반송 1건) |
+| structure-builder | /structure (반송 rv-64 — hero-alert 1.9화면 · pc-47) | 2026-11-14T00:19:45+09:00 | 2026-11-14T00:20:13+09:00 | - | check-contract PASS |
+| prototype-builder | /build (라운드 13 fix — rv-63~69) | 2026-11-14T00:23:39+09:00 | 2026-11-14T00:41:56+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage PASS · capture PASS 61 |
+| ux-auditor | /audit final (라운드 14 — 좁힌 재검수) | 2026-11-14T00:41:56+09:00 | 2026-11-14T00:51:52+09:00 | - | check-audit-output PASS · check-review FAIL (Major rv-71 — rv-66 수정 부작용) |
+| prototype-builder | /build 수정 라운드 15 (rv-71 · rv-61) | 2026-11-14T07:26:25+09:00 | 2026-11-14T07:40:49+09:00 | - | capture PASS 61장 · tsc/build/lint PASS |
+| ux-auditor | /audit final (라운드 15 — 좁힌 재검수) | 2026-11-14T07:40:53+09:00 | 2026-11-14T07:44:26+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-72 남음) |
 
 ## 하네스 개선 후보
 - capture-refs 에 스크롤 구간별 연속 캡처 모드가 없다. 스크롤 연출 사이트(premotio 등)는 전체 페이지 한 장으로는 히어로 아래가 비어 찍힌다. 이번에는 일회용 스크립트(휠 스크롤 · 스크롤 요소 자동 탐지(Lenis `main` 등) · 쿠키 동의 글자 클릭)로 찍어 inbox 에 직접 캡처로 넣었다.

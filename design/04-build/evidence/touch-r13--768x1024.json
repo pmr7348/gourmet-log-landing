@@ -1,0 +1,357 @@
+{
+ "viewport": "768x1024",
+ "errors": [],
+ "rv63": [
+  {
+   "scrolled": false,
+   "navBg": "rgba(0, 0, 0, 0)",
+   "backdrop": "none",
+   "navBottom": 64,
+   "titleTop": 521,
+   "titleBottom": 624,
+   "ctaTop": 660,
+   "ctaBottom": 712,
+   "ctaCenterHitIsNav": false,
+   "p": 0,
+   "scrollY": 0
+  },
+  {
+   "scrolled": true,
+   "navBg": "color(srgb 1 1 1 / 0.88)",
+   "backdrop": "blur(16px) saturate(1.4)",
+   "navBottom": 64,
+   "titleTop": 275,
+   "titleBottom": 375,
+   "ctaTop": 414,
+   "ctaBottom": 466,
+   "ctaCenterHitIsNav": false,
+   "p": 0.25,
+   "scrollY": 246
+  },
+  {
+   "scrolled": true,
+   "navBg": "color(srgb 1 1 1 / 0.88)",
+   "backdrop": "blur(16px) saturate(1.4)",
+   "navBottom": 64,
+   "titleTop": 60,
+   "titleBottom": 156,
+   "ctaTop": 199,
+   "ctaBottom": 251,
+   "ctaCenterHitIsNav": false,
+   "p": 0.5,
+   "scrollY": 461
+  },
+  {
+   "scrolled": true,
+   "navBg": "color(srgb 1 1 1 / 0.88)",
+   "backdrop": "blur(16px) saturate(1.4)",
+   "navBottom": 64,
+   "titleTop": -156,
+   "titleBottom": -60,
+   "ctaTop": -17,
+   "ctaBottom": 35,
+   "ctaCenterHitIsNav": true,
+   "p": 0.75,
+   "scrollY": 677
+  }
+ ],
+ "rv63first": {
+  "y": 25,
+  "scrolled": true,
+  "navBg": "color(srgb 1 1 1 / 0.88)"
+ },
+ "rv64": {
+  "sectionHeightScreens": 1.9,
+  "travelPx": 922,
+  "frames": [
+   {
+    "y": 893,
+    "plateScale": "1",
+    "popOpacity": 0,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0,
+    "pActual": 0.033
+   },
+   {
+    "y": 893,
+    "plateScale": "1",
+    "popOpacity": 0,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.06,
+    "pActual": 0.033
+   },
+   {
+    "y": 1058,
+    "plateScale": "1.05705",
+    "popOpacity": 0,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.18,
+    "pActual": 0.212
+   },
+   {
+    "y": 1169,
+    "plateScale": "1.06",
+    "popOpacity": 0.381,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.3,
+    "pActual": 0.332
+   },
+   {
+    "y": 1270,
+    "plateScale": "1.06",
+    "popOpacity": 0.956,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.41,
+    "pActual": 0.442
+   },
+   {
+    "y": 1372,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.52,
+    "pActual": 0.553
+   },
+   {
+    "y": 1372,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 0.16,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.58,
+    "pActual": 0.553
+   },
+   {
+    "y": 1510,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 0.973,
+    "t2": 0.16,
+    "count": "2번째3번째",
+    "pTarget": 0.67,
+    "pActual": 0.702
+   },
+   {
+    "y": 1593,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 1,
+    "t2": 0.702,
+    "count": "2번째3번째",
+    "pTarget": 0.76,
+    "pActual": 0.793
+   },
+   {
+    "y": 1667,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 1,
+    "t2": 0.985,
+    "count": "2번째3번째",
+    "pTarget": 0.84,
+    "pActual": 0.873
+   },
+   {
+    "y": 1740,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 1,
+    "t2": 1,
+    "count": "2번째3번째",
+    "pTarget": 0.92,
+    "pActual": 0.952
+   },
+   {
+    "y": 1814,
+    "plateScale": "1.06",
+    "popOpacity": 1,
+    "t1": 1,
+    "t2": 1,
+    "count": "2번째3번째",
+    "pTarget": 1,
+    "pActual": 1.032
+   }
+  ],
+  "oneSwipeP": 0.667
+ },
+ "rv66": {
+  "scale": 0.646,
+  "bannerSecondLinePx": 18.1,
+  "frame": [
+   391,
+   683
+  ],
+  "bannerShareOfFrame": 0.183,
+  "iconsVisibleShareOfFrame": 0.194,
+  "step3Opacity": 1,
+  "popText": "꿈결국수지난 방문 8월 20일들기름막국수 1감자전 1 외 2개"
+ },
+ "rv67": {
+  "samples": [
+   {
+    "y": 14276,
+    "primary": [
+     "closing-signup"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 14396,
+    "primary": [
+     "closing-signup"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 14516,
+    "primary": [
+     "closing-signup"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 14636,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 14756,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 14876,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 14996,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 15076,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 15076,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 15076,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 15076,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 15076,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   },
+   {
+    "y": 15076,
+    "primary": [
+     "signup-submit"
+    ],
+    "navSecondaryVisible": false
+   }
+  ],
+  "maxPrimary": 1,
+  "over1": [],
+  "zero": []
+ },
+ "rv65": {
+  "under14": {},
+  "minReading": 14
+ },
+ "rv68": {
+  "lead": {
+   "top": 660,
+   "bottom": 692,
+   "left": 32,
+   "right": 437
+  },
+  "cta": {
+   "top": 660,
+   "bottom": 712,
+   "left": 594,
+   "right": 736
+  },
+  "cap": {
+   "top": 728,
+   "bottom": 749,
+   "left": 469,
+   "right": 736
+  }
+ },
+ "rv69": [
+  {
+   "i": "0",
+   "left": 26,
+   "right": 262,
+   "top": 3143
+  },
+  {
+   "i": "1",
+   "left": 268,
+   "right": 501,
+   "top": 3140
+  },
+  {
+   "i": "2",
+   "left": 508,
+   "right": 739,
+   "top": 3137
+  },
+  {
+   "i": "3",
+   "left": 146,
+   "right": 383,
+   "top": 3444
+  },
+  {
+   "i": "4",
+   "left": 387,
+   "right": 621,
+   "top": 3441
+  }
+ ],
+ "hscroll": 0
+}

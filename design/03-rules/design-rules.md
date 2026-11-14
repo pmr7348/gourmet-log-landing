@@ -305,7 +305,7 @@ seedVersion: 2.6.1
 | 장면 | S 모바일 (390) | M 태블릿 세로 (768) | L 가로 (1024×768) |
 |---|---|---|---|
 | hero | [라벨][둥근 사진 카드(제목은 아랫단 겹침)][부제][CTA 큰 버튼][보조 줄] | [라벨][사진 카드 폭 가득 · 4:3 · 제목 t13 겹침][부제 36em ║ CTA 같은 줄 오른쪽] | PC 확장 연출(고정 1.4화면) |
-| hero-alert | ▽ 1.2화면: [사진 · 알림 카드 내려옴][횟수 롤링][문장] | ▽ 1.2화면: [사진 폭 가득 · 알림 카드][문장 36em 가운데] | PC(고정 3화면) |
+| hero-alert | ▽ 1.9화면: [사진 · 알림 카드 내려옴][횟수 롤링][문장] | ▽ 1.9화면: [사진 폭 가득 · 알림 카드][문장 36em 가운데] | PC(고정 3화면) |
 | background | [제목][칩 줄바꿈 한 단][조각 카드 2열 격자 5장][문장] | [제목 ║ 칩 세로 목록][조각 카드 3열 격자][문장 36em] | PC(고정 2.2화면) |
 | persona | [페르소나 ①(사진 · 글)][②] 세로 | **[① ║ ②] 2단**(사진 위 · 글 아래, 열 폭 = (콘텐츠 − x6)/2) | PC(고정 2.2화면) |
 | problem-gap | [문장][세로 시간 축 + 카드 4·3·2장 + 빈 알림 자리][결론] | [문장][세로 축 왼쪽 라벨 폭 `x16×2` ║ 카드 판 오른쪽 · 카드 ×2.4][결론] | PC(기록 카드 타일 3D · 고정 2.6화면 · DPR ≤ 1.5) |
@@ -319,7 +319,7 @@ seedVersion: 2.6.1
 | signup | 폼 폭 100% | **폼 폭 `calc(var(--seed-dimension-x16) * 8)`(512) 가운데 고정** · 제목 가운데 | 같은 512 가운데 |
 | footer | 한 단 | 2단(로고 ║ 링크) | PC |
 - 카드 · 사진의 가로 점유: 한 줄에 하나만 놓이는 카드 · 사진은 콘텐츠 폭의 **≥ 85%**, 반쪽만 쓰면 옆 칸을 반드시 채운다(2단). qa-09: 카드가 폭 절반만 차지하고 옆이 빈 면 0.
-- **고정 장면 길이(S · M · L)** — PC 의 `lengthScreens`(36화면 합)를 그대로 두지 않는다: S · M 고정은 hero-alert 1.2 · solution-steps 2.4 · closing 1.5 세 곳뿐(합 5.1화면), 한 고정 ≤ **2.5화면**(100svh 기준). L 은 PC 연출을 같은 장면에 쓰되 `lengthScreens × 0.75`(1024×768 에서 스크롤이 막힌 느낌 줄임). problem-gap · persona · background · value 장면은 S · M 에서 고정하지 않는다(진입 신호 + 짧은 스크럽).
+- **고정 장면 길이(S · M · L)** — PC 의 `lengthScreens`(36화면 합)를 그대로 두지 않는다: S · M 고정은 hero-alert **1.9** · solution-steps 2.4 · closing 1.5 세 곳뿐(합 5.8화면), 한 고정 ≤ **2.5화면**(100svh 기준). L 은 PC 연출을 같은 장면에 쓰되 `lengthScreens × 0.75`(1024×768 에서 스크롤이 막힌 느낌 줄임). problem-gap · persona · background · value 장면은 S · M 에서 고정하지 않는다(진입 신호 + 짧은 스크럽).
 
 ### M4. 모바일 · 태블릿 연출 세트 (`touch` 모드 · 숫자는 visual-spec 의 `touch-motion` 노트와 같다)
 **공통 연출 3종**(한 페이지에서 이 3종만 쓴다):
@@ -332,7 +332,7 @@ seedVersion: 2.6.1
 | 장면 | S · M 연출 | 진행값 구간 · 값 |
 |---|---|---|
 | hero | 진입: 라벨 → 제목 → 부제 → CTA 가 줄 드러남 순서로(첫 화면 로드 시) · 스크롤: 사진 카드 **scale 1 → 0.94 · translateY 0 → `--seed-dimension-x6`** 로 위로 빠지며 줄어듦(스크럽) · 사진 안 translateY 0 → `--seed-dimension-x4`(시차) | 스크럽 p = 카드 윗변이 화면 위쪽 0% → −60% |
-| hero-alert | ▽ 1.2화면. p 0~.3 사진 scale 1 → 1.06(스크럽) · .25~.55 알림 카드 translateY `-x8` → 0 + opacity 0 → 1 · 횟수 「2번째 → 3번째」 시간 기반 롤링(≤ 600ms · 알림 카드가 뜰 때 1회) · .55~1 문장 줄 드러남 | 위 값. 고정 앞 · 뒤 정지 8% |
+| hero-alert | ▽ **1.9화면**(고정 스크롤 거리 = 0.9 × 100svh, 844 에서 ≈760px · rv-64: 1.2 는 0.2화면 ≈169px 라 세 단계가 한 번 밀면 지나갔다). 무대 p 0~.06 정지 · **.06~.30 사진 scale 1 → 1.06(스크럽)** · **.30~.52 알림 카드 translateY `-x8` → 0 + opacity 0 → 1** · 횟수 「2번째 → 3번째」 시간 기반 롤링(≤ 600ms · p .52 를 지날 때 1회 · 카드가 다 내려온 뒤 읽히게) · **.58~.92 문장 줄 드러남** · .92~1 정지 | 단계 하나가 ≥ 22% p(≥ 170px)를 차지해 한 번 밀어도 한 단계 안에 머문다. 되돌리면 스크럽 값은 되돌아가고 롤링 · 줄 드러남은 유지 |
 | background | 진입: 제목 줄 드러남 → 칩 5개 시차 올라옴 → 조각 카드 5장 시차 올라옴(카드 고유 기울기 유지 · translateY `x6` → 0) · 스크럽: 조각 카드 3겹 깊이로 translateY ±`--seed-dimension-x3`(앞겹 크게) | 스크럽 p = 장면이 화면을 지나는 0 → 1 |
 | persona | 진입: 사진 카드 올라옴(사진 scale 1.06 → 1) → 라벨 · 인용 · 장면 줄 드러남 · M 은 두 열 동시 시작(시차 d3×0.5) | — |
 | problem-gap | **고정 없음**. 시간 구간(1일 → 1주 → 1개월 → 6개월)마다: 구간 라벨 줄 드러남 → 카드가 **쌓임**(카드 한 장씩 translateY `x8` → 0 · rotate ±2° → 본래 기울기 · opacity · 시차 d3×0.5 · 위 카드가 아래 카드 위로 얹힘) · 시간 축 선은 **scaleY 0 → 1 스크럽**(transform-origin 위 · 1개월에서 멈추고 이후 점선) · 「기록이 멈춰요」 줄 드러남 → 6개월 빈 알림 자리 올라옴 → 결론 줄 드러남 | 스크럽(선) p = 축 윗변 화면 80% → 아랫변 화면 40% · 카드는 구간 윗변이 88% 선을 지날 때 |
@@ -363,7 +363,7 @@ seedVersion: 2.6.1
 ### M8. 하단 고정 신청 버튼 (S · M — 6 절 모바일 문장을 대체)
 - **나타남**: 첫 화면(hero CTA)을 지난 뒤 — hero CTA 윗변이 화면 위로 나가고 **스크롤 위치 ≥ 1.0 × 100svh** 가 되면 · **보이는 구간(show zone)만**: background · persona · problem-gap · problem-effects · solution-principles · value-compare · value-gains. **숨는 구간**: hero · hero-alert · solution-steps · solution-records · closing(CTA 가 본문에 있음) · signup · footer. 구간 판단은 각 장면 `section` 의 IntersectionObserver(윗변이 화면 하단 80% 선 안에 들어오면 그 장면 구간). 메뉴(Dialog)가 열려 있는 동안도 숨김.
 - **전환**: 나타남 = translateY `--seed-dimension-x6` → 0 + opacity 0 → 1 · `--seed-duration-d6` · `--seed-timing-function-enter-expressive` / 숨김 = translateY 0 → `x6` + opacity → 0 · `--seed-duration-d6` · `--seed-timing-function-exit`(끝난 뒤 `pointer-events: none` · `tabIndex -1` · `aria-hidden`). 구간이 빠르게 바뀌어도 마지막 상태로 이어진다(끊기지 않음).
-- **모양**: `neutralSolid` large(높이 `--seed-dimension-x14`) · S 폭 = 콘텐츠 폭 · **M 폭 `calc(var(--seed-dimension-x16) * 6)`(384) 가운데** · 바닥 여백 `calc(var(--seed-dimension-x3) + env(safe-area-inset-bottom, 0px))` · 뒤 스크림(그라데이션)은 높이 `--seed-dimension-x6` 로 줄여 **내용을 덮지 않는다**(기존 52% 높이 그라데이션 폐기) · 그림자 `--seed-shadow-s3`.
+- **모양**: `neutralSolid` large(높이 `--seed-dimension-x14`) · S 폭 = 콘텐츠 폭 · **M 폭 `calc(var(--seed-dimension-x16) * 6)`(384) 가운데** · 바닥 여백 `calc(var(--seed-dimension-x3) + env(safe-area-inset-bottom, 0px))` · **전체 높이 = 버튼 x14 + 스크림 x3 + 바닥 x3 = 80 이하**(qa-09 ≤ 80 · 실측 76 · rv-70: 이전 표기 x6 스크림 합 92 는 폐기) · 뒤 스크림(그라데이션)은 높이 `--seed-dimension-x3` 로 줄여 **내용을 덮지 않는다**(기존 52% 높이 그라데이션 폐기) · 그림자 `--seed-shadow-s3`.
 - **여백 확보**: show zone 장면의 아래 여백 = `calc(var(--seed-dimension-x14) + var(--seed-dimension-x6))`(80) 이상 — 버튼이 떠 있어도 장면 마지막 줄이 버튼에 가린 채 멈추지 않는다.
 - **중복 제거(qa-09)**: 하단 버튼이 나타나면 **상단 내비 신청 버튼은 숨는다**(opacity 1 → 0 · translateY 0 → `-x2` · d6 · 로고 · 메뉴 버튼만 남음). 하단이 숨으면 상단 버튼이 돌아온다. 첫 화면(hero)에서는 hero CTA(주) + 상단 버튼(보조 `neutralWeak`)만. **첫 화면 이후 화면에 보이는 신청 버튼은 언제나 1개**(closing · signup 의 본문 CTA 는 그 자리가 유일).
 
@@ -395,7 +395,10 @@ seedVersion: 2.6.1
 토큰이 없는 **연출 비율 상수**: 줄 드러남 시작 opacity .16(5.5 와 같음) · 줄 시차 `d3 × 0.5` · Custom 눌림 scale .97(SEED 요소는 `--seed-feedback-scale`) · 확대 카드 시작 scale .92 · 옆 카드 scale .94 · opacity .6 · 보간 lerp .18 · 시작선 88% · 폭 비율(78% · 46% · 92% · 40% · 60%) · 글 폭 `36em` · 폭 곱(`x16 × 5.5 · 6 · 8 · 11` — SEED 토큰의 곱으로 표기하고 직접 px 는 쓰지 않는다). 색 · 간격 · 글자 크기는 모두 SEED 토큰이다.
 
 ### M13. 성능 · 접근성 보강 (검토 라운드 추가)
-- **관찰된 문제 대응표(코디네이터 캡처 · 390×844 · 768×1024)**: ① 태블릿 늘린 배치 → M1 · M2 · M3(2단 · 36em · 글자 한 단계 위) ② 하단 고정 버튼이 내용을 가림(모바일 · 태블릿 거의 모든 프레임) → M8(show zone 한정 · 스크림 `x6` · 높이 ≤ 80 · 장면 아래 여백 80 · 상단 신청 버튼 숨김) ③ 폰 목업 글자 판독 불가(solution-steps 1 · 2단계) → M6(핵심 구간 확대 · 환산 12px · 확대 카드 16px) ④ 큰 빈 면 → M2 빈 면 상한 · 점검 대상 ⑤ 「지금은」 줄 흐림 → M2 흐린 글자 대비.
+- **관찰된 문제 대응표(코디네이터 캡처 · 390×844 · 768×1024)**: ① 태블릿 늘린 배치 → M1 · M2 · M3(2단 · 36em · 글자 한 단계 위) ② 하단 고정 버튼이 내용을 가림(모바일 · 태블릿 거의 모든 프레임) → M8(show zone 한정 · 스크림 `x3` · 높이 ≤ 80 · 장면 아래 여백 80 · 상단 신청 버튼 숨김) ③ 폰 목업 글자 판독 불가(solution-steps 1 · 2단계) → M6(핵심 구간 확대 · 환산 12px · 확대 카드 16px) ④ 큰 빈 면 → M2 빈 면 상한 · 점검 대상 ⑤ 「지금은」 줄 흐림 → M2 흐린 글자 대비.
+- **rv-63 터치 내비 투명 구간**: S · M 은 스크롤 > 0 이 되는 즉시 내비 scrolled 바탕(`--seed-color-bg-layer-default` + 경계선)을 켠다. 로고 · 보조 버튼이 hero 제목 · CTA 위에 투명하게 겹치는 구간은 두지 않는다(PC 는 투명 → hero 확장 규칙 그대로).
+- **rv-65 작은 글자 하한**: M(768~1023)의 캡션 · 배지 · 폼 안내 · closing 메모 · 확대 카드 둘째 줄 = `--seed-font-size-t4`(14) 이상(S 는 t3 13 허용). 12 이하 금지(M11 과 같음).
+- **rv-67 한 화면 주 버튼 1개**: 어느 스크롤 위치에서도 화면에 보이는 신청(주) 버튼은 1개 — 첫 화면은 hero CTA(주) + 상단 내비 보조 `neutralWeak`, 이후는 M8 하단 버튼 또는 본문 CTA 중 하나. 보조 버튼은 주 버튼과 같은 바탕색을 쓰지 않는다(`ui-detail:F`).
 - **hero-alert 사진 속 폰**은 장식이다(작은 폰 글자는 판독 대상 아님). 알림 문장은 사진 위 알림 카드(S 폭 ≥ 85% · 글자 `t5`+)가 맡는다.
 - **터치 3D**: S · M 3D 금지(M9). L(1024~1279)은 `(pointer: coarse)` 이면 3D 대신 정지 렌더 · 그 외 DPR ≤ 1.5. 3D 프레임이 55fps 미만으로 1초 이어지면 정지 렌더로 한 번 강등(되돌리지 않음 · `llm-inferred`). 화면 밖 3D 는 그리기 중단 · 탭이 숨으면(`visibilitychange`) 중단.
 - **접근성**: 움직임 줄이기(M10) · 키보드로 모든 조작(가로 카드 방향키 · 메뉴 · 폼) · `:focus-visible` 고리 `--seed-color-stroke-focus-ring`(설치 패키지 확인) · 눌림 영역 높이 ≥ `--seed-dimension-x12`(48) · 연출로 추가된 텍스트(단계 점 · 진행 바)는 `aria-hidden` 또는 스크린 리더 이름(ux-writer 키 3종) · 스크롤 가로채기 없음 · 줄 드러남 중에도 글자는 DOM 에 있어 읽기 순서 그대로.

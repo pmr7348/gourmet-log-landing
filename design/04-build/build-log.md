@@ -397,3 +397,43 @@
 - 자체 확인(참고): 운영 빌드(vite preview 4791)를 390×844 · 360×740 · 768×1024 · 1024×768 · 1440×900 에서 터치/휠로 장면마다 눈으로 확인 — 확대 카드가 폰을 가리지 않는지 360×740 1단계에서 처음 합계 줄을 가려 폰 확대 구간 · 카드 여백을 조정함. 스크린 리더 낭독 · 실기기 터치는 보지 못함 · fps 는 헤드리스(GPU 없음)라 측정하지 않음
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (61장 · 코드 해시 sha256:f4f20be2ddd227805d29525a6211665cd651c3b45c07f533676ff451b76499a9)
 - 재작업: 3(스크럽 값 전달 방식 변경 · 다이얼로그 시트 z-index 보정 · 폰 확대 구간 보정)
+
+## 라운드 · 2026-11-14 · fix-list r13 (rv-63 · 64 · 65 · 66 · 67 · 68 · 69 · rv-61 건너뜀 — 코디네이터 지시)
+- 화면: 바뀐 곳 hero · hero-alert · background · solution-steps · closing/signup(Landing) · Custom 0개 · PC(≥1280) · api/signup.js 변경 없음
+- 설치: 없음
+- fix-list: rv-63 수정 · rv-64 수정 · rv-65 수정 · rv-66 수정 · rv-67 수정 · rv-68 수정 · rv-69 수정 · rv-61 건너뜀(속도 지시) · 반송 없음
+- 바꾼 것
+  - rv-63 `Landing.tsx`: <1024 에서 scrolled = scrollY > 0 (PC 는 0.7화면 그대로)
+  - rv-64 `hero-alert/index.tsx` · `touch.css`: 고정 1.9화면 · 0~.06 정지 · .06~.30 사진 scale · .30~.52 카드 내려옴(폰 화면 켜짐 .28~.40) · .52 롤링 · .58~.76/.74~.92 문장 · .92~1 정지
+  - rv-65 `touch.css` 끝: M(768~1023) 배지 · 확대 카드 둘째 줄 · closing 메모 · 폼 안내 · 자세히 보기 · vcc 메타 t4 (S · PC 그대로)
+  - rv-66 `solution-steps/index.tsx` ZOOM[3] x14~620 · `touch.css` 3단계 아래쪽 38%→60% 마스크 페이드 · 폰 화면 바탕 검정
+  - rv-67 `Landing.tsx` · `touch.css`: 신청 제출 버튼이 화면에 들어오면 html[data-signup-btn] → closing CTA 물러남 · 상단 보조 버튼 숨김 기준도 제출 버튼 보임으로
+  - rv-68 `touch.css`: M hero 복사 격자 align-items start · 부제 · CTA 같은 윗선
+  - rv-69 `touch.css`: M 조각 카드 6칸 격자 · 둘째 줄 2장 가운데
+- 증거(`design/04-build/evidence/touch-r13--768x1024.json` · `--390x844.json` · `--360x740.json`, 실제 터치 스크롤, measure.mjs 는 스크롤 상태를 못 재서 r17 과 같은 방식의 전용 스크립트)
+  - rv-63: 3개 크기 모두 hero 진행 0.25 · 0.5 · 0.75 · 첫 스와이프 25px 에서 내비 scrolled · 배경 투명(rgba 0) → rgb 흰 .88(이전: 0.7화면까지 투명). 진행 0 만 투명. 0.75 에서 CTA 중심은 불투명 내비 뒤(가림)
+  - rv-64: 장면 높이 1.9화면(이전 1.2) · 고정 거리 844 기준 760px · 390: 사진 scale 1(.04) → 1.058(.22) → 1.06(.34) · 카드 opacity 0 → .45(.34) → .97(.45) → 1(.56) · 문장1 .98(.71) · 문장2 .75(.80) → 1(.96)
+  - rv-65: 768 읽는 글자 14px 미만 0개 · 최소 14 (이전 13 이 persona · solution · closing · signup 에 있었음)
+  - rv-66: 배너 둘째 줄 환산 390 = 15.7px · 360 = 15.0px · 768 = 18.1px(이전 11.8 · 11.2) · 아이콘 격자가 틀에서 차지하는 비율 .19(배너 .18)
+  - rv-67: closing 끝 → 신청 폼 구간 120px 간격 표본에서 보이는 주 버튼 최대 1개 · 0개 구간 0 (768 · 390 · 360)
+  - rv-68: 768 부제 윗변 660 · CTA 윗변 660 (이전 CTA 가 위에 떠 있었음)
+  - rv-69: 768 둘째 줄 2장 좌 146~383 · 387~621, 격자 폭 32~736 의 가운데(384)에 대칭
+  - 가로 넘침 0 · 콘솔 오류 0 (세 크기)
+- 같은 원인: rv-65 → 같은 t3 고정 글자를 M 에서 한꺼번에 올림(위 목록) · 그 밖은 없음 (768 읽는 글자 전수 스캔 최소 14)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 360 3단계 · 768 hero · 배경 격자 스크린샷을 눈으로 봄. 1024×768 · 1440 은 별도 측정하지 않음(캡처 desktop 61장 통과). rv-61 미처리(open)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (61/61장 · 겹침 7/7 · 코드 해시 sha256:36c6a10ba5442052886e99ebb46488ac9cee3f1f4517fb1bff8a96fc39741609)
+- 재작업: 0
+
+## 라운드 15 · 2026-11-14 · fix-list r15 (사용자 결정 추가 라운드)
+- 화면: 변경 2개(solution-steps · hero-alert) · 화면×필수 상태 61칸 유지 · Custom 0개 추가
+- 설치: 없음
+- fix-list: rv-71 → 수정 · rv-61 → 수정 · rv-70 → 대상 아님(규칙 문서 반영됨)
+- 원인(rv-71): 3단계 크롭이 앱 캡처 폭의 일부(14~620)만 담아 우측이 잘렸고, 아래 마스크 페이드가 검은 면을 만듦. 2단계 크롭 y0=560 + 높이 1194 가 원본 높이 1688 을 넘겨 아래 검은 띠 · 우측 x1=704 로 표 테두리 잘림
+- 수정: ZOOM[2] {14,620,0} → {0,780,0} · ZOOM[1] {20,704,560} → {0,780,320} (앱 화면 전체 폭 · 원본 높이 안) · touch.css 3단계 mask-image 제거 / hero-alert 알림 카드 장소·본문 줄에 splitDot 적용(문구 그대로)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 운영 빌드(vite preview 4791) 360·390·768 solution 진행 .5·.75·1 캡처에서 검은 빈 면 · 좌우 잘림 없음 — scratchpad\qa19\
+- 게이트: tsc 0 · build 0 · lint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61장 · sha256:8e3b2c29575999eca41e126abc52efaf8a1298157b79e30d53bc4c0c5f749473)
+- 재작업: 1 (2단계 크롭 추가 수정)
