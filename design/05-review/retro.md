@@ -186,6 +186,14 @@
 | rules-builder | /rules (seed-map 키 이름 content 와 맞춤) | 2026-11-29T18:46:16+09:00 | 2026-11-29T18:46:31+09:00 | - | check-rules PASS |
 | prototype-builder | /build 라운드 16 (CTA 앱 링크 전환 · 신청 폼 제거) | 2026-11-29T18:47:44+09:00 | 2026-11-29T18:53:09+09:00 | - | capture PASS 43장 · tsc/build/lint · coverage PASS |
 | ux-auditor | /audit final (라운드 16 — 앱 링크 전환) | 2026-11-29T18:53:09+09:00 | 2026-11-29T19:00:20+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-72 · 73 · 74) |
+| ux-writer | /write-copy (rv-74 · 앱 사실 대조 + 평가 표시) | 2026-11-29T19:08:57+09:00 | 2026-11-29T19:10:53+09:00 | - | lint-copy PASS |
+| prototype-builder | /build 라운드 17 (rv-72 · rv-73 · rv-74 그림 정합) | 2026-11-29T19:49:46+09:00 | 2026-11-29T20:03:28+09:00 | - | capture PASS 43장 · tsc/build/lint · coverage PASS |
+| ux-auditor | /audit final (라운드 17 — 좁힌 재검수) | 2026-11-29T20:03:29+09:00 | 2026-11-29T20:10:04+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-73 · 75 · 76 · 77) |
+| ux-writer | /write-copy (rv-75 · rv-76) | 2026-11-29T20:13:28+09:00 | 2026-11-29T20:14:02+09:00 | - | lint-copy PASS |
+| prototype-builder | /build 라운드 18 (rv-73 · rv-77) | 2026-11-29T20:19:04+09:00 | 2026-11-29T20:24:44+09:00 | - | capture PASS 43장 · tsc/build/lint · coverage PASS |
+| ux-auditor | /audit final (라운드 18 — 좁힌 재검수) | 2026-11-29T20:24:44+09:00 | 2026-11-29T20:30:02+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-78) |
+| prototype-builder | /build 라운드 19 (rv-78) | 2026-11-29T20:30:03+09:00 | 2026-11-29T20:34:06+09:00 | - | capture PASS 43장 · tsc/build/lint · coverage PASS |
+| ux-auditor | /audit final (라운드 19 — rv-78) | 2026-11-29T20:34:07+09:00 | 2026-11-29T20:36:26+09:00 | - | check-audit-output PASS · check-review PASS (미해결 0) |
 
 ## 하네스 개선 후보
 - capture-refs 에 스크롤 구간별 연속 캡처 모드가 없다. 스크롤 연출 사이트(premotio 등)는 전체 페이지 한 장으로는 히어로 아래가 비어 찍힌다. 이번에는 일회용 스크립트(휠 스크롤 · 스크롤 요소 자동 탐지(Lenis `main` 등) · 쿠키 동의 글자 클릭)로 찍어 inbox 에 직접 캡처로 넣었다.

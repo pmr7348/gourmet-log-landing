@@ -1,3 +1,6 @@
+해결됨 — 라운드 19 PASS (rv-78 해결 · 미해결 Critical/Major/Minor 0)
+해결됨 — 라운드 18 PASS (rv-73 · rv-75 · rv-76 · rv-77 해결 · 미해결 Critical/Major 0 · 남은 open 은 Minor rv-78 하나 — review.json 에만)
+해결됨 — 라운드 17 PASS (rv-72 · rv-74 해결 · rv-73 일부 해결 · 미해결 Critical/Major 0 · 남은 open 은 Minor rv-73 · rv-75 · rv-76 · rv-77 — review.json 에만)
 해결됨 — 라운드 16 PASS (CTA 앱 링크 전환 재검수 · 미해결 Critical/Major 0 · 남은 open 은 Minor rv-72 · rv-73 · rv-74 — review.json 에만)
 해결됨 — 라운드 15 PASS (rv-71 · rv-61 · rv-70 해결 · 남은 open 은 Minor rv-72 하나 — review.json 에만)
 

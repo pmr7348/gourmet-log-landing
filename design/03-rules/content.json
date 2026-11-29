@@ -41,13 +41,13 @@
     "hero": {
       "default": {
         "eyebrow": "먹은 걸 기억해 주는 앱",
-        "headline": "다시 그 식당 앞에 서면, 지난번 메뉴부터 알려줘요",
+        "headline": "그 식당 앞에서 앱을 열면, 지난번 메뉴부터 보여줘요",
         "sub": "사진과 영수증만 올리면, 먹었지가 대신 기억해 둬요",
         "primary-cta": "먹었지 써보기",
         "cta-note": "설치 없이 새 탭에서 열려요. 가입 · 로그인이 필요해요",
         "photo-alt": "나무 식탁 위에 놓인 들기름막국수와 반찬",
         "expanded-line-1": "지난번에 먹은 들기름막국수",
-        "expanded-line-2": "그 식당 앞에서 먼저 알려주는 앱을 만들고 있어요"
+        "expanded-line-2": "앱을 열면 근처에서 가본 곳과 지난번 메뉴가 보여요"
       },
       "image-missing": {
         "photo-missing": "사진을 불러오지 못했어요"
@@ -55,9 +55,9 @@
     },
     "hero-alert": {
       "default": {
-        "title": "식당 앞에서 먼저 알려주려고 해요",
-        "desc": "식당 앞에 서면 지난번에 먹은 메뉴와 남긴 평가, 방문 횟수를 알림으로 먼저 알려주는 앱을 만들고 있어요",
-        "photo-alt": "식당 앞에서 손에 든 폰 화면에 '3번째 · 꿈결국수', '지난번엔 들기름막국수 · 좋았어요' 재방문 알림이 도착한 모습",
+        "title": "식당 앞에서 먼저 알려주는 알림을 준비하고 있어요",
+        "desc": "앱을 열면 근처에서 가본 곳과 지난번 메뉴, 방문 횟수가 보여요. 열지 않아도 알림으로 먼저 알려주는 건 준비 중이에요",
+        "photo-alt": "준비 중인 알림의 예시로, 식당 앞에서 손에 든 폰 화면에 '3번째 · 꿈결국수', '지난번엔 들기름막국수 · 좋았어요' 재방문 알림이 도착한 모습",
         "notify-app-name": "먹었지",
         "notify-time": "지금",
         "notify-place": "꿈결국수",
@@ -66,7 +66,7 @@
         "visit-count-after": "3번째",
         "static-before-label": "알림이 오기 전",
         "static-after-label": "알림이 온 뒤",
-        "mock-caption": "화면은 예시예요"
+        "mock-caption": "준비 중인 알림 화면은 예시예요"
       },
       "image-missing": {
         "photo-missing": "사진을 불러오지 못했어요",
@@ -177,14 +177,14 @@
         "step-2-phone-alt": "식당 정하기 화면에서 꿈결국수 42m가 후보 맨 위에 있는 앱 화면 예시",
         "step-2-popout-title": "꿈결국수로 저장했어요",
         "step-2-popout-meta": "맞는 후보를 탭했어요",
-        "step-3-title": "다시 가면 알려줘요",
-        "step-3-desc": "앱을 열지 않아도 그 식당 앞에서 지난번 메뉴와 남긴 평가를 먼저 알려주도록 만들고 있어요",
-        "step-3-phone-alt": "앱을 열지 않은 홈 화면 위쪽 알림 배너에 '3번째 · 꿈결국수', '지난번엔 들기름막국수 · 좋았어요'가 보이는 앱 화면 예시",
+        "step-3-title": "다시 가면 지난번 메뉴가 보여요",
+        "step-3-desc": "앱을 열면 근처에서 가본 곳과 지난번 메뉴가 보여요. 앱을 열지 않아도 오는 알림은 준비 중이에요",
+        "step-3-phone-alt": "준비 중인 알림의 예시로, 앱을 열지 않은 홈 화면 위쪽 알림 배너에 '3번째 · 꿈결국수', '지난번엔 들기름막국수 · 좋았어요'가 보이는 앱 화면 예시",
         "step-3-popout-title": "꿈결국수",
         "step-3-popout-meta": "지난 방문 8월 20일",
         "step-3-popout-item-1": "들기름막국수 1",
         "step-3-popout-item-2": "감자전 1 외 2개",
-        "mock-caption": "화면은 예시예요"
+        "mock-caption": "준비 중인 알림 화면은 예시예요"
       },
       "image-missing": {
         "phone-missing-title": "앱 화면을 불러오지 못했어요",
@@ -198,10 +198,10 @@
         "principle-1-desc": "사진과 영수증이면 돼요. 직접 적을 건 없어요",
         "principle-1-card-before": "입력 칸 4개",
         "principle-1-card-after": "입력 칸 0개",
-        "principle-2-title": "먼저 말을 걸어요",
-        "principle-2-desc": "앱을 열지 않아도 식당 앞에서 알려주도록 만들고 있어요",
-        "principle-2-card-before": "앱을 열어야 보여요",
-        "principle-2-card-after": "알림 도착 11:52 · 식당 앞 42m",
+        "principle-2-title": "가까운 곳부터 보여줘요",
+        "principle-2-desc": "앱을 열면 가까운 순으로 보여요. 열지 않아도 오는 알림은 준비 중이에요",
+        "principle-2-card-before": "열지 않으면 알림이 없어요",
+        "principle-2-card-after": "준비 중 · 알림 11:52 · 식당 앞 42m",
         "principle-3-title": "메뉴 단위로 기억해요",
         "principle-3-desc": "어느 식당에 갔는지보다 무엇을 먹었는지를 남겨요",
         "principle-3-card-title": "꿈결국수에서 먹은 메뉴",
@@ -220,9 +220,9 @@
         "record-2-name": "지도",
         "record-2-desc": "가본 곳이 방문 횟수와 함께 핀으로 보여요",
         "record-2-alt": "방문 횟수가 적힌 핀이 찍힌 지도 앱 화면 예시",
-        "record-3-name": "검색 결과",
-        "record-3-desc": "냉면을 검색하면 가본 곳이 바로 나와요",
-        "record-3-alt": "냉면을 검색해 가본 곳이 나온 검색 결과 앱 화면 예시",
+        "record-3-name": "근처에서 가본 곳",
+        "record-3-desc": "지금 위치에서 가까운 순으로 가본 곳이 보여요",
+        "record-3-alt": "가본 곳이 목록으로 나온 앱 화면 예시",
         "record-4-name": "장소 상세",
         "record-4-desc": "그 식당에서 먹은 메뉴를 한눈에 볼 수 있어요",
         "record-4-alt": "식당 한 곳에서 먹은 메뉴가 보이는 장소 상세 앱 화면 예시",
@@ -249,10 +249,10 @@
         "repeat-tile-1-name": "물결수제비",
         "repeat-tile-1-menu": "수제비",
         "repeat-tile-1-rating": "지난 9월엔 좋음",
-        "repeat-tile-2-name": "온기곰탕",
-        "repeat-tile-2-menu": "곰탕",
+        "repeat-tile-2-name": "소담설렁탕",
+        "repeat-tile-2-menu": "설렁탕",
         "repeat-tile-2-rating": "지난 8월엔 별로",
-        "repeat-tile-caption": "고르는 자리에서 지난 평가를 같이 보도록 만들고 있어요",
+        "repeat-tile-caption": "근처에서 가본 곳마다 지난번 메뉴와 평가가 같이 보여요",
         "explore-label": "탐색 기록형",
         "explore-title-before": "물어보면 기록을 뒤적여요",
         "explore-title-after": "물어보면 기록을 꺼내요",
@@ -268,11 +268,11 @@
       "default": {
         "section-title": "쓰면 이런 게 남아요",
         "gain-1-line": "바로 떠올라요",
-        "gain-1-desc": "다시 간 식당에서 지난번 메뉴를 바로 알 수 있어요",
+        "gain-1-desc": "앱을 열면 근처에서 가본 곳과 지난번 메뉴가 바로 보여요",
         "gain-2-line": "같은 실패를 피해요",
-        "gain-2-desc": "별로였다고 남겨 두면 다음에 다시 고르지 않게 돼요",
+        "gain-2-desc": "별로였다고 남겨 두면 다음에 근처에서 볼 때 그 평가가 같이 보여요",
         "gain-3-line": "바로 꺼내 보여줘요",
-        "gain-3-desc": "거기 어땠냐고 물으면 그 자리에서 기록을 보여줄 수 있어요",
+        "gain-3-desc": "거기 어땠냐고 물으면 그 자리에서 기록을 열거나 한 장 카드로 공유할 수 있어요",
         "gain-4-line": "내 취향이 보여요",
         "gain-4-desc": "흩어져 있던 선택이 모이면 좋아하는 쪽이 눈에 들어와요"
       }
@@ -281,7 +281,7 @@
       "default": {
         "closing-line-1": "남에게 보여줄 필요 없어요",
         "closing-line-2": "솔직하게 적어도 돼요",
-        "closing-line-3": "기록은 내 계정에 남아요",
+        "closing-line-3": "공개 리뷰는 없고, 공유는 내가 고를 때만 해요",
         "closing-line-4": "다음 한 끼를 위한 내 기억이에요",
         "pin-memo-1": "간이 너무 셌다. 다시 갈 일 없음",
         "pin-memo-2": "웨이팅 한 시간, 그 값은 아니었다",
@@ -323,7 +323,7 @@
   "notes": {
     "hero.default.headline": "prd · 원본 PRD 부제를 두 줄에 들어오게 줄임. 줄바꿈은 코드가 아니라 keep-all 로 맡김",
     "hero.default.expanded-line-1": "flows.md 장면 그림 기준 · 카드가 화면 꽉 차면 hero-alert 알림이 부르는 바로 그 메뉴(들기름막국수)를 말함",
-    "hero.default.expanded-line-2": "pc-50 · 알림이 지금 되는지 미확인이라 '만들고 있어요'로 의도만 말함(writing:원칙1 · usability:정확성)",
+    "hero.default.expanded-line-2": "rv-74 · 2026-11-29 공개 앱 확인 · 지금 되는 것(앱을 열면 근처에서 가본 곳 · 지난번 메뉴)만 현재형으로 말함. 알림은 hero-alert 에서 준비 중으로 따로 말함(writing:원칙1)",
     "hero.default.cta-note": "pc-54 · 사실 = 웹 앱 · 설치 없음 · 가입 · 로그인 필요(2026-11-29 사용자 확인). 누르기 전에 무엇이 열리는지 말함. 재방문 알림 · 시험판 여부는 미확인이라 말하지 않음",
     "hero.default.photo-alt": "순간 배정 표 · 들기름막국수 한 접시는 hero 만 가짐",
     "hero.image-missing.*": "머리말·보조 문장·주 CTA 는 default 키와 같은 문구를 쓴다. 여기엔 대체 틀에 들어가는 문구만 둠(pc-09). 사진 카드는 새로고침 안내 없이 한 줄로 짧게",
@@ -367,7 +367,7 @@
     "solution-steps.default.step-1-row-1-date": "writing:4.5 날짜 · 문장 안 표기 'M월 D일'. 꿈결국수 8월 20일은 3단계 카드 날짜와 같은 날",
     "solution-steps.default.step-1-row-3-date": "writing:4.5 날짜 · 문장 안 표기 'M월 D일'. 같은 페이지 기록 목록 캡처(솔바람막국수 7월 21일)와 맞춤 · 행 순서는 날짜 내림차순(8월 20일 · 8월 19일 · 7월 21일)",
     "solution-steps.default.step-2-popout-title": "flows.md 장면 요청 · 2단계 카드 '꿈결국수로 저장했어요'(design-rules 와 같은 끝맺음), 아래 meta 는 '맞는 후보를 탭했어요'로 저장 표현 겹침 없음. 가상 식당 이름 유지",
-    "solution-steps.default.step-3-desc": "pc-42 · pc-50 · '앱을 열지 않아도' 유지, 시점('앱 출시 뒤')을 빼고 '만들고 있어요'로 의도만 말함. 알림 기능 유무 미확인",
+    "solution-steps.default.step-3-desc": "rv-74 · 제목(지금 됨)과 설명이 부딪히지 않게 한 덩어리 안에서 '앱을 열면 보여요(지금)' + '열지 않아도 오는 알림은 준비 중(앱 설정 준비중 배지)'로 나눠 말함",
     "solution-steps.default.step-3-popout-item-1": "flows.md 장면 요청 · 3단계 카드 메뉴 줄. 1단계 영수증 4줄(들기름막국수 · 감자전 · 메밀전병 · 사이다 각 1)과 맞춤: item-1 '들기름막국수 1' · item-2 '감자전 1 외 2개'(카드 폭이 좁아 '외 n개' 한 줄, 키 추가 없음 · 2026-11-12). 뒤의 1은 먹은 횟수. design-rules 의 visit 계열 카드와 같은 데이터",
     "solution-steps.default.step-2-desc": "2026-11-12 최신 앱 '식당 정하기' · 가장 가까운 후보가 맨 위와 맞춤(prd · usability:이해가능성). 영수증만으로 식당이 자동 등록된다는 말 · 인증 없음",
     "solution-steps.default.step-2-phone-alt": "writing:원칙8 · 최신 앱 register 캡처(식당 정하기 · 꿈결국수 42m 맨 위)와 맞춤. 42m 는 solution-principles 원칙 2 카드 '식당 앞 42m'와 같은 값(앱 캡처를 42m 로 맞춤 · 사용자 결정 2026-11-12)",
@@ -375,7 +375,7 @@
     "solution-steps.image-missing.*": "단계 제목·설명은 default 키 그대로. 여기엔 폰 대체 틀 문구만 둠. 단계 설명을 읽는 데 지장이 없다고 알려 줌",
     "solution-principles.default.principle-1-title": "원본 PRD 설계 원칙 1 '입력은 0에 수렴'. '0에 수렴'은 어려워 '0에 가깝게'로 풂(writing:원칙3)",
     "solution-principles.default.principle-1-card-after": "flows.md 그림 기준 · 카드 속 값이 4개에서 0개로 바뀜. 제목 '0에 가깝게'와 달리 카드는 0개라 입력 칸 기준임을 card 문구에 명시('입력 칸')",
-    "solution-principles.default.principle-2-desc": "pc-50 · 먼저 말 거는 동작은 지금 된다고 단정하지 않음(원본 PRD 설계 원칙 2는 네이티브 앱 한정이었음)",
+    "solution-principles.default.principle-2-desc": "rv-74 · 제목은 지금 되는 근처 가본 곳 순서, 알림은 준비 중으로 분리. 카드 after 에 '준비 중'을 붙여 미래 장면임을 밝힘",
     "solution-principles.default.principle-3-card-tag": "rv-34 · 메뉴 줄이 아니라 카드 제목 아래 메타 한 줄. 두 메뉴가 같은 방문(steps 3단계 카드와 같은 8월 20일). llm-inferred",
     "solution-records.default.record-1-alt": "2026-11-12 최신 앱 캡처 기준 · record-1~4 문구는 화면과 어긋나지 않아 변경 없음(기록 목록 · 지도 · 검색 결과 · 장소 상세)",
     "solution-records.default.record-2-desc": "app-capture/map.webp(방문 횟수 핀)와 맞음. 방문 횟수 숫자 핀은 closing 에는 없고 여기에만 있음",
@@ -388,13 +388,14 @@
     "value-compare.default.repeat-before-alt": "writing:원칙8 · rv-08 · flows.md 순간 배정 = 점심 식탁 위 화면 꺼진 폰 · 덮인 메뉴판 · 물컵(손 없음). persona · problem-effects 순간을 다시 그리지 않음",
     "value-compare.default.explore-before-alt": "writing:원칙8 · 공통 「전」 사진(value-compare-before: 꺼진 폰·덮인 메뉴판·물컵·접시 없음)과 내용 일치 확인. repeat-before-alt 와 같은 사물을 같은 순서로 말함. 정적 배치는 repeat-before-alt 만 씀",
     "value-compare.default.repeat-tile-N-rating": "rv-23 · 좋음 · 별로는 본인의 지난 평가 말. 별점 · 후기 · 추천과 다름(용어 사전). 평가는 걸러 내지 않고 그대로(prd F6)",
-    "value-compare.default.repeat-tile-caption": "pc-50 · 프로젝트 규칙 §4 · 미래 장면은 해요체 + 의도 어구('만들고 있어요')",
+    "value-compare.default.repeat-tile-caption": "rv-74 · 2026-11-29 공개 앱 확인 · 근처에서 가본 곳 줄마다 지난번 메뉴 · 평가(없으면 평가 없음)가 보임. 지금 되는 사실이라 현재형",
     "value-compare.default.repeat-tile-title": "rv-23 · 후 타일 = 점심 어디 갈까 순간의 가본 곳 두 곳 비교. 가상 식당(근처 목록 캡처와 같음). llm-inferred · prd",
     "value-compare.default.explore-tile-title": "후 UI 타일 = 한 번에 꺼내 보이는 기록 목록(flows.md). 방문 횟수 · 별점 · 평가 표시 없음",
-    "value-gains.default.gain-2-desc": "원본 PRD §4 F6 한 줄 평가에 기대는 기능이라 '남겨 두면'으로 조건을 붙임",
+    "value-gains.default.gain-2-desc": "rv-74 · 한 줄 평가(좋음 · 보통 · 별로)는 고르지 않아도 되는 선택이라 '남겨 두면' 조건 유지. 근처 가본 곳에 평가가 같이 보임(확인됨)",
+    "value-gains.default.gain-3-desc": "rv-74 · 한 장으로 공유하기(사용자가 고른 기록 · 금액 제외) 확인됨. 공개 공유가 아니라 내가 보낼 때만이라는 뜻", 
     "value-gains.default.gain-1-line": "flows.md 그림 기준 · 문장 자체가 그림이므로 큰 글자 줄 4개. desc 는 작은 보조 글자",
     "closing.default.closing-line-1": "flows.md 그림 기준 · 줄마다 선명해지는 안심 문장 4줄. 위쪽 두 줄이 '솔직'과 '나만', 아래 두 줄이 '공개 리뷰 없음'과 '다음 한 끼'",
-    "closing.default.closing-line-3": "pc-57 · '공개 리뷰는 없어요' 삭제(앱의 공개 기능 유무 미확인). 확인된 사실 '기록은 내 계정에 남아요'로 대체. 사용자가 공유 · 공개 기능 없음을 확인하면 되살릴 수 있음",
+    "closing.default.closing-line-3": "rv-74 · 2026-11-29 공개 앱 확인 · 공개 리뷰 · 공개 피드 없음, 공유는 사용자가 고른 방문 기록을 이미지 카드로 내보내는 한 가지(금액 제외)라 되살림. 계정 저장 사실은 cta-note 의 가입 · 로그인 안내가 맡음",
     "closing.default.pin-memo-1": "flows.md 그림 기준 · 남에게는 안 쓸 짧은 혹평 · 혼잣말. 사용자 1인칭 본문성 텍스트라 명사형 · 반말 허용(프로젝트 규칙 §4). 문장 사이에만 마침표, 끝에는 없음. 별점 · 리뷰 문구 없음",
     "closing.default.pin-memo-3": "혹평 4개 사이에 긍정 한 줄을 섞어 실제 혼잣말처럼 보이게 함(llm-inferred)",
     "closing.default.pin-memo-5": "design-rules 12절 · PC 4장 · 모바일 3장 카드를 쓰고 나머지는 예비. 5개 모두 가상 식당 이름을 쓰지 않음",
@@ -411,7 +412,7 @@
     "solution-steps.default.step-1-desc": "prd · flows.md 라운드 3 · 사진은 고르기, 영수증은 찍기만 하면 읽는다는 뜻. 영수증만으로 식당이 자동 등록된다는 말 없음. 웹 프로토타입 문구 없음",
     "solution-steps.default.step-1-phone-alt": "writing:원칙8 · receipt-two-photo 캡처(영수증 썸네일+읽은 4줄·합계 38,000원)와 맞춤. 8월 20일 꿈결국수 기록과 같은 값. 2026-11-12 최신 앱 캡처 기준",
     "solution-steps.default.step-3-popout-title": "flows.md 라운드 3 · 3단계 카드 제목은 식당 이름, 날짜는 meta 로 분리",
-    "solution-records.default.record-3-desc": "flows.md 라운드 3 · 검색 결과 카드(냉면 검색으로 가본 곳 꺼내 보기). 영수증 카드 삭제에 따라 record-4 는 장소 상세 값으로 이동",
+    "solution-records.default.record-3-desc": "rv-74 · 검색 기능은 공개 앱 코드에서 확인하지 못해 단정하지 않고 확인된 '근처에서 가본 곳'으로 교체. 이미지는 냉면 검색 캡처라 근처 가본 곳 캡처로 교체 필요(prototype-builder 몫)",
     "solution-records.default.record-4-alt": "flows.md 라운드 3 · 장소 상세 카드(기존 record-3 값 이동). 영수증 값은 삭제",
     "solution-principles.default.principle-2-card-after": "design-rules 라운드 3 부록 · 알림 도착 시각 11:52 는 hero-alert 와 같은 값 · 식당까지 거리(42m 는 앱 캡처 값). hero-alert 알림 문장 반복 없음",
     "hero.default.primary-cta": "pc-48 · pc-54 · 앱 서비스를 새 탭으로 여는 버튼. 서비스 이름을 넣어 바깥 주소(refeat)가 다른 서비스로 보이지 않게 함. nav · nav-mobile · closing 도 같은 문구(writing:원칙6). 키 이름 signup-button 등은 seed-map 요소명이라 그대로 둠",
@@ -419,6 +420,9 @@
     "closing.default.closing-line-2": "pc-57 · '나만 봐요'는 공유 · 공개 기능 유무가 미확인이라 단정하지 않음. 확인된 사실(기록은 계정에 남음)과 안심 말만 둠",
     "closing.default.cta-note": "pc-54 · hero 와 같은 사실. 서비스명 먹었지를 넣어 주소의 refeat 와 이어 줌",
     "common.link.new-tab": "pc-48 · 스크린리더용 안내(화면에 보이지 않음). 앱 열기 버튼 모두에 붙음. 명사형 구 · 마침표 없음",
-    "global.unconfirmed": "pc-57 · 앱에서 확인되지 않은 것(재방문 알림 · 공유 · 공개 기능 · 시험판 · 기록 삭제)은 단정하지 않음. headline · hero sub · value-gains 는 확인 뒤 재검토 대상"
+    "solution-steps.default.mock-caption": "rv-76 · 3단계 폰은 준비 중인 알림 예시라 hero-alert 와 같은 표시로 맞춤(writing:원칙8)",
+    "solution-principles.default.principle-2-card-before": "rv-76 · 취소선(before)이 지금 되는 기능을 부정하지 않게 아직 없는 상태(알림 없음)로 바꿈. 지금 되는 「앱을 열면 보여요」는 desc 가 말함(writing:원칙8)",
+    "value-compare.default.repeat-tile-2-name": "rv-75 · 근처 목록 그림(nearby.webp)의 온기곰탕과 충돌해 가상 식당 소담설렁탕 · 설렁탕으로 교체. 그림 속 가게 이름과 겹치지 않음(writing:원칙6)",
+    "global.unconfirmed": "rv-74 · 2026-11-29 확인: 지금 됨 = 근처에서 가본 곳 · 방문 상세 · 지도에서 보기 · 한 장으로 공유하기 · 가입 · 로그인. 준비중 = 앱을 열지 않아도 오는 알림(푸시). 없음 = 공개 리뷰 · 피드. 확인됨(앱 배포 코드) = 방문 평가 표시(한 줄 평가 좋음 · 보통 · 별로 · 평가 이유 칩). 미확인(단정 금지) = 검색 · 시험판 · 기록 삭제"
   }
 }

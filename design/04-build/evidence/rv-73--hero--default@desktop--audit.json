@@ -13,63 +13,18 @@
     "deviceScaleFactor": 2
   },
   "colorMode": "light",
-  "codeHash": "sha256:79c4a7ddcc05ed6c5c61a512ac596d4af1b74f5212503f22dda7ad6b3025444c",
-  "measuredAt": "2026-11-29T09:56:39.560Z",
+  "codeHash": "sha256:dc7f89a709e07c2c3d5a714f1ce254ae185c0652809aba977cd5bb492fc77627",
+  "measuredAt": "2026-11-29T11:27:12.855Z",
   "screenshot": "design/04-build/evidence/rv-73--hero--default@desktop--audit.png",
   "elements": [
     {
-      "selector": ".hero__s-copy .cap",
-      "index": 0,
-      "tag": "p.rv.rv--line",
-      "text": "설치 없이 새 탭에서 열려요. 가입 · 로그인이 필요해요",
-      "disabled": false,
-      "rect": {
-        "x": 707.7,
-        "y": 767.8,
-        "width": 268.6,
-        "height": 19.5
-      },
-      "fontSize": "13px",
-      "fontWeight": "400",
-      "color": "rgb(85, 93, 109)",
-      "textFrom": "p.rv.rv--line",
-      "backgroundColor": "rgba(0, 0, 0, 0)",
-      "opacity": 1,
-      "backdrop": {
-        "color": "rgb(255, 242, 236)",
-        "from": "section#hero.hero.hero--static"
-      },
-      "surface": "rgb(255, 242, 236)",
-      "pixel": {
-        "surface": {
-          "at": {
-            "x": 713.7,
-            "y": 777.6
-          },
-          "rgb": "rgb(255, 242, 236)"
-        },
-        "backdrop": {
-          "at": {
-            "x": 703.7,
-            "y": 777.6
-          },
-          "rgb": "rgb(255, 242, 236)"
-        }
-      },
-      "contrast": {
-        "textOnSurface": 6.04,
-        "surfaceOnBackdrop": 1,
-        "pixelSurfaceOnBackdrop": 1
-      }
-    },
-    {
-      "selector": "[data-testid=hero-signup]",
+      "selector": ".hero__s-copy .hero__s-cta a, .hero__s-copy a",
       "index": 0,
       "tag": "a.seed-action-button.seed-action-button--variant_brandSolid",
       "text": "먹었지 써보기 새 탭에서 열림",
       "disabled": false,
       "rect": {
-        "x": 510.2,
+        "x": 752,
         "y": 751.6,
         "width": 165.5,
         "height": 52
@@ -88,14 +43,14 @@
       "pixel": {
         "surface": {
           "at": {
-            "x": 516.2,
+            "x": 758,
             "y": 777.6
           },
           "rgb": "rgb(185, 57, 1)"
         },
         "backdrop": {
           "at": {
-            "x": 506.2,
+            "x": 748,
             "y": 777.6
           },
           "rgb": "rgb(255, 242, 236)"
@@ -105,6 +60,96 @@
         "textOnSurface": 5.76,
         "surfaceOnBackdrop": 5.25,
         "pixelSurfaceOnBackdrop": 5.25
+      }
+    },
+    {
+      "selector": ".hero__s-copy .cap",
+      "index": 0,
+      "tag": "p.rv.rv--line",
+      "text": "설치 없이 새 탭에서 열려요. 가입 · 로그인이 필요해요",
+      "disabled": false,
+      "rect": {
+        "x": 752,
+        "y": 811.6,
+        "width": 289.3,
+        "height": 21
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "p.rv.rv--line",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "section#hero.hero.hero--static"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 758,
+            "y": 822.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 748,
+            "y": 822.1
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.04,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".hero__s-copy .lead",
+      "index": 0,
+      "tag": "p.rv.rv--line",
+      "text": "사진과 영수증만 올리면, 먹었지가 대신 기억해 둬요",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 751.6,
+        "width": 640,
+        "height": 32
+      },
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "p.rv.rv--line",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "section#hero.hero.hero--static"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 767.6
+          },
+          "rgb": "rgb(164, 111, 109)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 767.6
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.04,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.78
       }
     }
   ]

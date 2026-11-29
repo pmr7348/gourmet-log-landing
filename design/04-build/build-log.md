@@ -453,3 +453,47 @@
 - 자체 확인(참고): 운영 빌드(vite preview 4791) 실제 휠 스크롤. a[href] = https://refeat-xi.vercel.app/home · target=_blank · rel=noopener 6종 모두 확인. 하단 고정 버튼 노출 768: 문제 구간만 · 390: 배경 · 문제 · value-gains 구간 · hero · solution-steps/records · closing 끝에서는 숨김, 보이는 주 버튼 항상 1개. 메뉴 시트 링크 클릭 시 새 탭 https://refeat-xi.vercel.app/home + 시트 닫힘(768 · 390). 캡처: scratchpad\qa20\
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:79c4a7ddcc05ed6c5c61a512ac596d4af1b74f5212503f22dda7ad6b3025444c)
 - 재작업: 0
+
+## 라운드 17 · 2026-11-29 · 최종 검수 r16 Minor (G3 재승인 19:49 · rv-74 문구 · rv-73 · rv-72)
+- 화면: 변경 3개(hero · solution-records · solution-steps) · 화면×필수 상태 24칸 유지 (routes.json 24줄) · Custom 0개 추가
+- 설치: 없음
+- 문구 반영(rv-74): content.json 변경 키를 코드가 그대로 읽음(코드 수정 없음). 운영 빌드 실제 스크롤 확인 — hero.headline 두 줄: 1440(64px)·768(40px)·390·360(28px) 모두 2줄(정적 PC 1440 은 1줄·1280 2줄) · closing-line-3: 1440 1줄 · 768 1줄 · 390 2줄 · 360 2줄, 줄바꿈 깨짐 없음 · 가로 넘침 0 · 콘솔 오류 0
+- 그림-문구 정합: solution-records 3번 카드 이미지 search-results.webp → 기존 에셋 nearby.webp(「근처에서 가본 곳」: 가게 이름 · 거리 · 지난번엔 {메뉴} · 좋음/보통) 로 교체, 크롭 y 0~1062(6번째 줄이 잘리지 않게 5줄 · 줄 경계). 화면 안 글자는 캡처 그림 속 픽셀이며 코드 속 새 문구 없음(alt = record-3-alt). solution-steps 3단계 폰: 렌더 still(phone-step3.webp)·3D 화면 텍스처가 알림 예시 그림 하나로 묶여 있고 새 Blender 렌더가 필요해 교체하지 않음 — 알림 예시 그대로 두고 alt 가 「준비 중인 알림의 예시」(허용). 필요하면 새 렌더 에셋 별도 라운드
+- rv-73: hero 버튼–보조 줄 간격 16 → x2(8) (live `.hero__side .cap` · 정적 `.hero__s-copy .cap` 음수 마진 x2, 768~1023 정적은 row-gap x2) · ≥1280 `.hero .cap` 글자 t3(13) → t4(14) · 정적 배치 ≥1024 hero__s-copy 를 grid 로(부제 좌 · 버튼 우 윗줄 · 보조 줄 버튼 아래) 
+- rv-72: PhoneZoom 에서 창 너비 <390 일 때만 3단계 크롭 x 0~780 → 16~764(배너 20~760 안쪽 여유 4px) — 환산 글자(캡처 둘째 줄 약 28px 가정) 360 = 12.13px · 390 = 12.21px · 768 = 14.04px. 배너 좌우 잘림 · 검은 면 없음
+- 증거: 실제 휠 스크롤 측정 scratchpad\qa21\result.json (측정 스크립트 직접 작성 · measure.mjs evidence 아님)
+  - hero 보조 줄: 1440 live 글자 14 · 간격 8 · 2줄 / 정적 reduced 1440 · 1280 · 1024 글자 14 · 간격 8 · 1줄 · 버튼 아래(좌표 같음) / 768 글자 14 · 간격 8 · 1줄 / 390 · 360 글자 13 · 간격 8 · 1줄
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. 참고(ux-writer · 이미지): nearby.webp 에서 온기곰탕 평가 칸이 비어 있어 value-compare 후 타일 「지난 8월엔 별로」와 같은 식당을 다르게 말함(flows.md 기록과 같은 건) — 카드 크롭에는 온기곰탕이 보임
+- 자체 확인(참고): 1440 records 카드 · 360 3단계 · 390 records 스크린샷을 눈으로 봄
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:2cf2988d0c3e1acaa15ae1bd79899f6a51ac421c57dc0c78d85081093fe74454)
+- 재작업: 0
+
+## 라운드 18 · 2026-11-29 · 최종 검수 r17 Minor (G3 재승인 20:19 · rv-73 · rv-77 · 문구 반영 확인)
+- 화면: 변경 3개(hero · closing · solution-records) · 화면×필수 상태 24칸 유지 (routes.json 24줄) · Custom 0개 추가
+- 설치: 없음
+- rv-73(가): `@media (min-width:1280px)` 글자 t4 규칙을 `.hero .cap` → `.hero .cap, .cl .cap` 로 넓힘(closing 보조 줄 PC 13 → 14). 원인: 수정이 hero 에만 걸림
+- rv-73(나): live hero 오른쪽 열 폭을 고정(x16×4.5 = 288)에서 `minmax(x16×4.5, max-content)` 로 바꾸고(≥1280) `.hero__side .cap` 에 `white-space: nowrap`. 열이 보조 줄 글자 폭(289px)까지 넓어져 한 줄 · 버튼 바로 아래 · 간격 x2(8) 유지. 글자를 줄이지 않고 폭을 먼저 넓힘
+- rv-77: solution-records 네 카드 그림 영역 높이를 같게 — 크롭 높이 CARD_H = 1010 공통(1번 y 120~1130 · 2·3·4번 y 0~1010). 3번은 기존 0~1062 안쪽이라 6번째 줄이 잘리지 않음. AppCard 비율이 780/1010 으로 같아져 이름 줄이 한 높이에 섬
+- 문구 반영 확인(코드 수정 없음): principle-2-card-before 「열지 않으면 알림이 없어요」 취소선 한 줄(16px · 카드 안 오른쪽 여백 16 · 넘침 없음) 1440·1280·768·390·360 · steps mock-caption · value-compare 「소담설렁탕」 스크린샷 확인
+- 증거(운영 빌드 vite preview 4791 · 실제 휠 스크롤 · measure.mjs 아님): scratchpad\qa22\result.json · qa22\*.png
+  - hero 보조 줄 live: 1280·1366·1440·1920 글자 14 · 1줄 · 폭 289 · 간격 8 / 768 14 · 1줄 / 390·360 13 · 1줄
+  - closing 보조 줄: 1280~1920 글자 14 · 1줄 (이전 13) / 768 14 / 390·360 13 · 간격 8
+  - records 이름 줄 y(≥1280 · 카드 폭 320): 1280 → 카드 높이 288 · 이름 y 4칸 모두 같음(19896) · 1366 21221 · 1440 24892 · 1920 29824 (4칸 같음). 모바일 가로 넘김 카드는 같은 비율(폭:높이 = 780:1010)이며 활성 카드 확대(scale)로 getBoundingClientRect 값만 다름
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 1440 hero · records · principles · steps · 390 records · 360 principles(reduced) 스크린샷 눈으로 봄
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:dc7f89a709e07c2c3d5a714f1ce254ae185c0652809aba977cd5bb492fc77627)
+- 재작업: 0
+
+## 라운드 19 · 2026-11-29 · 최종 검수 r18 Minor (rv-78)
+- 화면: 변경 1개(solution-records) · 화면×필수 상태 24칸 유지 · Custom 0개 추가
+- 설치: 없음
+- rv-78: 그림 높이 CARD_H 1010 유지(rv-77 이름 줄 정렬 유지) · 카드마다 시작 위치(y0)를 옮겨 아래 끝이 줄 사이 빈 곳에 오게 함 — 3번 nearby y0 0 → 38(아래 끝 1010 → 1048 · 「좋음」 아래 ~1032 · 줄 구분선 ~1060 사이) · 4번 place y0 0 → 100(아래 끝 1010 → 1110 · 메뉴 칩 아래 ~1035 · 「방문 이력」 제목 위 ~1137 사이 · 위쪽 뒤로 가기 원 아래로 시작) · 1번 home 1130 · 2번 map 1010 은 이미 빈 곳이라 그대로
+- rv-78(보조): 높이 ≤ 800 · 폭 ≥ 1024 에서는 기존 `.rec__card { max-height: 40vh }` 가 카드를 줄여 아래 끝이 줄 한가운데에 걸림(1280×720 의 4번 식당 정보 줄) → 같은 조건에서 `.rec__card::after` 로 카드 바탕색(`--seed-color-bg-layer-default`)으로 사라지는 높이 x12 그러데이션 추가 (scenes.css 맨 끝)
+- 증거(운영 빌드 vite preview 4791 · 실제 휠 스크롤 · measure.mjs 아님): scratchpad\qa23\{1280,1366,1440,1920,768,390,360}-records-{0.5,0.95}.png
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 1920·1440 은 3번 「좋음」 · 4번 칩 온전 / 1280·1366(낮은 화면)은 그러데이션으로 줄이 사라지듯 끝남 / 768·390 은 1 · 2번 카드만 화면에 보여 3 · 4번은 눈으로 못 봄(가로 넘김 · 같은 y0 적용)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:198133aa91b2cd04d47c7fa83020f11188bfc3eeb066db1211770366996da48b)
+- 재작업: 0

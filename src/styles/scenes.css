@@ -213,11 +213,65 @@
     gap: var(--seed-dimension-x5);
   }
 
+  /* rv-73: 정적 배치 PC 도 보조 줄이 버튼 아래 한 줄 */
   .hero__s[data-wide] .hero__s-copy {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--seed-dimension-x4) var(--seed-dimension-x8);
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--seed-dimension-x16) * 10)) auto;
+    column-gap: var(--seed-dimension-x8);
+    row-gap: var(--seed-dimension-x2);
+    align-items: start;
+  }
+
+  .hero__s[data-wide] .hero__s-copy .lead {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .hero__s[data-wide] .hero__s-copy .hero__s-cta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hero__s[data-wide] .hero__s-copy .cap {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* rv-73: hero 버튼–보조 줄 간격 x4 → x2 · 1280 이상 보조 줄 t4 */
+.hero__side .cap {
+  margin-top: calc(var(--seed-dimension-x2) * -1);
+}
+
+.hero__s-copy .cap {
+  margin-top: calc(var(--seed-dimension-x2) * -1);
+}
+
+@media (min-width: 1024px) {
+  .hero__s[data-wide] .hero__s-copy .cap {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__s-copy .cap {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero .cap,
+  .cl .cap {
+    font-size: var(--seed-font-size-t4-static);
+  }
+
+  /* rv-73(나): live 헤더 옆 열 — 보조 줄이 한 줄에 들어오도록 열이 글자 폭까지 넓어진다 */
+  .hero__head {
+    grid-template-columns: minmax(0, 1fr) minmax(calc(var(--seed-dimension-x16) * 4.5), max-content);
+  }
+
+  .hero__side .cap {
+    white-space: nowrap;
   }
 }
 
@@ -2272,5 +2326,17 @@
 
   .rec__card {
     max-height: 40vh;
+  }
+}
+
+/* rv-78: 낮은 화면에서 카드를 높이로 줄여 자르면 아래 끝이 글자 줄 한가운데에 걸릴 수 있다 — 카드 바탕색으로 사라지는 짧은 그러데이션으로 덮는다 */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .rec__card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--seed-dimension-x12);
+    background: linear-gradient(to bottom, transparent, var(--seed-color-bg-layer-default));
+    pointer-events: none;
   }
 }

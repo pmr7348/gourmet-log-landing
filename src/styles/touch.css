@@ -252,6 +252,7 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
     display: grid;
     grid-template-columns: minmax(0, calc(var(--seed-dimension-x16) * 10)) auto;
     column-gap: var(--seed-dimension-x8);
+    row-gap: var(--seed-dimension-x2);
     /* rv-68: 부제 블록과 CTA 블록의 윗변을 같은 선에서 시작한다 */
     align-items: start;
   }

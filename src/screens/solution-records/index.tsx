@@ -10,11 +10,13 @@ import { RvLine } from "../shared/Rv";
 const k = (key: string) => t(`screens.solution-records.default.${key}`);
 const missingLabel = () => t("screens.solution-records.image-missing.record-missing-title");
 /** 기록 목록 · 지도 · 검색 결과 · 장소 상세 — 기기 틀 없이 잘라 낸 앱 화면 카드 */
+/** rv-77: 네 카드 그림 영역 높이를 같게 — 카드 이름 줄이 한 높이에 선다 · rv-78: 시작 위치(y0)를 옮겨 아래 끝이 줄 사이 빈 곳에 오게 (3번 1048 · 4번 1110 · 1번 1130) */
+const CARD_H = 1010;
 const RECORDS = [
-  { n: 1, src: "/assets/app/home.webp", y0: 120, y1: 1130 },
-  { n: 2, src: "/assets/app/map.webp", y0: 0, y1: 1120 },
-  { n: 3, src: "/assets/app/search-results.webp", y0: 0, y1: 1120 },
-  { n: 4, src: "/assets/app/place.webp", y0: 0, y1: 1120 },
+  { n: 1, src: "/assets/app/home.webp", y0: 120, y1: 120 + CARD_H },
+  { n: 2, src: "/assets/app/map.webp", y0: 0, y1: CARD_H },
+  { n: 3, src: "/assets/app/nearby.webp", y0: 38, y1: 38 + CARD_H },
+  { n: 4, src: "/assets/app/place.webp", y0: 100, y1: 100 + CARD_H },
 ] as const;
 
 function RecordCard({ n, src, y0, y1, touch }: (typeof RECORDS)[number] & { touch?: boolean }) {

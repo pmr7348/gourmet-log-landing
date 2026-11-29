@@ -7,7 +7,7 @@ import type { PhoneShot } from "../../components/custom/PhoneMockup3D";
 import { PinnedScene } from "../../components/custom/PinnedScene";
 import { StepList } from "../../components/custom/StepList";
 import { t } from "../../lib/content";
-import { DECOR, useMedia, useMode, useTablet, useWide } from "../../lib/env";
+import { DECOR, useMedia, useMinWidth, useMode, useTablet, useWide } from "../../lib/env";
 import { useScrub } from "../../lib/touch";
 import { easeInOut, easeOut, lerp, seg } from "../../lib/motion";
 import { SafeImg } from "../shared/SafeImg";
@@ -132,11 +132,13 @@ const ZOOM_ASPECT = 684 / 1194;
 
 function PhoneZoom({ label }: { label: string }) {
   const shots = SHOTS();
+  const narrow = !useMinWidth(390);
   return (
     <div className="pz" role="img" aria-label={label}>
       <div className="pz__screen" style={{ aspectRatio: String(ZOOM_ASPECT) }}>
         {shots.map((sh, i) => {
-          const z = ZOOM[i];
+          // rv-72: 창 너비 389 이하(S 작은 쪽)에서 3단계 배너 둘째 줄을 12px 이상으로 — 크롭을 배너 폭(20~760) 안쪽 여유만 남기고 좁힌다
+          const z = narrow && i === 2 ? { x0: 16, x1: 764, y0: 0 } : ZOOM[i];
           const w = z.x1 - z.x0;
           const h = w / ZOOM_ASPECT;
           const imgStyle: CSSProperties = { width: `${((780 / w) * 100).toFixed(3)}%`, left: `${((-z.x0 / w) * 100).toFixed(3)}%`, top: `${((-z.y0 / h) * 100).toFixed(3)}%` };

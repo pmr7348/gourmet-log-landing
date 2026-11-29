@@ -1,0 +1,381 @@
+{
+  "tool": "measure",
+  "tag": "rv-77",
+  "phase": "audit",
+  "screen": "solution-records",
+  "state": "default",
+  "overlay": null,
+  "url": "/solution-records?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:dc7f89a709e07c2c3d5a714f1ce254ae185c0652809aba977cd5bb492fc77627",
+  "measuredAt": "2026-11-29T11:27:25.701Z",
+  "screenshot": "design/04-build/evidence/rv-77--solution-records--default@desktop--audit.png",
+  "elements": [
+    {
+      "selector": ".rec__card",
+      "index": 0,
+      "tag": "div.app-card.rec__card",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 211.6,
+        "width": 305,
+        "height": 394.9
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.app-card.rec__card",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 409.1
+          },
+          "rgb": "rgb(254, 253, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 409.1
+          },
+          "rgb": "rgb(238, 239, 240)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 1.13
+      }
+    },
+    {
+      "selector": ".rec__card",
+      "index": 1,
+      "tag": "div.app-card.rec__card",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 405,
+        "y": 211.6,
+        "width": 305,
+        "height": 394.9
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.app-card.rec__card",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 411,
+            "y": 409.1
+          },
+          "rgb": "rgb(244, 241, 233)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 401,
+            "y": 409.1
+          },
+          "rgb": "rgb(238, 239, 240)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 1.02
+      }
+    },
+    {
+      "selector": ".rec__card",
+      "index": 2,
+      "tag": "div.app-card.rec__card",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 730,
+        "y": 211.6,
+        "width": 305,
+        "height": 394.9
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.app-card.rec__card",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 736,
+            "y": 409.1
+          },
+          "rgb": "rgb(254, 253, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 726,
+            "y": 409.1
+          },
+          "rgb": "rgb(238, 239, 240)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 1.13
+      }
+    },
+    {
+      "selector": ".rec__card",
+      "index": 3,
+      "tag": "div.app-card.rec__card",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 1055,
+        "y": 211.6,
+        "width": 305,
+        "height": 394.9
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "div.app-card.rec__card",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1061,
+            "y": 409.1
+          },
+          "rgb": "rgb(152, 102, 70)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1051,
+            "y": 409.1
+          },
+          "rgb": "rgb(238, 239, 240)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 17.06,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": 4.22
+      }
+    },
+    {
+      "selector": ".rec h3",
+      "index": 0,
+      "tag": "h3.h3",
+      "text": "기록 목록",
+      "disabled": false,
+      "rect": {
+        "x": 80,
+        "y": 622.5,
+        "width": 80.1,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "h3.h3",
+      "backgroundColor": "rgb(247, 248, 249)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 86,
+            "y": 637.4
+          },
+          "rgb": "rgb(27, 29, 33)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 76,
+            "y": 637.4
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 15.87
+      }
+    },
+    {
+      "selector": ".rec h3",
+      "index": 1,
+      "tag": "h3.h3",
+      "text": "지도",
+      "disabled": false,
+      "rect": {
+        "x": 405,
+        "y": 622.5,
+        "width": 37.6,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "h3.h3",
+      "backgroundColor": "rgb(247, 248, 249)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 411,
+            "y": 637.4
+          },
+          "rgb": "rgb(26, 28, 32)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 401,
+            "y": 637.4
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16.05
+      }
+    },
+    {
+      "selector": ".rec h3",
+      "index": 2,
+      "tag": "h3.h3",
+      "text": "근처에서 가본 곳",
+      "disabled": false,
+      "rect": {
+        "x": 730,
+        "y": 622.5,
+        "width": 141.5,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "h3.h3",
+      "backgroundColor": "rgb(247, 248, 249)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 736,
+            "y": 637.4
+          },
+          "rgb": "rgb(26, 28, 32)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 726,
+            "y": 637.4
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16.05
+      }
+    },
+    {
+      "selector": ".rec h3",
+      "index": 3,
+      "tag": "h3.h3",
+      "text": "장소 상세",
+      "disabled": false,
+      "rect": {
+        "x": 1055,
+        "y": 622.5,
+        "width": 80.1,
+        "height": 29.7
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(26, 28, 32)",
+      "textFrom": "h3.h3",
+      "backgroundColor": "rgb(247, 248, 249)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(247, 248, 249)",
+        "from": "section#solution-records.scene-static.scene-gray"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 1061,
+            "y": 637.4
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1051,
+            "y": 637.4
+          },
+          "rgb": "rgb(247, 248, 249)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.05,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}
