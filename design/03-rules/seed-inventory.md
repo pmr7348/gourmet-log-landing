@@ -29,3 +29,5 @@ Accordion · ActionButton · ActionChip · ActionSheet · Article · AspectRatio
 - 모션: `--seed-duration-d3~d6`(.15~.3s) · `--seed-timing-function-enter` · `enter-expressive` · `easing` · `exit`
 - ActionButton variant `neutralSolid` 확인(내비 · 하단 고정 버튼) · Text textStyle `t14StaticBold` · `t12Bold` 등 css/recipes/text.d.ts
 - three 0.187 (node_modules/three) — P4 폰 `.glb`(시안에서는 three 미사용)
+
+- 앱 열기 링크(2026-11-29 확인): ActionButton 은 PrimitiveProps 를 받아 `asChild` 로 `a` 를 감쌀 수 있다(react/lib/components/ActionButton/ActionButton.d.ts · react-primitive/lib). 바깥 링크 표시 = `SuffixIcon`(svg) · 스크린리더 문구 = `VisuallyHidden` — 둘 다 index.d.ts export 확인. `@seed-design/react-icon` 은 설치돼 있지 않다(아이콘은 SVG 를 `svg` prop 으로 전달).

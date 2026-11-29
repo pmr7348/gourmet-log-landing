@@ -3,6 +3,7 @@ import { ActionButton, Icon, ResponsiveDialog, ScaleFeedback, Text } from "@seed
 import { LogoLockup } from "../../components/custom/LogoLockup";
 import { t } from "../../lib/content";
 import { ANCHORS, goTo } from "../../lib/nav";
+import { AppLink } from "../shared/AppLink";
 
 export interface NavMobileProps {
   /** 히어로를 지났는가 */
@@ -14,7 +15,6 @@ export interface NavMobileProps {
   /** touch 연출이 켜져 있는가(전환 · 눌림) — 움직임 줄이기에서는 전환 없이 나타남/사라짐 */
   motion?: boolean;
   tone: "light" | "dark";
-  onSignup: () => void;
 }
 
 function MenuIcon() {
@@ -34,7 +34,7 @@ function CloseIcon() {
 }
 
 /** L-00 모바일 · 태블릿 상단 내비게이션 (<1024) + 메뉴 시트 + 하단 고정 신청 버튼. 상단 버튼은 항상 보조 · 하단 고정 버튼이 주 */
-export function NavMobile({ scrolled, bottomOn: bottomWanted, topHidden = false, motion = true, tone, onSignup }: NavMobileProps) {
+export function NavMobile({ scrolled, bottomOn: bottomWanted, topHidden = false, motion = true, tone }: NavMobileProps) {
   const d = "screens.nav-mobile.default.";
   const state = scrolled ? (tone === "dark" ? "scrolled-dark" : "scrolled") : "default";
   const [open, setOpen] = useState(false);
@@ -47,9 +47,7 @@ export function NavMobile({ scrolled, bottomOn: bottomWanted, topHidden = false,
         <div className="wrap nav__in">
           <LogoLockup label={t(`${d}logo-label`)} alt={t(`${d}logo-alt`)} onClick={() => goTo("hero")} />
           <div className="nav__actions">
-            <ActionButton type="button" size="medium" variant="neutralWeak" className="nav__signup" data-testid="nav-signup" tabIndex={bottomOn || topHidden ? -1 : undefined} aria-hidden={bottomOn || topHidden ? true : undefined} onClick={onSignup}>
-              {t(`screens.nav-mobile.${state}.signup-button-secondary`)}
-            </ActionButton>
+            <AppLink size="medium" variant="neutralWeak" className="nav__signup" testId="nav-signup" tabIndex={bottomOn || topHidden ? -1 : undefined} ariaHidden={bottomOn || topHidden} label={t(`screens.nav-mobile.${state}.signup-button-secondary`)} />
             <ActionButton type="button" size="medium" variant="ghost" layout="iconOnly" className="nav__menu" data-testid="nav-menu-button" aria-label={t(`screens.nav-mobile.${state}.nav-menu-button`)} onClick={() => setOpen(true)}>
               <Icon svg={<MenuIcon />} />
             </ActionButton>
@@ -89,11 +87,7 @@ export function NavMobile({ scrolled, bottomOn: bottomWanted, topHidden = false,
               </ul>
             </ResponsiveDialog.Body>
             <ResponsiveDialog.Footer>
-              <ResponsiveDialog.Action asChild>
-                <ActionButton type="button" variant="brandSolid" size="large" className="mobile-menu__signup" onClick={() => window.setTimeout(onSignup, 200)}>
-                  {t(`${d}mobile-menu-signup`)}
-                </ActionButton>
-              </ResponsiveDialog.Action>
+              <AppLink size="large" variant="brandSolid" className="mobile-menu__signup" testId="mobile-menu-open-app" label={t(`${d}mobile-menu-signup`)} onClick={() => setOpen(false)} />
               <ResponsiveDialog.CloseButton aria-label={t(`${d}mobile-menu-close`)} data-testid="mobile-menu-close">
                 <Icon svg={<CloseIcon />} />
               </ResponsiveDialog.CloseButton>
@@ -102,9 +96,7 @@ export function NavMobile({ scrolled, bottomOn: bottomWanted, topHidden = false,
         </ResponsiveDialog.Positioner>
       </ResponsiveDialog.Root>
       <div className="bottom-cta" data-on={bottomOn ? "1" : "0"} data-motion={motion ? "1" : undefined} data-tone={tone} data-seed-color-mode={mode} aria-hidden={bottomOn ? undefined : true}>
-        <ActionButton type="button" variant="neutralSolid" size="large" className="bottom-cta__button" data-testid="bottom-signup" tabIndex={bottomOn ? 0 : -1} onClick={onSignup}>
-          {t(`screens.nav-mobile.${state === "default" ? "scrolled" : state}.bottom-signup-button`)}
-        </ActionButton>
+        <AppLink size="large" variant="neutralSolid" className="bottom-cta__button" testId="bottom-signup" tabIndex={bottomOn ? 0 : -1} label={t(`screens.nav-mobile.${state === "default" ? "scrolled" : state}.bottom-signup-button`)} />
       </div>
     </>
   );

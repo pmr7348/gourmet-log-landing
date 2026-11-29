@@ -1,8 +1,9 @@
-import { ActionButton, Text } from "@seed-design/react";
+import { Text } from "@seed-design/react";
 import { LogoLockup } from "../../components/custom/LogoLockup";
 import { t } from "../../lib/content";
 import { ANCHORS, goTo } from "../../lib/nav";
 import type { Anchor } from "../../lib/nav";
+import { AppLink } from "../shared/AppLink";
 
 export interface NavProps {
   /** 히어로를 지났는가: 바탕 띠가 생기고 지금 보는 섹션 앵커가 표시된다 */
@@ -12,11 +13,10 @@ export interface NavProps {
   tone: "light" | "dark";
   /** true 면 이 화면의 유일한 신청 버튼(neutralSolid) · false 면 본문 CTA 가 보여 보조(neutralWeak) — pc-06 */
   solid: boolean;
-  onSignup: () => void;
 }
 
 /** L-00 PC 상단 내비게이션 (≥1024) — 앵커 5개 + 신청 버튼 */
-export function Nav({ scrolled, active, tone, solid, onSignup }: NavProps) {
+export function Nav({ scrolled, active, tone, solid }: NavProps) {
   const state = scrolled ? (tone === "dark" ? "scrolled-dark" : "scrolled") : "default";
   return (
     <header className="nav" data-scrolled={scrolled ? "1" : undefined} data-tone={tone} data-seed-color-mode={tone === "dark" ? "dark-only" : "light-only"}>
@@ -42,9 +42,7 @@ export function Nav({ scrolled, active, tone, solid, onSignup }: NavProps) {
             </a>
           ))}
         </nav>
-        <ActionButton type="button" size="small" variant={solid ? "neutralSolid" : "neutralWeak"} className="nav__signup" data-testid="nav-signup" onClick={onSignup}>
-          {t(`screens.nav.${state}.signup-button`)}
-        </ActionButton>
+        <AppLink size="small" variant={solid ? "neutralSolid" : "neutralWeak"} className="nav__signup" testId="nav-signup" label={t(`screens.nav.${state}.signup-button`)} />
       </div>
     </header>
   );

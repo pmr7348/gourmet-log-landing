@@ -27,8 +27,8 @@ seedVersion: 2.6.1
   | 단 수 | 장면마다 2단(문구 + 시각) 또는 꽉 찬 1장 | 모두 1단 세로 |
   | 좌우 여백 | x8(<1280) · x10(≥1280) | x5 |
   | 장면 틀 | 고정(pin) 장면 · 높이 = 길이 × 100vh | 고정 없음 · 자연 높이 |
-  | 신청 버튼 | 상단 내비 버튼 + 본문 CTA(hero · closing) | 상단 보조 버튼 + 하단 고정 버튼 + 본문 CTA |
-  | 내비 | 앵커 5개 + 신청 버튼(≥1024 · 메뉴 버튼은 숨김) | 로고 + 신청 + 메뉴 버튼 |
+  | 앱 열기 버튼 | 상단 내비 버튼 + 본문 CTA(hero · closing) | 상단 보조 버튼 + 하단 고정 버튼 + 본문 CTA |
+  | 내비 | 앵커 5개 + 앱 열기 버튼(≥1024 · 메뉴 버튼은 숨김) | 로고 + 앱 열기 + 메뉴 버튼 |
 
 - 장면 사이 이음은 **배경 리듬**으로 한다: 밝음(1~4) → 어두움(5~6) → 밝음(7~11) → 어두움(12, 남색 밤) → 폼 · 푸터가 같은 남색 그라데이션. 색 전환은 마스크 · 카드 축소(5.7)로 하고 하드 컷 경계선을 두지 않는다(`ref:toss` vis-11 · vis-08).
 - 장면 안: 시각 ↔ 메타 `--seed-dimension-x3` · 제목 ↔ 설명 `--seed-dimension-x1`~`x1_5` · 목록 항목 사이 `--seed-dimension-x10`(단계 목록) (`ui-detail:B`). 섹션 헤더 ↔ 내용 `--seed-dimension-x6`~`x10` (`ui-detail:C`).
@@ -113,15 +113,15 @@ seedVersion: 2.6.1
 - 고정 해제 · 스크럽 · 시간 전환 모두 끄고 **정적 배치**(장면별 `reducedMotion` 이 정본): 모든 단계를 위에서 아래로 펼침, 글자는 최종 선명도, 기록 카드 타일은 모든 구간 1 정지(모바일은 세로 시간 축), 값 바뀜은 최종값과 시작값을 함께 보임, 확장 전 카드(hero)는 확장 전 모습. 연출을 꺼도 정보는 하나도 빠지지 않는다.
 
 ### 5.11 모바일 변환 (<1024)
-- 5.1 의 함수를 쓰지 않고 정적 배치. 순서 · 모든 정보 · 배경 리듬(밝음 → 어두운 시트 → 밝음 → 남색 → 폼)은 유지. 어두운 장면은 **둥근 윗모서리 검정 시트**(`--seed-radius-r6`)로 시작한다. 점 그래픽은 점 수를 줄여 유지(세로 흐름). 하단 고정 신청 버튼은 6 의 기준.
+- 5.1 의 함수를 쓰지 않고 정적 배치. 순서 · 모든 정보 · 배경 리듬(밝음 → 어두운 시트 → 밝음 → 남색 — 폼 장면은 pc-49 로 제거)은 유지. 어두운 장면은 **둥근 윗모서리 검정 시트**(`--seed-radius-r6`)로 시작한다. 점 그래픽은 점 수를 줄여 유지(세로 흐름). 하단 고정 신청 버튼은 6 의 기준.
 
 ### 5.12 성능
 - 화면 밖 장면은 그리기를 멈춘다(IntersectionObserver · rAF 해제). WebGL 컨텍스트 동시 ≤ 2 · DPR ≤ 2. scroll 핸들러 → rAF 한 번에 한 번만 읽고 쓰기(레이아웃 읽기 · 쓰기 섞지 않음). `will-change` 는 지금 움직이는 장면에만. 확장 사진 PC 2400px 이하 webp · LCP 이미지(hero)는 preload · `.glb` 는 Meshopt 압축 ≤ 500KB. 목표: 스크롤 중 프레임 55fps 이상(P5 측정, `llm-inferred`).
 
-## 6. 신청 버튼 모양 (pc-06 결정)
+## 6. 앱 열기 버튼 모양 (pc-06 결정 · pc-48 로 「신청」→「앱 열기」 이름만 바뀜, 모양 규칙 그대로)
 - **주 모양(ActionButton `brandSolid` + 예외 ③)은 본문 CTA(hero · closing)에만** 쓴다. 한 장면에 주 행동은 하나(`ui-detail:F`).
 - PC 상단 내비 버튼: 본문 CTA 가 화면에 보이면 **보조 `neutralWeak`**. 보이지 않는 구간(hero 확장 후 ~ closing 전)에서는 그 화면의 유일한 신청 버튼이라 **`neutralSolid`(밝은 바탕 = 어두운 버튼)**. 어두운 장면에서는 헤더에 다크 모드를 걸어 같은 `neutralSolid` 가 **밝은 버튼으로 뒤집힌다**(CTA 접근 표 · `ref:toss`). closing CTA 가 보이면 다시 `neutralWeak`.
-- 모바일: 상단 버튼은 항상 `neutralWeak`(보조). **하단 고정 버튼**은 hero CTA 가 화면 밖으로 나가면 나타나고 closing CTA · 폼이 보이면 숨는다(pc-22) · 모양 `neutralSolid`(어두운 장면에서 뒤집힘) · 폭 100% · size large.
+- 모바일: 상단 버튼은 항상 `neutralWeak`(보조). **하단 고정 버튼**은 hero CTA 가 화면 밖으로 나가면 나타나고 closing CTA 가 보이면 숨는다(pc-22 · pc-52) · 모양 `neutralSolid`(어두운 장면에서 뒤집힘) · 폭 100% · size large.
 - value-gains 는 읽는 장면이라 CTA 를 두지 않는다.
 
 ## 7. 장면별 소스 · 틀 규칙과 에셋 계획
@@ -150,7 +150,7 @@ seedVersion: 2.6.1
 ## 8. 상태 표현
 - hero · hero-alert · solution-steps · solution-records `image-missing`: 같은 자리의 틀 + 문구(`SafeImg` 방식)로 대체하고 주 행동 · 문장은 제자리에 둔다. closing `image-missing` 은 **밤 도시 렌더 폴백**(`--seed-color-palette-blue-100` 면 + 문구, 핀 · 메모 없음) 위에 4줄 + CTA 를 그대로 둔다. 사진이 핵심인 persona · problem-effects · value-compare 는 공통 규칙(pc-09)으로 처리(필수 상태 아님 · 사용자 결정 2026-11-05).
 - 이미지 · 렌더 실패(기록 카드 썸네일 · 폰 · 밤 도시): 같은 크기 틀 + 문구, 레이아웃 유지.
-- signup: form-invalid(칸 아래 안내 두 개) · form-submitting · form-success · form-duplicate · form-error. 1차 규칙 그대로(점토 아이콘 제거 → SEED `Icon`).
+- signup 화면 · form-* 상태 · 앱 준비중 · 개인정보 다이얼로그는 제거됐다(pc-49 · 2026-11-29). 필수 상태 칸은 screens.json 그대로(화면 15개).
 
 ## 9. Custom 사용 규칙
 - SEED 조합으로 되면 Custom 을 만들지 않는다. Custom 은 `custom-registry.json` 의 18개만. 새로 필요하면 등록 먼저. Custom 안의 색 · 간격 · 모서리는 SEED 토큰만.
@@ -316,7 +316,6 @@ seedVersion: 2.6.1
 | value-compare | [「지금은」 사진 한 장][페르소나 ①: 제목 · 후 타일][②] | [사진 21:9 폭 가득][**페르소나 ① ║ ②** 2단 · 후 타일] | PC(고정 2.2화면) |
 | value-gains | 큰 글자 줄 4줄 · 남색 면 | 같은 4줄 t12 · 가운데 36em | PC(고정 1.4화면) |
 | closing | ▽ 1.5화면: [밤 도시 세로 렌더 · 핀 · 메모 3][4줄][CTA] | ▽ 1.5화면: [렌더 폭 가득 · 메모 3 · 핀 9][4줄 · CTA 가운데] | PC(고정 2.2화면) |
-| signup | 폼 폭 100% | **폼 폭 `calc(var(--seed-dimension-x16) * 8)`(512) 가운데 고정** · 제목 가운데 | 같은 512 가운데 |
 | footer | 한 단 | 2단(로고 ║ 링크) | PC |
 - 카드 · 사진의 가로 점유: 한 줄에 하나만 놓이는 카드 · 사진은 콘텐츠 폭의 **≥ 85%**, 반쪽만 쓰면 옆 칸을 반드시 채운다(2단). qa-09: 카드가 폭 절반만 차지하고 옆이 빈 면 0.
 - **고정 장면 길이(S · M · L)** — PC 의 `lengthScreens`(36화면 합)를 그대로 두지 않는다: S · M 고정은 hero-alert **1.9** · solution-steps 2.4 · closing 1.5 세 곳뿐(합 5.8화면), 한 고정 ≤ **2.5화면**(100svh 기준). L 은 PC 연출을 같은 장면에 쓰되 `lengthScreens × 0.75`(1024×768 에서 스크롤이 막힌 느낌 줄임). problem-gap · persona · background · value 장면은 S · M 에서 고정하지 않는다(진입 신호 + 짧은 스크럽).
@@ -343,7 +342,7 @@ seedVersion: 2.6.1
 | value-compare | 진입: 「지금은」 사진 올라옴 → 제목 **단어 교체**(「지금은」 → 「앱이 나오면」 `WordSwap` 시간 기반 d6 · 카드가 화면 가운데에 든 순간 1회) → 후 타일 올라옴(두 칸 비교 타일은 칸마다 시차 d3×0.5) | — |
 | value-gains | **위치 스크럽 줄 드러남**: 줄마다 p = 줄이 화면 80% → 50% 선을 지나는 비율 · opacity .16 → 1 · translateY `x4` → 0(blur 없음 — 큰 글자 blur 비용) · 끝나면 최종 값 유지 | 줄 독립 |
 | closing | ▽ 1.5화면. p 0~.9 밤 도시 판 scale 1 → 1.08(스크럽) · 핀 켜짐 p 0~.7 순서(opacity · scale .6 → 1) · 메모 카드 p .25 · .45 · .65 에 올라옴 · 4줄 줄 드러남 p .1~.8(위치 스크럽 · blur 없음) · CTA 올라옴 p .85 | 위 값 · 폴백(이미지 실패)은 제자리 |
-| signup · footer | 진입: 폼 카드 올라옴 1회 · 칸 포커스 시 테두리 색 전환 `--seed-duration-d3` · 상태 전환(성공 · 오류) 안내 줄 드러남 | — |
+| footer | 진입 연출 없음(정적) | — |
 
 ### M5. L (1024~1279 · 터치 태블릿 가로 포함) 가벼운 변형
 - PC 연출 그대로(스크럽 · 3D)이되: 고정 길이 `lengthScreens × 0.75` · WebGL DPR ≤ 1.5 · 동시 컨텍스트 1(`(pointer: coarse)` 이면 solution-steps 폰 3D 는 정지 렌더 크로스페이드로 대체 허용 · closing 은 렌더 이미지만) · 호버 전용 반응 없음(눌림 반응으로 대체) · 낮은 높이(768)에서 무대 내용이 `100svh` 안에 들어오게 글자 · 그림을 `max-height` 로 제한(qa-05).
@@ -361,11 +360,11 @@ seedVersion: 2.6.1
 - **구조 영향**: screens.json `solution-records.mobileChange`(「가로 이동 없음 · 세로」)와 다르다 → G2 구조 재승인이 필요할 수 있다(보고에 올림).
 
 ### M8. 하단 고정 신청 버튼 (S · M — 6 절 모바일 문장을 대체)
-- **나타남**: 첫 화면(hero CTA)을 지난 뒤 — hero CTA 윗변이 화면 위로 나가고 **스크롤 위치 ≥ 1.0 × 100svh** 가 되면 · **보이는 구간(show zone)만**: background · persona · problem-gap · problem-effects · solution-principles · value-compare · value-gains. **숨는 구간**: hero · hero-alert · solution-steps · solution-records · closing(CTA 가 본문에 있음) · signup · footer. 구간 판단은 각 장면 `section` 의 IntersectionObserver(윗변이 화면 하단 80% 선 안에 들어오면 그 장면 구간). 메뉴(Dialog)가 열려 있는 동안도 숨김.
+- **나타남**: 첫 화면(hero CTA)을 지난 뒤 — hero CTA 윗변이 화면 위로 나가고 **스크롤 위치 ≥ 1.0 × 100svh** 가 되면 · **보이는 구간(show zone)만**: background · persona · problem-gap · problem-effects · solution-principles · value-compare · value-gains. **숨는 구간**: hero · hero-alert · solution-steps · solution-records · closing(CTA 가 본문에 있음) · footer(signup 은 pc-49 로 제거 — 숨는 구간에서 신청 섹션 항목만 빠짐, pc-52). 구간 판단은 각 장면 `section` 의 IntersectionObserver(윗변이 화면 하단 80% 선 안에 들어오면 그 장면 구간). 메뉴(Dialog)가 열려 있는 동안도 숨김.
 - **전환**: 나타남 = translateY `--seed-dimension-x6` → 0 + opacity 0 → 1 · `--seed-duration-d6` · `--seed-timing-function-enter-expressive` / 숨김 = translateY 0 → `x6` + opacity → 0 · `--seed-duration-d6` · `--seed-timing-function-exit`(끝난 뒤 `pointer-events: none` · `tabIndex -1` · `aria-hidden`). 구간이 빠르게 바뀌어도 마지막 상태로 이어진다(끊기지 않음).
 - **모양**: `neutralSolid` large(높이 `--seed-dimension-x14`) · S 폭 = 콘텐츠 폭 · **M 폭 `calc(var(--seed-dimension-x16) * 6)`(384) 가운데** · 바닥 여백 `calc(var(--seed-dimension-x3) + env(safe-area-inset-bottom, 0px))` · **전체 높이 = 버튼 x14 + 스크림 x3 + 바닥 x3 = 80 이하**(qa-09 ≤ 80 · 실측 76 · rv-70: 이전 표기 x6 스크림 합 92 는 폐기) · 뒤 스크림(그라데이션)은 높이 `--seed-dimension-x3` 로 줄여 **내용을 덮지 않는다**(기존 52% 높이 그라데이션 폐기) · 그림자 `--seed-shadow-s3`.
 - **여백 확보**: show zone 장면의 아래 여백 = `calc(var(--seed-dimension-x14) + var(--seed-dimension-x6))`(80) 이상 — 버튼이 떠 있어도 장면 마지막 줄이 버튼에 가린 채 멈추지 않는다.
-- **중복 제거(qa-09)**: 하단 버튼이 나타나면 **상단 내비 신청 버튼은 숨는다**(opacity 1 → 0 · translateY 0 → `-x2` · d6 · 로고 · 메뉴 버튼만 남음). 하단이 숨으면 상단 버튼이 돌아온다. 첫 화면(hero)에서는 hero CTA(주) + 상단 버튼(보조 `neutralWeak`)만. **첫 화면 이후 화면에 보이는 신청 버튼은 언제나 1개**(closing · signup 의 본문 CTA 는 그 자리가 유일).
+- **중복 제거(qa-09)**: 하단 버튼이 나타나면 **상단 내비 신청 버튼은 숨는다**(opacity 1 → 0 · translateY 0 → `-x2` · d6 · 로고 · 메뉴 버튼만 남음). 하단이 숨으면 상단 버튼이 돌아온다. 첫 화면(hero)에서는 hero CTA(주) + 상단 버튼(보조 `neutralWeak`)만. **첫 화면 이후 화면에 보이는 신청 버튼은 언제나 1개**(closing 의 본문 CTA 는 그 자리가 유일).
 
 ### M9. 눌림 반응 · 상호작용
 - 누를 수 있는 모든 요소(ActionButton · 메뉴 줄 · 링크; 칩 · 배지는 비조작이라 제외): SEED 눌림 규칙을 쓴다 — 요소에 `seed-scale-feedback` 클래스(`@seed-design/css/scale-feedback` 의 `SCALE_FEEDBACK_CLASS_NAME`)를 달면 눌렀을 때 `--seed-feedback-scale`(요소 크기에서 SEED 가 계산)로 줄고 `--seed-duration-pressed-scale`(= d3) · `--seed-timing-function-pressed-scale` 로 움직인다. 이 클래스를 못 다는 Custom 요소만 `transform: scale(.97)` + 같은 두 토큰. SEED 컴포넌트(ActionButton · ResponsiveDialog 등)는 내장이라 따로 쓰지 않는다(초안의 d3/d6 · `easing` 직접 지정은 폐기). 눌림 색은 SEED `pressed` 상태 토큰. 눌림 영역 높이 ≥ `--seed-dimension-x12`(48). 호버 전용 표현 금지(터치).
@@ -408,3 +407,28 @@ seedVersion: 2.6.1
 - `solution-records.default.carousel-position`(새 · 예: 「4장 중 {n}번째」) — 스크린 리더용(화면 표시 없음).
 - `solution-steps.default.steps-progress-label`(새 · 예: 단계 {n} / 3) — 단계 점의 스크린 리더 이름.
 - 기존 키 변경 없음. 확대 카드는 `step-N-popout-*` · 폰 대체 텍스트 `step-N-phone-alt` 를 그대로 쓴다(확대 구간이 바뀌어도 설명이 맞는지 ux-writer 확인).
+
+
+## 부록 — CTA 앱 링크 전환 (2026-11-29 · G2 재승인 18:43 · pc-48 ~ pc-58 반영)
+> 이 부록은 위 문장 중 「신청」 · 「가입 폼」 · 「signup」 을 쓴 모든 곳보다 **우선**한다. 위 본문의 「신청 버튼」은 **앱 열기 버튼**으로 읽는다(주 행동 id `go-signup` → `open-app`). 색 · 단계 · 전환 지점 · 수치 규칙은 그대로.
+
+### L1. 앱 열기 버튼 = 바깥 링크 (`ref:prd` · `usability:예측가능성`)
+- 모양: SEED `ActionButton` + `asChild` 로 **`a` 요소**를 감싼다(`ActionButtonProps extends PrimitiveProps` — `node_modules/@seed-design/react-primitive` 의 `asChild` 확인). `href="https://refeat-xi.vercel.app/home"` · `target="_blank"` · `rel="noopener"`. 버튼이 아니라 링크라 키보드 Enter 로 열리고 가운데 클릭 · 길게 눌러 새 탭 열기가 된다(`usability:자유`). variant · size 는 6 절 · M8 그대로(hero · closing `brandSolid` large · 상단 `neutralWeak`/`neutralSolid` small · 모바일 상단 medium · 하단 고정 `neutralSolid` large).
+- 바깥 링크 표시: 글자 뒤 **`SuffixIcon`**(`@seed-design/react` export 확인) — 바깥 링크 화살표(↗) 인라인 SVG(`aria-hidden`), 크기 `--seed-dimension-x4`, 글자와 간격 `--seed-dimension-x1`, 색은 버튼 글자색 상속. `@seed-design/react-icon` 은 설치돼 있지 않아 SEED 아이콘 패키지 이름은 쓰지 않고 SEED 컴포넌트 `SuffixIcon` 에 SVG 를 넣는다(Custom 아님 · 기존 `MenuIcon` 과 같은 방식).
+- 스크린리더: 링크 안에 `VisuallyHidden`(SEED export 확인) 으로 「새 탭에서 열림」(content.json `common."link.new-tab"`). 버튼 보이는 이름 + 안내가 이어 읽힌다(`usability:정확성`).
+- hover · focus · pressed: 6 절 · M9 의 눌림 규칙 그대로(`:active` scale .97 · SEED pressed 색 · focus ring 은 SEED 기본). 상태 id 는 늘리지 않는다(pc-53). 이동은 새 탭이라 이 탭의 포커스 · 스크롤 위치는 바뀌지 않는다.
+
+### L2. 주 버튼 곁 보조 줄 `cta-note` (hero · closing — 새 탭 · 가입 필요, `usability:오류예방`)
+- 위치: 주 버튼 **바로 아래 한 줄**, 버튼과 간격 `--seed-dimension-x2`, 가운데 정렬은 버튼과 같은 정렬 축.
+- 글자 단계: S · M `--seed-font-size-t3-static` · L · PC `--seed-font-size-t4-static`(M2 캡션 단계와 같은 값 · 본문보다 한 단계 아래) · 굵기 regular. **한 줄**(줄바꿈 없음 · 문구는 ux-writer 가 한 줄에 들어오게 쓴다 · `ui-detail:G`).
+- 색: hero(밝은 면) `--seed-color-fg-neutral-subtle` · closing(어두운 면) 같은 토큰을 **어두운 모드 값**으로(대비 4.5:1 이상 — P5 measure). 주 버튼보다 눈에 띄지 않는다(강조 하나, `ui-detail:F`). 보조 줄은 조작이 아니다(밑줄 · 테두리 없음, `ui-detail:H`).
+- 하단 고정 버튼 · 상단 버튼 곁에는 두지 않는다(버튼 이름 + 새 탭 아이콘으로 충분, 한 화면 보조 문구 하나).
+
+### L3. 모바일 메뉴 시트 (pc-58)
+- 시트 안 앱 열기 링크를 누르면 새 탭을 열고 **같은 탭의 시트는 닫는다**(앵커 누름과 같은 닫힘 · 닫힘 모션 M9 그대로). 돌아오면 메뉴가 닫힌 채 보던 위치 · 하단 고정 버튼의 「메뉴 열림 중 숨김」은 풀려 M8 노출 구간 규칙으로 돌아간다.
+
+### L4. 제거된 것과 유지되는 것 (pc-49 · pc-52 · pc-53)
+- 제거: signup 화면 · 폼(TextField · Checkbox · 폼용 PageBanner · Callout) · form-* 상태 5개 · app-pending-dialog · privacy-dialog · 푸터 개인정보 링크. 겹침 화면은 `mobile-menu` 1종만(ResponsiveDialog). seed-map · visual-spec 에서 해당 항목을 지웠고 custom-registry 에는 원래 해당 항목이 없다.
+- 유지: M8 하단 고정 버튼(show zone 은 그대로 · 숨는 구간에서 신청 섹션 항목만 빠짐) · rv-67 「한 화면 주 버튼 1개」(첫 화면 이후 보이는 앱 열기 버튼 1개 · 보조는 주와 같은 바탕색을 쓰지 않음) · pc-06 변형 규칙(상단 `neutralWeak` ↔ `neutralSolid` · 어두운 장면 다크 모드 뒤집힘).
+- 푸터: 로고 · 서비스 이름 · 문의 이메일만. 개인정보 링크가 없으니 버튼 · 다이얼로그 규칙을 적용하지 않는다(되살림 조건은 pc-51).
+- content.json 변경 목록(ux-writer 용): CTA 라벨(앱 열기) · `cta-note`(hero · closing 한 줄) · 「새 탭에서 열림」 스크린리더 문구 · signup · form-* · 다이얼로그 · 푸터 개인정보 문구 키 삭제.

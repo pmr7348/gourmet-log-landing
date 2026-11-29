@@ -1,3 +1,4 @@
+해결됨 — 라운드 16 PASS (CTA 앱 링크 전환 재검수 · 미해결 Critical/Major 0 · 남은 open 은 Minor rv-72 · rv-73 · rv-74 — review.json 에만)
 해결됨 — 라운드 15 PASS (rv-71 · rv-61 · rv-70 해결 · 남은 open 은 Minor rv-72 하나 — review.json 에만)
 
 # fix-list · 라운드 14 (2차 리디자인 · 모바일 · 태블릿 품질 · 모션 라운드 — 검수 한도 초과 · 사용자 결정 라운드)

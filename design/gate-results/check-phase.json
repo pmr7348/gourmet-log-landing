@@ -3,20 +3,23 @@
   "gate": "status",
   "verdict": "FAIL",
   "exitCode": 1,
-  "passed": 2,
+  "passed": 3,
   "total": 6,
   "failed": [
     {
-      "label": "G2 👤 G2 승인 기록",
+      "label": "G3 👤 G3 승인 기록",
       "errors": [
-        "승인 뒤 G2 산출물이 바뀜 — 다시 /approve G2",
-        "바뀐 파일: design/02-structure/screens.json — 내용 변경",
-        "바뀐 파일: design/02-structure/flows.md — 내용 변경"
+        "승인 뒤 G3 산출물이 바뀜 — 다시 /approve G3",
+        "바뀐 파일: design/03-rules/direction.md — 내용 변경",
+        "바뀐 파일: design/03-rules/design-rules.md — 내용 변경",
+        "바뀐 파일: design/03-rules/seed-map.json — 내용 변경",
+        "바뀐 파일: design/03-rules/visual-spec.json — 내용 변경",
+        "바뀐 파일: design/03-rules/content.json — 기존 값 변경 32개 (version, screens/nav/default/signup-button, screens/nav/scrolled/signup-button, screens/nav/scrolled-dark/signup-button, screens/nav-mobile/default/signup-button-secondary 외 27개) · 키 삭제 69개 (screens/signup/default/eyebrow, screens/signup/default/section-title, screens/signup/default/lead, screens/signup/default/form-label, screens/signup/default/email-label 외 64개) · 키 추가 7개 (common/link.new-tab, notes/hero.default.primary-cta, notes/hero-alert.default.title, notes/closing.default.closing-line-2, notes/closing.default.cta-note 외 2개)"
       ]
     }
   ],
   "waiting": [],
   "held": [],
   "unverified": 0,
-  "at": "2026-11-14T00:20:14+09:00"
+  "at": "2026-11-29T18:47:44+09:00"
 }

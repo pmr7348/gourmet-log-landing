@@ -27,11 +27,20 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralWeak",
-            "size": "small"
+            "size": "small",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-weak"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         }
       ],
       "scrolled": [
@@ -58,12 +67,21 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralSolid",
-            "size": "small"
+            "size": "small",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-solid",
             "--seed-color-fg-neutral-inverted"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         }
       ],
       "scrolled-dark": [
@@ -90,12 +108,21 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralSolid",
-            "size": "small"
+            "size": "small",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-solid",
             "--seed-color-fg-neutral-inverted"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         }
       ]
     },
@@ -115,11 +142,20 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralWeak",
-            "size": "medium"
+            "size": "medium",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-weak"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         },
         {
           "element": "nav-menu-button",
@@ -160,11 +196,20 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralWeak",
-            "size": "medium"
+            "size": "medium",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-weak"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         },
         {
           "element": "nav-menu-button",
@@ -182,7 +227,8 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralSolid",
-            "size": "large"
+            "size": "large",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-solid",
@@ -191,7 +237,15 @@
             "--seed-duration-d6",
             "--seed-timing-function-enter-expressive",
             "--seed-dimension-x14"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         },
         {
           "element": "menu-icon",
@@ -214,11 +268,20 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralWeak",
-            "size": "medium"
+            "size": "medium",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-weak"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         },
         {
           "element": "nav-menu-button",
@@ -236,7 +299,8 @@
           "component": "ActionButton",
           "props": {
             "variant": "neutralSolid",
-            "size": "large"
+            "size": "large",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-bg-neutral-solid",
@@ -245,7 +309,15 @@
             "--seed-duration-d6",
             "--seed-timing-function-enter-expressive",
             "--seed-dimension-x14"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         },
         {
           "element": "menu-icon",
@@ -322,13 +394,22 @@
           "component": "ActionButton",
           "props": {
             "variant": "brandSolid",
-            "size": "large"
+            "size": "large",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-palette-carrot-800",
             "--seed-color-palette-carrot-900",
             "--seed-color-palette-static-white"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         },
         {
           "element": "cta-note",
@@ -338,8 +419,11 @@
             "textStyle": "t3Regular"
           },
           "tokens": [
-            "--seed-color-fg-neutral-subtle"
-          ]
+            "--seed-font-size-t3-static",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2"
+          ],
+          "note": "주 버튼 곁 한 줄 보조(새 탭 · 가입 필요) · 문구는 content.json"
         }
       ],
       "image-missing": [
@@ -380,13 +464,22 @@
           "component": "ActionButton",
           "props": {
             "variant": "brandSolid",
-            "size": "large"
+            "size": "large",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-palette-carrot-800",
             "--seed-color-palette-carrot-900",
             "--seed-color-palette-static-white"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
         }
       ]
     },
@@ -1076,13 +1169,36 @@
           "component": "ActionButton",
           "props": {
             "variant": "brandSolid",
-            "size": "large"
+            "size": "large",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-palette-carrot-800",
             "--seed-color-palette-carrot-900",
             "--seed-color-palette-static-white"
-          ]
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
+        },
+        {
+          "element": "cta-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-font-size-t3-static",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2"
+          ],
+          "note": "주 버튼 곁 한 줄 보조(새 탭 · 가입 필요) · 어두운 면이라 밝은 모드 muted 대신 --seed-color-fg-neutral-subtle 을 어두운 면 값으로(대비 4.5 이상 measure)"
         }
       ],
       "image-missing": [
@@ -1109,232 +1225,36 @@
           "component": "ActionButton",
           "props": {
             "variant": "brandSolid",
-            "size": "large"
+            "size": "large",
+            "asChild": true
           },
           "tokens": [
             "--seed-color-palette-carrot-800",
             "--seed-color-palette-carrot-900",
             "--seed-color-palette-static-white"
-          ]
-        }
-      ]
-    },
-    "signup": {
-      "default": [
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home",
+            "target": "_blank",
+            "rel": "noopener",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
+          }
+        },
         {
-          "element": "section-title",
+          "element": "cta-note",
           "kind": "seed",
           "component": "Text",
-          "tokens": [
-            "--seed-font-size-t13-static",
-            "--seed-font-weight-bold"
-          ]
-        },
-        {
-          "element": "email-field",
-          "kind": "seed",
-          "component": "TextField",
-          "tokens": [
-            "--seed-color-stroke-neutral-muted"
-          ]
-        },
-        {
-          "element": "consent-checkbox",
-          "kind": "seed",
-          "component": "Checkbox"
-        },
-        {
-          "element": "persona-hint-chip",
-          "kind": "seed",
-          "component": "Chip",
-          "tokens": [
-            "--seed-color-bg-neutral-weak"
-          ]
-        },
-        {
-          "element": "submit-button",
-          "kind": "seed",
-          "component": "ActionButton",
           "props": {
-            "variant": "brandSolid",
-            "size": "large"
+            "textStyle": "t3Regular"
           },
           "tokens": [
-            "--seed-color-bg-brand-solid"
-          ]
-        },
-        {
-          "element": "app-download-button",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "neutralOutline",
-            "size": "large"
-          }
-        },
-        {
-          "element": "app-pending-dialog",
-          "kind": "seed",
-          "component": "ResponsiveDialog",
-          "tokens": [
-            "--seed-color-bg-layer-floating"
-          ]
-        },
-        {
-          "element": "privacy-dialog",
-          "kind": "seed",
-          "component": "ContentDialog",
-          "tokens": [
-            "--seed-color-bg-layer-floating"
-          ]
-        }
-      ],
-      "form-invalid": [
-        {
-          "element": "email-field",
-          "kind": "seed",
-          "component": "TextField",
-          "tokens": [
-            "--seed-color-stroke-neutral-muted"
-          ]
-        },
-        {
-          "element": "consent-checkbox",
-          "kind": "seed",
-          "component": "Checkbox"
-        },
-        {
-          "element": "submit-button",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "brandSolid",
-            "size": "large"
-          },
-          "tokens": [
-            "--seed-color-bg-brand-solid"
-          ]
-        },
-        {
-          "element": "field-error",
-          "kind": "seed",
-          "component": "Field",
-          "tokens": [
-            "--seed-color-fg-critical"
-          ]
-        },
-        {
-          "element": "consent-error",
-          "kind": "seed",
-          "component": "Field",
-          "tokens": [
-            "--seed-color-fg-critical"
-          ]
-        }
-      ],
-      "form-submitting": [
-        {
-          "element": "email-field",
-          "kind": "seed",
-          "component": "TextField",
-          "tokens": [
-            "--seed-color-stroke-neutral-muted"
-          ]
-        },
-        {
-          "element": "consent-checkbox",
-          "kind": "seed",
-          "component": "Checkbox"
-        },
-        {
-          "element": "submit-button-pending",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "brandSolid",
-            "size": "large"
-          },
-          "tokens": [
-            "--seed-color-bg-brand-solid"
-          ]
-        },
-        {
-          "element": "pending-indicator",
-          "kind": "seed",
-          "component": "LoadingIndicator"
-        }
-      ],
-      "form-success": [
-        {
-          "element": "success-callout",
-          "kind": "seed",
-          "component": "Callout",
-          "tokens": [
-            "--seed-color-bg-positive-weak"
-          ]
-        },
-        {
-          "element": "success-icon",
-          "kind": "seed",
-          "component": "Icon",
-          "tokens": [
-            "--seed-color-fg-brand",
-            "--seed-dimension-x12"
-          ]
-        }
-      ],
-      "form-duplicate": [
-        {
-          "element": "email-field",
-          "kind": "seed",
-          "component": "TextField",
-          "tokens": [
-            "--seed-color-stroke-neutral-muted"
-          ]
-        },
-        {
-          "element": "duplicate-banner",
-          "kind": "seed",
-          "component": "PageBanner",
-          "props": {
-            "variant": "weak",
-            "tone": "warning"
-          },
-          "tokens": [
-            "--seed-color-bg-warning-weak"
-          ]
-        },
-        {
-          "element": "use-other-email-button",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "neutralSolid",
-            "size": "large"
-          }
-        }
-      ],
-      "form-error": [
-        {
-          "element": "error-banner",
-          "kind": "seed",
-          "component": "PageBanner",
-          "props": {
-            "variant": "weak",
-            "tone": "critical"
-          },
-          "tokens": [
-            "--seed-color-bg-critical-weak"
-          ]
-        },
-        {
-          "element": "retry-button",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "neutralSolid",
-            "size": "large"
-          }
+            "--seed-font-size-t3-static",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2"
+          ],
+          "note": "주 버튼 곁 한 줄 보조(새 탭 · 가입 필요) · 어두운 면이라 밝은 모드 muted 대신 --seed-color-fg-neutral-subtle 을 어두운 면 값으로(대비 4.5 이상 measure)"
         }
       ]
     },
@@ -1356,23 +1276,6 @@
           "tokens": [
             "--seed-font-size-t4-static",
             "--seed-color-fg-neutral-muted"
-          ]
-        },
-        {
-          "element": "privacy-link",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "ghost",
-            "size": "small"
-          }
-        },
-        {
-          "element": "privacy-dialog",
-          "kind": "seed",
-          "component": "ContentDialog",
-          "tokens": [
-            "--seed-color-bg-layer-floating"
           ]
         }
       ]

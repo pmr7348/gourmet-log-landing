@@ -177,6 +177,15 @@
 | ux-auditor | /audit final (라운드 14 — 좁힌 재검수) | 2026-11-14T00:41:56+09:00 | 2026-11-14T00:51:52+09:00 | - | check-audit-output PASS · check-review FAIL (Major rv-71 — rv-66 수정 부작용) |
 | prototype-builder | /build 수정 라운드 15 (rv-71 · rv-61) | 2026-11-14T07:26:25+09:00 | 2026-11-14T07:40:49+09:00 | - | capture PASS 61장 · tsc/build/lint PASS |
 | ux-auditor | /audit final (라운드 15 — 좁힌 재검수) | 2026-11-14T07:40:53+09:00 | 2026-11-14T07:44:26+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-72 남음) |
+| structure-builder | /structure (CTA 앱 링크 전환 · 신청 폼 제거) | 2026-11-29T18:30:27+09:00 | 2026-11-29T18:32:33+09:00 | - | check-contract PASS |
+| ux-auditor | /audit precheck (회차 11 — CTA 앱 링크 전환) | 2026-11-29T18:32:33+09:00 | 2026-11-29T18:36:01+09:00 | - | check-audit-output PASS · 미해결 Major 2 (pc-54 · pc-55) |
+| structure-builder | /structure (precheck 회차 11 반영 pc-54~59) | 2026-11-29T18:39:07+09:00 | 2026-11-29T18:40:15+09:00 | - | check-contract PASS |
+| ux-auditor | /audit precheck (회차 12 — 좁힌 재점검) | 2026-11-29T18:40:15+09:00 | 2026-11-29T18:42:12+09:00 | - | check-audit-output PASS · 미해결 Major 0 |
+| ux-writer | /write-copy (앱 링크 전환 · 사실 대조) | 2026-11-29T18:43:52+09:00 | 2026-11-29T18:45:22+09:00 | - | lint-copy PASS |
+| rules-builder | /rules (앱 링크 전환 · 부록 L1~L4) | 2026-11-29T18:43:52+09:00 | 2026-11-29T18:46:00+09:00 | - | check-rules PASS |
+| rules-builder | /rules (seed-map 키 이름 content 와 맞춤) | 2026-11-29T18:46:16+09:00 | 2026-11-29T18:46:31+09:00 | - | check-rules PASS |
+| prototype-builder | /build 라운드 16 (CTA 앱 링크 전환 · 신청 폼 제거) | 2026-11-29T18:47:44+09:00 | 2026-11-29T18:53:09+09:00 | - | capture PASS 43장 · tsc/build/lint · coverage PASS |
+| ux-auditor | /audit final (라운드 16 — 앱 링크 전환) | 2026-11-29T18:53:09+09:00 | 2026-11-29T19:00:20+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-72 · 73 · 74) |
 
 ## 하네스 개선 후보
 - capture-refs 에 스크롤 구간별 연속 캡처 모드가 없다. 스크롤 연출 사이트(premotio 등)는 전체 페이지 한 장으로는 히어로 아래가 비어 찍힌다. 이번에는 일회용 스크립트(휠 스크롤 · 스크롤 요소 자동 탐지(Lenis `main` 등) · 쿠키 동의 글자 클릭)로 찍어 inbox 에 직접 캡처로 넣었다.

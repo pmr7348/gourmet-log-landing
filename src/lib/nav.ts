@@ -25,10 +25,5 @@ export function goTo(id: string) {
   window.scrollTo({ top, behavior: behavior() });
 }
 
-/** 출시 알림 받기: 이메일을 받지 않고 신청 폼으로 이동해 이메일 칸에 포커스 */
-export function goSignup() {
-  const el = document.getElementById("signup");
-  if (!el) return;
-  el.scrollIntoView({ behavior: behavior(), block: "start" });
-  window.setTimeout(() => document.querySelector<HTMLInputElement>('[data-testid="signup-email"]')?.focus({ preventScroll: true }), 500);
-}
+/** 앱 열기 버튼이 여는 바깥 주소 (design-rules 부록 L1) */
+export const APP_URL = "https://refeat-xi.vercel.app/home";

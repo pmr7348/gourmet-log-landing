@@ -225,92 +225,6 @@
       ]
     },
     {
-      "screen": "signup",
-      "state": "default",
-      "url": "/signup?state=default",
-      "scenario": "signup.default",
-      "viewport": [
-        "desktop",
-        "mobile"
-      ],
-      "overlays": [
-        {
-          "id": "app-pending-dialog",
-          "kind": "dialog",
-          "open": {
-            "steps": [
-              {
-                "click": "app-download-button"
-              }
-            ],
-            "waitFor": "app-pending-dialog"
-          }
-        },
-        {
-          "id": "privacy-dialog",
-          "kind": "dialog",
-          "open": {
-            "steps": [
-              {
-                "click": "signup-consent-detail"
-              }
-            ],
-            "waitFor": "privacy-dialog"
-          }
-        }
-      ]
-    },
-    {
-      "screen": "signup",
-      "state": "form-invalid",
-      "url": "/signup?state=form-invalid",
-      "scenario": "signup.form-invalid",
-      "viewport": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
-      "screen": "signup",
-      "state": "form-submitting",
-      "url": "/signup?state=form-submitting",
-      "scenario": "signup.form-submitting",
-      "viewport": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
-      "screen": "signup",
-      "state": "form-success",
-      "url": "/signup?state=form-success",
-      "scenario": "signup.form-success",
-      "viewport": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
-      "screen": "signup",
-      "state": "form-duplicate",
-      "url": "/signup?state=form-duplicate",
-      "scenario": "signup.form-duplicate",
-      "viewport": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
-      "screen": "signup",
-      "state": "form-error",
-      "url": "/signup?state=form-error",
-      "scenario": "signup.form-error",
-      "viewport": [
-        "desktop",
-        "mobile"
-      ]
-    },
-    {
       "screen": "footer",
       "state": "default",
       "url": "/footer?state=default",
@@ -318,20 +232,6 @@
       "viewport": [
         "desktop",
         "mobile"
-      ],
-      "overlays": [
-        {
-          "id": "privacy-dialog",
-          "kind": "dialog",
-          "open": {
-            "steps": [
-              {
-                "click": "footer-privacy-link"
-              }
-            ],
-            "waitFor": "privacy-dialog"
-          }
-        }
       ]
     }
   ]

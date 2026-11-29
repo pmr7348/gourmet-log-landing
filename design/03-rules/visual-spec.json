@@ -56,6 +56,10 @@
         "pc-28": {
           "value": "고정 장면 진행 눈금(SceneProgressRuler) — PC 만 · 비조작",
           "source": "llm-inferred"
+        },
+        "open-app-link": {
+          "value": "바깥 링크 버튼: ActionButton asChild + a(target=_blank · rel=noopener) · SuffixIcon 바깥 링크 화살표(크기 --seed-dimension-x4, 글자와 간격 --seed-dimension-x1) · 스크린리더 「새 탭에서 열림」(common.\"link.new-tab\") VisuallyHidden · 보조 줄 cta-note: --seed-font-size-t3-static · --seed-color-fg-neutral-subtle · 버튼과 --seed-dimension-x2 아래",
+          "source": "ds-spec"
         }
       }
     },
@@ -111,93 +115,10 @@
         "touch-press": {
           "value": "누를 수 있는 요소 :active scale .97 + SEED pressed 색 · 들어감 --seed-duration-d3 · 나옴 --seed-duration-d6 · --seed-timing-function-easing · 눌림 영역 높이 ≥ --seed-dimension-x12",
           "source": "ui-detail:H"
-        }
-      }
-    },
-    "signup": {
-      "rulesApplied": [
-        "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H"
-      ],
-      "section": {
-        "between": {
-          "value": "--seed-dimension-x16",
-          "source": "ui-detail:C"
         },
-        "header-to-content": {
-          "value": "--seed-dimension-x4",
-          "source": "ui-detail:C"
-        }
-      },
-      "alignment": {
-        "left": {
-          "value": "--gutter(= --seed-dimension-x5 / x8 / x10)",
-          "source": "ui-detail:D"
-        },
-        "exceptions": [
-          {
-            "what": "배경 · 실사 카드 full-bleed",
-            "full-bleed": true
-          }
-        ]
-      },
-      "components": {
-        "TextField": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "Checkbox": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "ActionButton": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "ResponsiveDialog": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "ContentDialog": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "PageBanner": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "Callout": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        }
-      },
-      "uncataloged": [],
-      "notes": {
-        "touch-motion": {
-          "value": "touch: M 폼 폭 calc(--seed-dimension-x16*8) 가운데 · 진입 폼 카드 올라옴 1회 · 포커스 테두리 색 전환 --seed-duration-d3",
-          "source": "llm-inferred"
-        },
-        "touch-type-steps": {
-          "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
-          "source": "ui-detail:A"
+        "open-app-link": {
+          "value": "바깥 링크 버튼: ActionButton asChild + a(target=_blank · rel=noopener) · SuffixIcon 바깥 링크 화살표(크기 --seed-dimension-x4, 글자와 간격 --seed-dimension-x1) · 스크린리더 「새 탭에서 열림」(common.\"link.new-tab\") VisuallyHidden · 보조 줄 cta-note: --seed-font-size-t3-static · --seed-color-fg-neutral-subtle · 버튼과 --seed-dimension-x2 아래",
+          "source": "ds-spec"
         }
       }
     },
@@ -231,13 +152,7 @@
         ]
       },
       "components": {
-        "ActionButton": {
-          "kind": "seed",
-          "internal": {
-            "source": "ds-spec"
-          }
-        },
-        "ContentDialog": {
+        "Text": {
           "kind": "seed",
           "internal": {
             "source": "ds-spec"
@@ -249,6 +164,10 @@
         "touch-motion": {
           "value": "touch: M 2단(로고 ║ 링크)",
           "source": "llm-inferred"
+        },
+        "links": {
+          "value": "푸터 개인정보 링크 · 다이얼로그 제거(pc-49). 이메일 문의 줄만 남김",
+          "source": "prd"
         }
       }
     },
@@ -353,6 +272,10 @@
         "touch-type-steps": {
           "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
           "source": "ui-detail:A"
+        },
+        "open-app-link": {
+          "value": "바깥 링크 버튼: ActionButton asChild + a(target=_blank · rel=noopener) · SuffixIcon 바깥 링크 화살표(크기 --seed-dimension-x4, 글자와 간격 --seed-dimension-x1) · 스크린리더 「새 탭에서 열림」(common.\"link.new-tab\") VisuallyHidden · 보조 줄 cta-note: --seed-font-size-t3-static · --seed-color-fg-neutral-subtle · 버튼과 --seed-dimension-x2 아래",
+          "source": "ds-spec"
         }
       }
     },
@@ -1229,6 +1152,10 @@
         "touch-type-steps": {
           "value": "글자 단계 S/M: 본문 --seed-font-size-t5-static / t6-static · 캡션 t3 / t4 · stmt t10 / t12 · h2 t10 / t12 · 장면 위아래 여백 --seed-dimension-x12 / x16 · 빈 면 ≤ 화면 높이 40% (design-rules 부록 M2)",
           "source": "ui-detail:A"
+        },
+        "open-app-link": {
+          "value": "바깥 링크 버튼: ActionButton asChild + a(target=_blank · rel=noopener) · SuffixIcon 바깥 링크 화살표(크기 --seed-dimension-x4, 글자와 간격 --seed-dimension-x1) · 스크린리더 「새 탭에서 열림」(common.\"link.new-tab\") VisuallyHidden · 보조 줄 cta-note: --seed-font-size-t3-static · --seed-color-fg-neutral-subtle · 버튼과 --seed-dimension-x2 아래",
+          "source": "ds-spec"
         }
       }
     }

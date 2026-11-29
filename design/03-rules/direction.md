@@ -21,3 +21,5 @@
 - **고정 장면 진행 표시(pc-28 ②) 결정: 둔다 — PC 만.** 왼쪽 가장자리 세로 눈금 12칸(장면 수) · 지금 장면 칸이 길어지고 진행값만큼 찬다 · 비조작(테두리 · 그림자 · 눌림 없음) · 어두운 장면에서 색 반전 · 모바일 없음(ref:toss ux-13).
 - pc-09: 이미지 · 3D 실패 → 틀 + 문구(SafeImg · 도식 틀), 움직임 줄이기 → 정적 배치.
 - three.js 는 쓰지 않는다. problem-gap 은 CSS 3D(perspective + rotateX) 카드 판, closing 은 렌더 이미지 + DOM 핀 · 메모 카드. 폰 렌더는 시안에서 Blender v2 정지 렌더(`solution-phone-step{1,2,3-visit}`)이고 `.glb` 라이브 폰은 P4. 스크롤은 순수 JS(rAF) 진행값 — GSAP · Lenis 는 P4 설치(design-rules 모션 절).
+
+- **2026-11-29 G2 재승인 반영(방향 A 유지)**: 모든 주 행동이 `go-signup` → `open-app`(새 탭 바깥 링크)으로 바뀌었고 signup 화면 · 폼 · 앱 준비중 · 개인정보 다이얼로그가 제거됐다. 시안(`src/preview/`)은 다시 만들지 않는다(버리는 코드 · 방향 차이와 무관). 규칙은 design-rules.md 부록 「CTA 앱 링크 전환」 L1~L4.

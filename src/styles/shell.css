@@ -1,4 +1,4 @@
-/* 내비 · 하단 고정 버튼 · 진행 눈금 · 신청 폼 · 푸터 (L-00 · L-07 · L-08). 값은 SEED 토큰만 */
+/* 내비 · 하단 고정 버튼 · 진행 눈금 · 푸터 (L-00 · L-08). 값은 SEED 토큰만 */
 
 /* ── 내비 ── 어두운 장면에서는 헤더에 data-seed-color-mode="dark-only" 가 걸려 같은 토큰이 다크 값으로 뒤집힌다 */
 .nav {
@@ -231,202 +231,7 @@
   }
 }
 
-/* ── L-07 신청 폼 — closing 남색 밤에서 이어지는 같은 남색 그라데이션(다크 값 blue-100 → blue-200) ── */
-.signup {
-  background: linear-gradient(180deg, var(--seed-color-palette-blue-100) 0%, var(--seed-color-palette-blue-200) 100%);
-  padding-block: var(--seed-dimension-x16);
-}
-
-@media (min-width: 1024px) {
-  .signup {
-    padding-block: calc(var(--seed-dimension-x16) * 1.5);
-  }
-}
-
-.signup__grid {
-  display: grid;
-  gap: var(--seed-dimension-x8);
-}
-
-@media (min-width: 1024px) {
-  .signup__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--seed-dimension-x16);
-    align-items: center;
-  }
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-[class].signup__lead {
-  margin-top: var(--seed-dimension-x4);
-  text-wrap: balance;
-  word-break: keep-all;
-  color: var(--seed-color-fg-neutral-muted);
-}
-
-.signup__card {
-  padding: var(--seed-dimension-x6);
-  border-radius: var(--seed-radius-r6);
-  background: var(--seed-color-bg-layer-default);
-  color: var(--seed-color-fg-neutral);
-  box-shadow: var(--seed-shadow-s3);
-}
-
-@media (min-width: 768px) {
-  .signup__card {
-    padding: var(--seed-dimension-x8);
-  }
-}
-
-.signup-form {
-  display: grid;
-  gap: var(--seed-dimension-x5);
-}
-
-.signup-form__consent {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--seed-dimension-x1);
-}
-
-[class].signup-form__detail {
-  margin-left: calc(var(--seed-dimension-x7) - var(--seed-dimension-x3_5));
-  /* 누르는 영역(44)은 그대로 두고 글자만 동의 줄에 바짝 붙인다 — 위로 당긴 만큼 아래 간격을 더 둔다 (rv-18) */
-  margin-top: calc(-1 * var(--seed-dimension-x3));
-  margin-bottom: calc(-1 * var(--seed-dimension-x3));
-  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-}
-
-[class].signup-form__consent .seed-checkbox__root,
-[class].signup-form__test .seed-checkbox__root {
-  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-  align-items: center;
-}
-
-.signup-form__test,
-.signup-form__persona {
-  display: grid;
-  gap: var(--seed-dimension-x2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.signup-form__legend {
-  padding: 0;
-  margin-bottom: var(--seed-dimension-x2);
-}
-
-.signup-form__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--seed-dimension-x2);
-}
-
-.signup-form__chips [class].seed-chip__root {
-  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-}
-
-[class].signup-form__hint {
-  color: var(--seed-color-fg-neutral-muted);
-}
-
-.signup-form__submit {
-  width: 100%;
-}
-
-.signup-form__pending {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--seed-dimension-x2);
-  color: var(--seed-color-fg-neutral-muted);
-}
-
-[class].signup-form__banner {
-  border-radius: var(--seed-radius-r4);
-}
-
-.signup__app {
-  display: grid;
-  gap: var(--seed-dimension-x3);
-  margin-top: var(--seed-dimension-x6);
-  padding-top: var(--seed-dimension-x6);
-  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
-}
-
-[class].signup__app-lead {
-  color: var(--seed-color-fg-neutral-muted);
-}
-
-.signup__app > button {
-  width: 100%;
-}
-
-.signup-success {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--seed-dimension-x4);
-}
-
-.signup-success__callout {
-  width: 100%;
-}
-
-/* 성공 안내 두 문장은 줄을 나눠 보인다 (rv-17) */
-.signup-success__callout .signup-success__line {
-  display: block;
-}
-
-.signup-success__callout .signup-success__line + .signup-success__line {
-  margin-top: var(--seed-dimension-x2);
-}
-
-.app-pending__footer,
-.privacy .privacy__list {
-  display: grid;
-  gap: var(--seed-dimension-x2);
-}
-
-.app-pending__primary,
-.app-pending__secondary {
-  width: 100%;
-}
-
-.privacy__list {
-  gap: var(--seed-dimension-x4);
-}
-
-.privacy__row {
-  display: grid;
-  gap: var(--seed-dimension-x1);
-}
-
-[class].privacy__body {
-  color: var(--seed-color-fg-neutral-muted);
-}
-
-.spinner {
-  width: var(--seed-dimension-x5);
-  height: var(--seed-dimension-x5);
-  animation: spin 0.9s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ── L-08 푸터 — 신청 폼과 같은 남색 ── */
+/* ── L-08 푸터 — closing 밤 아래 같은 남색 ── */
 .footer {
   padding-block: var(--seed-dimension-x10);
   background: var(--seed-color-palette-blue-200);
@@ -473,11 +278,6 @@
   min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
 }
 
-[class].footer__privacy {
-  min-height: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-  min-width: calc(var(--seed-dimension-x10) + var(--seed-dimension-x1));
-}
-
 @media (min-width: 1024px) {
   .footer__inner {
     grid-template-columns: 1fr auto;
@@ -492,4 +292,15 @@
 /* 메뉴 시트가 열려 있는 동안은 상단 바의 신청 버튼을 감춘다 — 시트 아래 신청 버튼과 같은 행동이 두 곳에서 강조되지 않게 (rv-21) */
 .nav--mobile[data-menu-open] .nav__signup {
   visibility: hidden;
+}
+
+/* 앱 열기 링크 — 글자 뒤 바깥 링크 화살표(↗): 크기 x4 · 글자와 간격 x1 · 색은 글자색 상속 (design-rules 부록 L1) */
+a[class].seed-action-button {
+  text-decoration: none;
+}
+
+a[class].seed-action-button > svg {
+  width: var(--seed-dimension-x4);
+  height: var(--seed-dimension-x4);
+  margin-inline-start: var(--seed-dimension-x1);
 }

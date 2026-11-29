@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { LandingData } from "../lib/api";
 import { StillContext } from "../lib/env";
-import { goSignup } from "../lib/nav";
 import { Nav } from "./nav";
 import { NavMobile } from "./nav-mobile";
 import { Hero } from "./hero";
@@ -16,10 +15,9 @@ import { SolutionRecords } from "./solution-records";
 import { ValueCompare } from "./value-compare";
 import { ValueGains } from "./value-gains";
 import { Closing } from "./closing";
-import { Signup } from "./signup";
 import { Footer } from "./footer";
 
-const IDS = ["nav", "nav-mobile", "hero", "hero-alert", "background", "persona", "problem-gap", "problem-effects", "solution-steps", "solution-principles", "solution-records", "value-compare", "value-gains", "closing", "signup", "footer"] as const;
+const IDS = ["nav", "nav-mobile", "hero", "hero-alert", "background", "persona", "problem-gap", "problem-effects", "solution-steps", "solution-principles", "solution-records", "value-compare", "value-gains", "closing", "footer"] as const;
 export type ScreenId = (typeof IDS)[number];
 export const isScreenId = (id: string): id is ScreenId => (IDS as readonly string[]).includes(id);
 
@@ -37,7 +35,7 @@ export function ScreenPage({ id, data }: { id: ScreenId; data: LandingData }) {
     case "nav":
       body = (
         <>
-          <Nav scrolled={scrolled} active={scrolled ? (dark ? "problem" : "persona") : null} tone={dark ? "dark" : "light"} solid={scrolled} onSignup={goSignup} />
+          <Nav scrolled={scrolled} active={scrolled ? (dark ? "problem" : "persona") : null} tone={dark ? "dark" : "light"} solid={scrolled} />
           {below}
         </>
       );
@@ -45,7 +43,7 @@ export function ScreenPage({ id, data }: { id: ScreenId; data: LandingData }) {
     case "nav-mobile":
       body = (
         <>
-          <NavMobile scrolled={scrolled} bottomOn={scrolled} tone={dark ? "dark" : "light"} onSignup={goSignup} />
+          <NavMobile scrolled={scrolled} bottomOn={scrolled} tone={dark ? "dark" : "light"} />
           {below}
         </>
       );
@@ -85,9 +83,6 @@ export function ScreenPage({ id, data }: { id: ScreenId; data: LandingData }) {
       break;
     case "closing":
       body = <Closing />;
-      break;
-    case "signup":
-      body = <Signup draft={data.draft} />;
       break;
     case "footer":
       body = <Footer />;

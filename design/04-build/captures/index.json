@@ -1,6 +1,6 @@
 {
-  "codeHash": "sha256:8e3b2c29575999eca41e126abc52efaf8a1298157b79e30d53bc4c0c5f749473",
-  "capturedAt": "2026-11-13T22:40:28.362Z",
+  "codeHash": "sha256:79c4a7ddcc05ed6c5c61a512ac596d4af1b74f5212503f22dda7ad6b3025444c",
+  "capturedAt": "2026-11-29T09:52:36.595Z",
   "viewports": {
     "desktop": {
       "width": 1440,
@@ -303,126 +303,6 @@
       "viewport": "mobile"
     },
     {
-      "screen": "signup",
-      "state": "default",
-      "url": "/signup?state=default",
-      "file": "design/04-build/captures/signup--default@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "default",
-      "overlay": "app-pending-dialog",
-      "kind": "dialog",
-      "url": "/signup?state=default",
-      "file": "design/04-build/captures/signup--default--app-pending-dialog@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "default",
-      "overlay": "privacy-dialog",
-      "kind": "dialog",
-      "url": "/signup?state=default",
-      "file": "design/04-build/captures/signup--default--privacy-dialog@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "default",
-      "url": "/signup?state=default",
-      "file": "design/04-build/captures/signup--default@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "default",
-      "overlay": "app-pending-dialog",
-      "kind": "dialog",
-      "url": "/signup?state=default",
-      "file": "design/04-build/captures/signup--default--app-pending-dialog@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "default",
-      "overlay": "privacy-dialog",
-      "kind": "dialog",
-      "url": "/signup?state=default",
-      "file": "design/04-build/captures/signup--default--privacy-dialog@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "form-invalid",
-      "url": "/signup?state=form-invalid",
-      "file": "design/04-build/captures/signup--form-invalid@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "form-invalid",
-      "url": "/signup?state=form-invalid",
-      "file": "design/04-build/captures/signup--form-invalid@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "form-submitting",
-      "url": "/signup?state=form-submitting",
-      "file": "design/04-build/captures/signup--form-submitting@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "form-submitting",
-      "url": "/signup?state=form-submitting",
-      "file": "design/04-build/captures/signup--form-submitting@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "form-success",
-      "url": "/signup?state=form-success",
-      "file": "design/04-build/captures/signup--form-success@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "form-success",
-      "url": "/signup?state=form-success",
-      "file": "design/04-build/captures/signup--form-success@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "form-duplicate",
-      "url": "/signup?state=form-duplicate",
-      "file": "design/04-build/captures/signup--form-duplicate@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "form-duplicate",
-      "url": "/signup?state=form-duplicate",
-      "file": "design/04-build/captures/signup--form-duplicate@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "signup",
-      "state": "form-error",
-      "url": "/signup?state=form-error",
-      "file": "design/04-build/captures/signup--form-error@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "signup",
-      "state": "form-error",
-      "url": "/signup?state=form-error",
-      "file": "design/04-build/captures/signup--form-error@mobile.png",
-      "viewport": "mobile"
-    },
-    {
       "screen": "footer",
       "state": "default",
       "url": "/footer?state=default",
@@ -432,26 +312,8 @@
     {
       "screen": "footer",
       "state": "default",
-      "overlay": "privacy-dialog",
-      "kind": "dialog",
-      "url": "/footer?state=default",
-      "file": "design/04-build/captures/footer--default--privacy-dialog@desktop.png",
-      "viewport": "desktop"
-    },
-    {
-      "screen": "footer",
-      "state": "default",
       "url": "/footer?state=default",
       "file": "design/04-build/captures/footer--default@mobile.png",
-      "viewport": "mobile"
-    },
-    {
-      "screen": "footer",
-      "state": "default",
-      "overlay": "privacy-dialog",
-      "kind": "dialog",
-      "url": "/footer?state=default",
-      "file": "design/04-build/captures/footer--default--privacy-dialog@mobile.png",
       "viewport": "mobile"
     }
   ]

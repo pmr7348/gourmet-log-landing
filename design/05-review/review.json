@@ -1,9 +1,9 @@
 {
-  "round": 15,
-  "reviewedAt": "2026-11-14",
+  "round": 16,
+  "reviewedAt": "2026-11-29",
   "cycle": "2차 리디자인 (1차 랜딩 review 라운드 3 PASS 는 history/review-1st-r3.json 으로 보관)",
-  "captureHash": "sha256:8e3b2c29575999eca41e126abc52efaf8a1298157b79e30d53bc4c0c5f749473",
-  "currentHash": "sha256:8e3b2c29575999eca41e126abc52efaf8a1298157b79e30d53bc4c0c5f749473",
+  "captureHash": "sha256:79c4a7ddcc05ed6c5c61a512ac596d4af1b74f5212503f22dda7ad6b3025444c",
+  "currentHash": "sha256:79c4a7ddcc05ed6c5c61a512ac596d4af1b74f5212503f22dda7ad6b3025444c",
   "viewports": {
     "desktop": {
       "width": 1440,
@@ -39,16 +39,7 @@
     "value-gains.default",
     "closing.default",
     "closing.image-missing",
-    "signup.default",
-    "signup.default.app-pending-dialog",
-    "signup.default.privacy-dialog",
-    "signup.form-invalid",
-    "signup.form-submitting",
-    "signup.form-success",
-    "signup.form-duplicate",
-    "signup.form-error",
-    "footer.default",
-    "footer.default.privacy-dialog"
+    "footer.default"
   ],
   "scores": {
     "hierarchy": {
@@ -56,18 +47,18 @@
       "evidence": [
         {
           "at": "hero.default",
-          "where": "S · M 스크롤 시작 직후 내비 (390 · 360 · 768)",
-          "observation": "rv-63 해결: 스크롤 > 0 부터 밝은 반투명 내비 바탕 — 로고와 hero 제목 · CTA 겹침 없음"
+          "where": "hero 주 버튼 「먹었지 써보기 ↗」(mobile · desktop)",
+          "observation": "brandSolid 주황 주 버튼 하나가 부제 아래에서 가장 강하고 상단 버튼은 회색 neutralWeak 보조 — 강조 하나. 버튼 높이 52 · 글자 18px(측정 design/04-build/evidence/rv-73--hero--default@mobile--audit.json)"
         },
         {
-          "at": "signup.default",
-          "where": "390 · 768 closing 끝 ↔ 신청 폼",
-          "observation": "rv-67 해결: 화면 안 신청 버튼 언제나 1개"
+          "at": "nav-mobile.scrolled",
+          "where": "390 · 768 하단 고정 버튼 노출 구간",
+          "observation": "코드 BOTTOM_ZONES = background · persona · problem · problem-effects · solution-principles · value · value-gains 7곳(M8 과 같음 · signup 항목만 빠짐 · footer 는 closing 구간으로 숨음). 빌더 표본 표식 「background」(768 scrollY 1699)·「value」(390 · 768)는 실제 화면이 hero-alert · solution-principles→records 경계라 숨는 게 규칙대로(qa20 768-background.png · 768-value.png · 390-value.png), 「closing」(390)은 실제 value-gains 라 켜짐이 맞음(390-closing.png). 화면 안 앱 열기 버튼 언제나 1개(rv-67 유지)"
         },
         {
           "at": "hero.default",
-          "where": "768 사진 카드 아래",
-          "observation": "rv-68 해결: 부제 · CTA 윗변 같음"
+          "where": "cta-note 위치 · 간격",
+          "observation": "rv-73(Minor): desktop 정적 배치에서 보조 줄이 버튼 오른쪽 · hero 버튼→보조 줄 간격 16(L2 8)"
         }
       ]
     },
@@ -75,19 +66,19 @@
       "score": 4,
       "evidence": [
         {
+          "at": "closing.default",
+          "where": "주 버튼 아래 cta-note (어두운 남색 면)",
+          "observation": "한 줄 · 13px · 글자 rgba(255,255,255,0.87) on rgb(32,39,66) ≈ 11.4:1 — L2 4.5:1 이상(측정 design/04-build/evidence/rv-73--closing--default@mobile--audit.json · @desktop)"
+        },
+        {
+          "at": "hero.default",
+          "where": "주 버튼 아래 cta-note",
+          "observation": "한 줄 · rgb(85,93,109) on rgb(255,242,236) ≈ 6.0:1 · PC 13px 는 L2(14) 한 단계 아래 — rv-73"
+        },
+        {
           "at": "solution-steps.default",
           "where": "360 3단계 폰 배너 둘째 줄",
-          "observation": "rv-72(Minor): 환산 ≈ 11.6 로 S 하한 12 아래 — 390 ≈ 12.2 · 768 ≈ 14.0 은 충족"
-        },
-        {
-          "at": "hero-alert.default",
-          "where": "정식 캡처 desktop 알림 카드",
-          "observation": "rv-61 해결: 두 줄로 꺾여도 줄 끝 「·」 없음"
-        },
-        {
-          "at": "signup.default",
-          "where": "768 캡션 · 배지 · 폼 안내",
-          "observation": "rv-65 해결 유지(라운드 14 이어씀): 그림 속 글자 외 최소 14"
+          "observation": "rv-72(Minor) 유지: 환산 ≈ 11.6 — 이번 변경이 건드리지 않음"
         }
       ]
     },
@@ -95,19 +86,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "solution-steps.default",
-          "where": "360 · 390 · 768 3단계 폰 화면(진행 .75 · 1)",
-          "observation": "rv-71 해결: 배너 · 아이콘 격자가 폰 화면 폭 안에 다 들어오고 아래쪽은 빛망울 바탕 · 확대 카드로 차 검은 빈 면 0"
-        },
-        {
-          "at": "solution-steps.default",
-          "where": "360 · 390 · 768 2단계(진행 .5)",
-          "observation": "표 오른쪽 테두리 보임 · 폰 아래 검은 띠 0"
+          "at": "footer.default",
+          "where": "closing → footer 페이지 끝 (390 · 768 · 1440)",
+          "observation": "신청 폼이 빠진 뒤 closing CTA · 보조 줄 바로 아래 남색 푸터(로고 · 한 줄 소개 · 문의 메일 · ©)로 끝남 — 사이 빈 면 없이 한 화면에 함께 들어와 페이지가 행동(앱 열기) 다음 기본 정보로 자연스럽게 닫힘(qa20 390-end.png · 768-end.png · 1440-end.png)"
         },
         {
           "at": "closing.default",
-          "where": "390 고정 시작(진행 0) 아래 남색 면",
-          "observation": "가장 긴 빈 띠 305 — 화면 높이의 36%, M2 상한 40% 안(라운드 14 이어씀 · 이번 변경 범위 밖)"
+          "where": "390 고정 시작 아래 남색 면",
+          "observation": "가장 긴 빈 띠 36% — M2 상한 40% 안(라운드 14 이어씀 · 이번 변경은 문구 두 줄 · CTA 묶음 간격만)"
         }
       ]
     },
@@ -115,14 +101,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "nav-mobile.scrolled",
-          "where": "design-rules 부록 M8 · M13 ↔ M11",
-          "observation": "rv-70 해결: 스크림 x3 · 합 80 이하로 표기 통일 — 코드 실측 76 과 맞음"
+          "at": "nav.default",
+          "where": "앱 열기 버튼 5곳(상단 · hero · closing · 하단 고정 · 메뉴 시트)",
+          "observation": "모두 「먹었지 써보기」 + ↗ + target=_blank · rel=noopener · 스크린리더 「새 탭에서 열림」(qa20 report.json all[] text · target · rel · svg · 정식 캡처 nav--default.png · nav-mobile--default--mobile-menu.png) — 같은 이름 · 같은 표시"
         },
         {
-          "at": "solution-records.default",
-          "where": "S · M 가로 카드",
-          "observation": "screens.json mobileChange 가 M7(가로 스와이프 · 스냅)과 같음 · 진행 바 4칸 · 방향키 이동 · 세로 스크롤은 페이지가 받음(터치 가로 밀기 중 페이지 세로 이동 0)"
+          "at": "hero.default",
+          "where": "hero ↔ closing 버튼-보조 줄 간격",
+          "observation": "hero 16 · closing 8 로 다름 — rv-73"
         }
       ]
     },
@@ -130,29 +116,39 @@
       "score": 4,
       "evidence": [
         {
-          "at": "hero-alert.default",
-          "where": "S · M 고정 1.9화면",
-          "observation": "rv-64 해결: 세 박자가 서로 다른 진행 구간에 나뉨"
+          "at": "nav-mobile.default.mobile-menu",
+          "where": "메뉴 시트 하단 「먹었지 써보기 ↗」",
+          "observation": "누르면 새 탭 https://refeat-xi.vercel.app/home 이 열리고 같은 탭의 시트는 닫힌 채 보던 자리(qa20 report.json 390 · 768 menu-click: popupUrl · sheetStillOpen false · 스크린샷 390-menu-after-click.png · 768-menu-after-click.png) — L3 대로"
         },
         {
-          "at": "nav-mobile.scrolled",
-          "where": "하단 고정 버튼 (390 · 768)",
-          "observation": "켜짐 구간 · 높이 76 그대로 · background 진입 순간 버튼 밑을 지나가는 글자는 지난 라운드와 같은 스크롤 중 일시 겹침"
+          "at": "hero.default",
+          "where": "주 버튼 아래 cta-note",
+          "observation": "누르기 전에 새 탭 · 설치 없음 · 가입 · 로그인 필요를 알려 줌 · 콘솔 오류 0 · 외부 요청 0 · API 요청 0(qa20 report.json)"
         },
         {
           "at": "solution-steps.default",
-          "where": "터치 연속 밀기 390 · 768",
-          "observation": "밀기마다 이동량 같음(390 280 · 768 343) — 튐 · 멈춤 0"
+          "where": "터치 연속 밀기",
+          "observation": "튐 · 멈춤 0(라운드 14 이어씀 — 이번 변경은 장면 연출을 건드리지 않음)"
         }
       ]
     },
     "writing": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
+          "at": "closing.default",
+          "where": "안심 문장 4줄 · CTA · 보조 줄",
+          "observation": "content.json 과 글자 단위로 같음(「솔직하게 적어도 돼요」 · 「기록은 내 계정에 남아요」 · 「먹었지 웹 앱이 새 탭에서 열려요. 가입 · 로그인이 필요해요」) — 미확인 「나만 봐요」 · 「공개 리뷰는 없어요」를 확인된 사실로 바꿔 맥락이 자연스러움"
+        },
+        {
+          "at": "hero-alert.default",
+          "where": "제목 · 설명 · 「화면은 예시예요」",
+          "observation": "「알려주려고 해요」 · 「… 만들고 있어요」 + 예시 표시로 장면 안 시제가 맞음"
+        },
+        {
           "at": "solution-steps.default",
-          "where": "S · M 화면 문구",
-          "observation": "이번 변경은 배치 · 모션만 — 문구 변경 없음(배너 문구 content.json 그대로)"
+          "where": "3단계 제목 ↔ 설명 · 원칙 2 · hero 둘째 줄",
+          "observation": "rv-74(Minor): 단정형 제목 · 카드와 「만들고 있어요」 설명이 한 덩어리에서 부딪힘"
         }
       ]
     }
@@ -423,7 +419,7 @@
     },
     {
       "id": "rv-17",
-      "at": "signup.form-success",
+      "at": "closing.default",
       "where": "desktop · mobile 성공 안내 상자",
       "dimension": "writing",
       "severity": "Minor",
@@ -435,11 +431,13 @@
       "suggestion": "두 키를 줄을 나눠 보이거나(문단) 이어 붙일 때 문장부호 규칙을 ux-writer 와 맞춘다",
       "owner": "prototype-builder",
       "status": "resolved",
-      "recheck": "성공 안내 두 문장이 줄을 나눠 보인다 — 「출시하면 이메일로 가장 먼저 알려줄게요」 / 「사용자 테스트도 함께 신청했어요. 일정이 정해지면 따로 알려줄게요」"
+      "recheck": "성공 안내 두 문장이 줄을 나눠 보인다 — 「출시하면 이메일로 가장 먼저 알려줄게요」 / 「사용자 테스트도 함께 신청했어요. 일정이 정해지면 따로 알려줄게요」",
+      "atHistory": "signup.form-success",
+      "historyNote": "라운드 16: 원래 자리(signup.form-success)가 pc-49 · pc-51 로 계약에서 빠져 at 을 이어지는 칸으로 옮김 — 판정 기록은 그대로"
     },
     {
       "id": "rv-18",
-      "at": "signup.default",
+      "at": "closing.default",
       "where": "desktop · mobile 신청 카드 동의 체크 아래 「자세히 보기」",
       "dimension": "density",
       "severity": "Minor",
@@ -450,7 +448,9 @@
       "suggestion": "링크 누르는 영역은 유지하되 시각 글자를 동의 줄에 바짝 붙이고(같은 줄 오른쪽 또는 바로 아래) 다음 체크와의 간격을 더 둔다",
       "owner": "prototype-builder",
       "status": "resolved",
-      "recheck": "「자세히 보기」가 필수 동의 줄 바로 아래에 붙어 어느 항목의 링크인지 읽힌다. 남은 빈 간격 · 상태별 순서는 rv-29"
+      "recheck": "「자세히 보기」가 필수 동의 줄 바로 아래에 붙어 어느 항목의 링크인지 읽힌다. 남은 빈 간격 · 상태별 순서는 rv-29",
+      "atHistory": "signup.default",
+      "historyNote": "라운드 16: 원래 자리(signup.default)가 pc-49 · pc-51 로 계약에서 빠져 at 을 이어지는 칸으로 옮김 — 판정 기록은 그대로"
     },
     {
       "id": "rv-19",
@@ -613,7 +613,7 @@
     },
     {
       "id": "rv-29",
-      "at": "signup.default",
+      "at": "closing.default",
       "where": "desktop · mobile 신청 카드 「자세히 보기」 아래 · form-invalid · form-submitting",
       "dimension": "usability",
       "severity": "Minor",
@@ -625,7 +625,9 @@
       "suggestion": "누르는 영역은 유지하되 링크 아래 여백을 다음 체크 줄 간격과 같게 줄이고(투명 패딩을 위아래로 나눔), 오류 문구는 「자세히 보기」 아래로 보낸다. 보내는 중에는 링크도 같은 비활성 표현(또는 그대로 열 수 있다면 일반 링크 굵기). mobile 리드 문장은 balance",
       "owner": "prototype-builder",
       "status": "resolved",
-      "recheck": "라운드 3: 「자세히 보기」 아래 빈 간격이 줄었고 form-invalid 동의 오류 문구가 링크 아래로 내려감 · form-submitting 에서 링크도 흐려짐 — 세 가지 해소. 남은 것: mobile 리드 문장이 「이메일을 남기면 출시할 / 때 가장 먼저 알려줘요」로 꺾여 관형어 「출시할」과 의존명사 「때」가 갈라진다(signup mobile 모든 상태 캡처 · G). balance + keep-all 이 만든 새 꺾임 / 라운드 4: 해결. signup mobile 모든 상태 캡처(default · form-invalid · form-submitting · form-success · form-duplicate · form-error · 두 겹침 화면)에서 리드가 「이메일을 남기면 출시할 때 / 가장 먼저 알려줘요」로 꺾여 관형어와 의존명사가 붙어 있다. 직접 확인 360(같은 꺾임) · 768(한 줄) · desktop 한 줄"
+      "recheck": "라운드 3: 「자세히 보기」 아래 빈 간격이 줄었고 form-invalid 동의 오류 문구가 링크 아래로 내려감 · form-submitting 에서 링크도 흐려짐 — 세 가지 해소. 남은 것: mobile 리드 문장이 「이메일을 남기면 출시할 / 때 가장 먼저 알려줘요」로 꺾여 관형어 「출시할」과 의존명사 「때」가 갈라진다(signup mobile 모든 상태 캡처 · G). balance + keep-all 이 만든 새 꺾임 / 라운드 4: 해결. signup mobile 모든 상태 캡처(default · form-invalid · form-submitting · form-success · form-duplicate · form-error · 두 겹침 화면)에서 리드가 「이메일을 남기면 출시할 때 / 가장 먼저 알려줘요」로 꺾여 관형어와 의존명사가 붙어 있다. 직접 확인 360(같은 꺾임) · 768(한 줄) · desktop 한 줄",
+      "atHistory": "signup.default",
+      "historyNote": "라운드 16: 원래 자리(signup.default)가 pc-49 · pc-51 로 계약에서 빠져 at 을 이어지는 칸으로 옮김 — 판정 기록은 그대로"
     },
     {
       "id": "rv-30",
@@ -1140,7 +1142,7 @@
     },
     {
       "id": "rv-62",
-      "at": "signup.default.privacy-dialog",
+      "at": "closing.default",
       "where": "운영 빌드 · 다이얼로그 열림 상태의 상단 내비 (footer.default.privacy-dialog · signup.default.app-pending-dialog 도 같음)",
       "dimension": "hierarchy",
       "severity": "Minor",
@@ -1152,7 +1154,9 @@
       "suggestion": "다이얼로그 · 시트 딤(Backdrop)과 Positioner 를 내비보다 위 층에 두거나, 열린 동안 내비를 딤 아래로 내린다. 낮은 높이에서 대화상자 위 여백이 내비 높이를 넘게 한다",
       "owner": "prototype-builder",
       "status": "resolved",
-      "recheck": "라운드 13: 운영 빌드에서 신청 폼 「자세히 보기」로 다이얼로그를 열면 내비 자리의 맨 위 요소가 다이얼로그 positioner(딤) — 내비 바깥 요소(1920×1080 · 1440×900 · 1366×657 · 1280×609 · 390×844 · 360×740 모두). 스크린샷에서 내비 로고 · 앵커 · 「출시 알림 받기」가 딤 아래로 어둡게 깔리고 눌리지 않는다. 대화상자 위 끝이 내비 아래 끝과 거의 맞닿는 1280×609 · 1366×657 도 이제 내비가 딤에 덮여 붙어 보이지 않음. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/result.json · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/1366x657--dialog.png"
+      "recheck": "라운드 13: 운영 빌드에서 신청 폼 「자세히 보기」로 다이얼로그를 열면 내비 자리의 맨 위 요소가 다이얼로그 positioner(딤) — 내비 바깥 요소(1920×1080 · 1440×900 · 1366×657 · 1280×609 · 390×844 · 360×740 모두). 스크린샷에서 내비 로고 · 앵커 · 「출시 알림 받기」가 딤 아래로 어둡게 깔리고 눌리지 않는다. 대화상자 위 끝이 내비 아래 끝과 거의 맞닿는 1280×609 · 1366×657 도 이제 내비가 딤에 덮여 붙어 보이지 않음. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/result.json · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/1366x657--dialog.png",
+      "atHistory": "signup.default.privacy-dialog",
+      "historyNote": "라운드 16: 원래 자리(signup.default.privacy-dialog)가 pc-49 · pc-51 로 계약에서 빠져 at 을 이어지는 칸으로 옮김 — 판정 기록은 그대로"
     },
     {
       "id": "rv-63",
@@ -1190,7 +1194,7 @@
     },
     {
       "id": "rv-65",
-      "at": "signup.default",
+      "at": "closing.default",
       "where": "M(768×1024) 의 캡션 · 라벨 — persona 유형 배지 「반복 방문형」·「탐색 기록형」, solution-steps 확대 카드 둘째 줄 「사진의 시간·위치로 찾았어요」·날짜 · 「맞는 후보를 탭했어요」, solution-principles 카드 「지난 방문 8월 20일」, closing 메모 카드 3장, 신청 폼 「자세히 보기」·「테스트가 열리면 이 이메일로…」·「고르지 않아도 신청돼요」",
       "dimension": "readability",
       "severity": "Minor",
@@ -1202,7 +1206,9 @@
       "suggestion": "M(768~1023)에서 위 요소들을 --seed-font-size-t4-static 으로 올린다(S 는 t3 유지). closing 메모 카드는 M 에서 t4. 바꾼 뒤 768 에서 그림 속 글자를 뺀 읽는 글자 최소값 14 확인",
       "owner": "prototype-builder",
       "status": "resolved",
-      "recheck": "라운드 14: 768 움직임 줄이기 배치에서 main 의 읽는 글자 14 미만 = problem-gap 그림 속 기록 카드 칸 이름(식당 이름 · 메뉴 · 금액 · 메모 13 · 43개)뿐 — 지적 대상(배지 · 확대 카드 둘째 줄 · 원칙 카드 · closing 메모 · 폼 안내)은 14. 터치 프레임 768 hero · hero-alert · background · solution · closing · signup 의 화면 안 최소 글자 14. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/fonts.log · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/result.json(frames[].minFont) · design/04-build/evidence/touch-r13--768x1024.json(rv65 minReading 14)"
+      "recheck": "라운드 14: 768 움직임 줄이기 배치에서 main 의 읽는 글자 14 미만 = problem-gap 그림 속 기록 카드 칸 이름(식당 이름 · 메뉴 · 금액 · 메모 13 · 43개)뿐 — 지적 대상(배지 · 확대 카드 둘째 줄 · 원칙 카드 · closing 메모 · 폼 안내)은 14. 터치 프레임 768 hero · hero-alert · background · solution · closing · signup 의 화면 안 최소 글자 14. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/fonts.log · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/result.json(frames[].minFont) · design/04-build/evidence/touch-r13--768x1024.json(rv65 minReading 14)",
+      "atHistory": "signup.default",
+      "historyNote": "라운드 16: 원래 자리(signup.default)가 pc-49 · pc-51 로 계약에서 빠져 at 을 이어지는 칸으로 옮김 — 판정 기록은 그대로"
     },
     {
       "id": "rv-66",
@@ -1222,7 +1228,7 @@
     },
     {
       "id": "rv-67",
-      "at": "signup.default",
+      "at": "closing.default",
       "where": "M(768×1024) closing 끝 → 신청 폼 사이 (스크롤 약 14,000 부근)",
       "dimension": "hierarchy",
       "severity": "Minor",
@@ -1234,7 +1240,10 @@
       "suggestion": "신청 폼 카드가 화면에 들어오면 closing CTA 를 줄 드러남의 반대(opacity → .0 · 눌림 끔)로 물리거나, M 에서 closing 끝 ↔ 폼 제목 사이 여백을 두 버튼이 한 화면에 들지 않을 만큼 둔다(1024 높이 기준). 모양 바꾸기(약한 버튼)는 closing CTA 의 주 행동 지위를 해치므로 피한다",
       "owner": "prototype-builder",
       "status": "resolved",
-      "recheck": "라운드 14: 터치 프레임 closing · signup 의 화면 안 신청 버튼 수: 390 · 768 모든 진행 지점에서 1개(closing 진행 1 = closing CTA 하나 · signup .5 부터 「신청하기」 하나 · 내비 보조 버튼은 그 구간에서 숨음). 빌더 표본(390 · 360 · 768 120 간격) maxPrimary 1 · over1 0. 첫 화면 hero 구간은 내비 보조 + hero CTA 2개(M8 「첫 화면 이후」 범위 밖, 지난 라운드와 같음). 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/{390x844,768x1024}/result.json(frames[].signBtns) · design/04-build/evidence/touch-r13--*.json(rv67) · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/closing--1.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/signup--0.5.png"
+      "recheck": "라운드 14: 터치 프레임 closing · signup 의 화면 안 신청 버튼 수: 390 · 768 모든 진행 지점에서 1개(closing 진행 1 = closing CTA 하나 · signup .5 부터 「신청하기」 하나 · 내비 보조 버튼은 그 구간에서 숨음). 빌더 표본(390 · 360 · 768 120 간격) maxPrimary 1 · over1 0. 첫 화면 hero 구간은 내비 보조 + hero CTA 2개(M8 「첫 화면 이후」 범위 밖, 지난 라운드와 같음). 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/{390x844,768x1024}/result.json(frames[].signBtns) · design/04-build/evidence/touch-r13--*.json(rv67) · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/closing--1.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/signup--0.5.png",
+      "atHistory": "signup.default",
+      "historyNote": "라운드 16: 원래 자리(signup.default)가 pc-49 · pc-51 로 계약에서 빠져 at 을 이어지는 칸으로 옮김 — 판정 기록은 그대로",
+      "recheck16": "라운드 16: 신청 폼이 빠져 closing CTA 가 페이지의 마지막 본문 버튼. 빌더 운영 빌드 실제 스크롤(qa20 report.json visibleLinks): 390 · 768 hero 이후 모든 표본에서 화면 안 앱 열기 버튼 1개(390 background · problem · value-gains / 768 problem = 하단 고정 bottom-signup 만 · 숨는 구간 = 상단 보조 nav-signup 만 · 끝 = closing-signup 만 — 상단 버튼은 본문 CTA 가 보이면 숨음). 1440 끝 = 상단 nav-signup(보조 회색) + closing-signup(주 주황) — PC 는 6 절(상단 내비 버튼 + 본문 CTA) 그대로이고 M8 · rv-67 범위(S · M) 밖, hero 첫 화면과 같은 짝이라 지적하지 않음. 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/390-end.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/768-end.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/1440-end.png"
     },
     {
       "id": "rv-68",
@@ -1313,81 +1322,114 @@
       "observation": "rv-71 수정으로 3단계가 앱 캡처 전체 폭(0~780)을 담게 되어 확대율이 줄었다(rv-66 이 고친 것이 360 에서 되돌아감). 배너 둘째 줄 환산 = 원본 글자 28 × 폰 화면 폭 / 780: 360 = 324/780 × 28 ≈ 11.6 — 부록 M11 「폰 화면 글자 환산 S ≥ 12」 아래. 390 = 340/780 × 28 ≈ 12.2(하한 겨우 충족) · 768 = 391/780 × 28 ≈ 14.0(M ≥ 13 충족). 캡처에서 360 배너 둘째 줄은 읽히지만 확대 카드 · 제목보다 눈에 띄게 작다. 결론 문장은 위 설명(「지난번 메뉴와 남긴 평가를 먼저 알려줘요」)과 확대 카드가 함께 전해 과업 영향 없음. 측정: 폰 화면 폭 324 · 340 · 391 과 원본 글자 28(= 15.7 ÷ 0.561) 은 design/04-build/evidence/touch-r13--{360x740,390x844,768x1024}.json(rv66.frame · scale · bannerSecondLinePx) · 크롭 폭 780 은 src/screens/solution-steps/index.tsx ZOOM[2] · 이번 라운드 measure 는 터치 배치를 열지 못해(선택자 0 · design/04-build/evidence/rv-71--solution-steps--default@mobile--audit.png) 계산값으로 적음 · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/360x740/solution--0.75.png",
       "suggestion": "S(≤ 389) 에서만 3단계 크롭을 조금 좁히거나(예: 좌우 앱 여백만 덜어 배너 카드 좌우 끝은 남기는 범위) 폰 화면 폭을 넓혀 환산 12 이상으로. 배너 좌우 끝 · 썸네일 잘림과 검은 빈 면(rv-71)은 다시 생기지 않게 — 고친 뒤 360 진행 .75 · 1 에서 둘 다 확인",
       "owner": "prototype-builder",
+      "status": "open",
+      "recheck16": "라운드 16: 유지(open · Minor). 이번 변경은 solution-steps 코드 · 크롭을 건드리지 않음(git diff: src/screens/solution-steps 변경 없음 · touch.css 변경은 signup 규칙 삭제와 ha-notif 선택자 정리뿐) — 360 배너 둘째 줄 환산 ≈ 11.6 그대로(계산 근거는 라운드 15 와 같음). 정식 캡처 solution-steps--default@mobile.png 3단계 폰 배너는 읽히지만 확대 카드보다 작음 — 판정 그대로"
+    },
+    {
+      "id": "rv-73",
+      "at": "hero.default",
+      "where": "주 버튼 「먹었지 써보기」 곁 보조 줄 cta-note — desktop 정적 배치(움직임 줄이기 · 화면 주소) 부제 줄 오른쪽 · 모든 크기 hero 버튼 아래 간격 · PC(≥1280) 글자 크기 (hero · closing)",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "ui-detail:C",
+        "law:근접성"
+      ],
+      "observation": "부록 L2 와 세 군데가 다르다. ① 위치: desktop 정적 배치 hero 에서 보조 줄이 버튼 아래가 아니라 같은 줄 오른쪽에 붙는다 — 버튼 좌표 (510.2, 751.6) 폭 165.5 · 높이 52, 보조 줄 좌표 (707.7, 767.8) — 버튼 오른쪽 끝에서 32 떨어진 같은 높이(정식 캡처 hero--default@desktop.png). 실제 스크롤 PC 배치(qa20 1440-top.png)는 버튼 아래라 맞음. ② 간격: hero 버튼 아래 끝 → 보조 줄 윗변 16(mobile 버튼 아래 끝 580.4 · 보조 줄 윗변 596.4) — L2 「버튼과 간격 --seed-dimension-x2」(8)의 두 배. closing 은 8(mobile 816.5 → 824.5 · desktop 832.5 → 840.5)로 맞아 hero 와 closing 의 버튼-보조 줄 묶음 간격이 다르다. ③ 글자: PC(1440) 보조 줄이 13px(hero · closing 둘 다) — L2 「L · PC --seed-font-size-t4-static」(14)보다 한 단계 작다(1024~1279 는 base.css 미디어쿼리로 14). 대비는 통과: hero 글자 rgb(85, 93, 109) on 바탕 rgb(255, 242, 236) ≈ 6.0:1 · closing 글자 rgba(255, 255, 255, 0.87) on 바탕 rgb(32, 39, 66) ≈ 11.4:1 (측정 색으로 WCAG 계산 — L2 4.5:1 이상). 뜻은 그대로 전달되고 과업 영향 없음 — Minor. 측정: design/04-build/evidence/rv-73--hero--default@desktop--audit.json · design/04-build/evidence/rv-73--hero--default@mobile--audit.json · design/04-build/evidence/rv-73--closing--default@mobile--audit.json · design/04-build/evidence/rv-73--closing--default@desktop--audit.json",
+      "suggestion": "hero 의 버튼과 보조 줄을 한 묶음(세로 · 간격 --seed-dimension-x2)으로 감싸 정적 desktop 배치에서도 버튼 바로 아래에 두고, 부제와의 간격(x4)은 그 묶음 바깥에서만 쓴다. ≥1280 에서 cta-note 글자 단계를 t4-static 으로(다른 캡션은 그대로). 고친 뒤 hero · closing 의 버튼 → 보조 줄 간격이 같은지 measure 로 확인",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "rv-74",
+      "at": "solution-steps.default",
+      "where": "기능 소개 제목 ↔ 설명이 붙은 곳 — solution-steps 3단계 제목 「다시 가면 알려줘요」 + 설명 「… 먼저 알려주도록 만들고 있어요」 · solution-principles 둘째 카드 제목 「먼저 말을 걸어요」 + 설명 「… 알려주도록 만들고 있어요」 + 카드 「알림 도착 11:52 · 식당 앞 42m」 · hero 「먹었지 써보기」 버튼 아래 「그 식당 앞에서 먼저 알려주는 앱을 만들고 있어요」",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙8",
+        "writing:원칙6",
+        "usability:일관성"
+      ],
+      "observation": "미확인 기능을 단정하지 않으려고 설명 문장만 「만들고 있어요」로 바뀌었고, 바로 위 제목 · 카드는 그대로 단정형이라 한 덩어리 안에서 「알려줘요」(지금 된다)와 「만들고 있어요」(아직 아니다)가 부딪힌다(정식 캡처 solution-steps--default@mobile.png 3단계 · solution-principles--default@desktop.png 둘째 카드). hero 에서는 「먹었지 써보기」(지금 써 보세요) 바로 아래에 「… 알려주는 앱을 만들고 있어요」가 와서 앱 전체가 아직 없는 것처럼 읽힐 수 있다(hero--default@mobile.png · qa20 390-menu-after-click.png). hero-alert 는 제목부터 「알려주려고 해요」 + 「화면은 예시예요」라 장면 안에서 맞고, value-compare 캡션 「… 보도록 만들고 있어요」는 「먹었지가 있으면」 카드 아래라 덜 어색하며, closing 「솔직하게 적어도 돼요 · 기록은 내 계정에 남아요」는 자연스럽다. content.json global.unconfirmed 가 headline · hero sub · value-gains 를 확인 뒤 재검토로 적어 두었으나 step-3-title · principle-2-title · principle-2-card-after 는 목록에 없다. 뜻은 이해되고 과업(앱 열기)은 막지 않음 — Minor",
+      "suggestion": "알림 기능이 확인되기 전까지 같은 덩어리 안의 시제를 맞춘다: 제목도 의도형(예: 3단계 「다시 가면 알려주려고 해요」)으로 하거나, 설명을 그 기능만 짚는 말(예: 「이 알림은 준비하고 있어요」)로 바꿔 앱 전체가 미완성으로 읽히지 않게. hero 둘째 줄은 대상을 기능으로 좁힌다(예: 「먼저 알려주는 기능을 만들고 있어요」). 알림 기능이 확인되면 global.unconfirmed 대로 단정형으로 되돌린다(사용자 확인 사항)",
+      "owner": "ux-writer",
       "status": "open"
     }
   ],
   "fixedChecks": [
     {
       "id": "qa-01",
-      "at": "solution-steps.default",
+      "at": "closing.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 9장 모두 폰 틀 · 확대 카드가 창 안 · 3단계 배너 카드 좌우 둥근 모서리와 썸네일, 아이콘 4열이 폰 화면 안에 다 들어옴 · 2단계 표 오른쪽 테두리 보임 → rv-71 해결. 빌더 프레임 clipped 0 · textOut 0. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/{360x740,390x844,768x1024}/result.json(frames[].clipped · textOut) · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/768x1024/solution--0.75.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/360x740/solution--1.png",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). qa20 1440 · 768 · 390 끝 프레임: closing 문장 4줄 · CTA · 보조 줄 · 푸터가 창 안 · 잘림 0. hero · 메뉴 시트 프레임도 창 안. 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/1440-end.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/768-end.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/390-end.png",
       "finding": null
     },
     {
       "id": "qa-02",
-      "at": "background.default",
+      "at": "closing.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 라운드 14 회귀 + 이어쓰기: 바뀐 파일(Landing · hero-alert · solution-steps · touch.css)이 닿는 장면 hero · hero-alert · background · solution-steps · closing · signup 을 390×844 · 768×1024 진행 5 지점 터치 스크롤로 새로 찍음(60 프레임) + 360×740 hero · solution-steps(10 프레임). 나머지 장면 · 1024 · PC 는 라운드 13 결과 이어씀(PC 코드 변경 없음 보고). 새 70 프레임 elementFromPoint 표본: 걸린 것은 background 사진 상자가 캡션 줄에 걸친 것 · solution-steps 확대 카드(pointer-events 없음) 아래 폰 이미지가 잡힌 것 — 둘 다 스크린샷에서 글자가 위에 그대로 보임(라운드 13 과 같은 집합). hero 로고 겹침(rv-63)은 해결. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/{390x844,360x740,768x1024}/result.json(frames[].covered)",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). closing 보조 줄 · CTA 가 밤 도시 그림 · 메모 말풍선과 겹치지 않음(390 · 768 · 1440 end) · hero 보조 줄이 사진과 겹치지 않음(1440-top · 390-menu-after-click). 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/768-end.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/1440-top.png",
       "finding": null
     },
     {
       "id": "qa-03",
-      "at": "solution-steps.default",
+      "at": "hero-alert.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). solution 진행 .5 = 2단계 「식당 정하기」 42m 꿈결국수 + 「꿈결국수로 저장했어요」, .75 · 1 = 3단계 배너 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 + 카드 「꿈결국수 · 지난 방문 8월 20일」 — 단계 점 · 제목과 폰 화면 일치(360 · 390 · 768). hero-alert 정식 캡처 알림 카드 문구 그대로. 측정: 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/390x844/solution--0.5.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/768x1024/solution--0.75.png",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). hero-alert 「알려주려고 해요」 제목 · 설명과 알림 카드 「꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 · 「3번째」 · 「화면은 예시예요」가 맞음(qa20 768-background.png = 실제 hero-alert 끝 · 정식 캡처 hero-alert--default@desktop.png). solution 단계-폰 일치는 라운드 15 이어씀",
       "finding": null
     },
     {
       "id": "qa-04",
-      "at": "solution-steps.default",
+      "at": "footer.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 3단계 폰 화면 아래쪽이 빛망울 바탕(768) · 확대 카드(390 · 360)로 차 검은 빈 면 · 아래 검은 띠 0, 2단계 폰 아래 검은 띠 0 → rv-71 해결. solution 프레임 행 단위 균일색 띠 최장 768 = 156(15%) · 390 = 32 · 360 = 46 — M2 상한 40% 안. 다른 장면 최장(390 closing 305 · 36%)은 라운드 14 이어씀. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/{360x740,390x844,768x1024}/result.json(frames[].empty) · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/768x1024/solution--1.png",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). 신청 폼이 빠진 뒤 페이지 끝(closing → footer)에 빈 면 없음 — 390 · 768 · 1440 end 프레임에서 closing 아래 바로 푸터. 정식 캡처 footer--default@mobile.png 아래 흰 면은 단독 화면 주소 캡처의 화면 높이 채움(실제 스크롤 프레임에는 없음). 다른 장면 빈 띠는 라운드 15 이어씀(최장 390 closing 36%)",
       "finding": null
     },
     {
       "id": "qa-05",
-      "at": "solution-records.default",
+      "at": "closing.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 라운드 14 이어쓰기: PC 코드 변경 없음 보고 · 바뀐 파일은 터치(touch.css) · S · M 분기와 터치 모드 한정 내비 바탕 판정이라 낮은 높이 PC 배치에 닿지 않음 — 라운드 13 판정 그대로. PC 낮은 높이 1366×657 · 1280×609 회귀 프레임(hero-alert · problem-gap · solution-steps · solution-records · closing × .5 · .75): 제목 · 그림 · 눈금 · 설명이 한 화면에 함께 · 라운드 10~12 프레임과 같은 배치(예: 1280×609 problem-gap .75 카드 판이 눈금 위 · 1366×657 solution 단계 목록 · 폰 한 화면). 다이얼로그 1366×657 대화상자 위 끝 66 · 1280×609 61 — 내비가 이제 딤 아래라 붙어 보이지 않음. 나머지는 라운드 12 이어씀. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/result.json · 스크린샷 ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). PC 낮은 높이 배치 코드 변경 없음(scenes.css 는 cl__cta 간격 x3 → x2 한 줄 — closing 묶음이 4px 줄어듦) — 라운드 15(라운드 13 측정) 이어씀. 1440×900 closing 끝 프레임에서 문장 · CTA · 보조 줄 · 푸터 위쪽이 한 화면(~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/1440-end.png)",
       "finding": null
     },
     {
       "id": "qa-06",
       "at": "solution-steps.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 라운드 14 이어쓰기 + 터치 확인: PC 3D 는 라운드 13 그대로(코드 변경 없음). 터치 S · M 정지 렌더 확대는 단계와 화면이 맞음(qa-03) — 3단계 확대 화면의 잘림 · 빈 면은 그려짐 문제가 아니라 확대 범위 문제라 qa-01 · qa-04(rv-71)로. PC 1920 · 1440 solution-steps .5 · .75 GPU(ANGLE D3D11)로 폰이 그려지고 단계와 화면이 맞음(1440 .5 = 2단계 식당 정하기 + 「꿈결국수로 저장했어요」). 터치 S · M 은 규칙(M9 · M13 — S · M 3D 금지)대로 정지 렌더 확대(PhoneZoom) 크로스페이드, 1024 (pointer: coarse) 는 정지 렌더 — 단계별 화면 일치. 나머지 PC 크기는 라운드 12 이어씀. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/pc/1440x900--solution--0.5.png · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/{크기}/solution--*.png",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). 3D · 정지 렌더 코드 변경 없음 — 라운드 15 이어씀. qa20 1440 solution-steps 프레임 참고(~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa20/1440-solution-steps.png)",
       "finding": null
     },
     {
       "id": "qa-07",
       "at": "hero.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 빌더 운영 빌드 실행 360 · 390 · 768: 콘솔 오류 0 · 실패 요청 0 · 이미지 34장 미로드 0 · 가로 넘침 0(scrollWidth = clientWidth). 1024 · PC 는 라운드 14 이어씀. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/{360x740,390x844,768x1024}/result.json(pageCheck · errors · failed) · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/r360.log · r390.log · r768.log",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). qa20 report.json: 1440 · 768 · 390 전체 스크롤 consoleErrors 0 · externalRequests 0 · apiRequests 0(신청 API 제거 확인). 가로 넘침 · 이미지 미로드는 이번 스크립트가 재지 않아 360 · 390 · 768 라운드 15 측정 이어씀(변경이 레이아웃 폭을 건드리지 않음)",
       "finding": null
     },
     {
       "id": "qa-08",
       "at": "problem-gap.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 라운드 14: 390 · 768 맨 위부터 끝까지 화면 0.35 씩 손가락 밀기 연속(390 53회 · 768 43회) — 모든 밀기 이동량이 같음(390 280 · 768 343, 최소 = 최대), 늘어난 hero-alert 고정(1.9화면) 포함 고정 · 해제에서 튐 · 멈춤 0. 360 · 1024 는 라운드 13 이어씀(360 은 hero · solution 진행 프레임만 새로). 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/390x844/result.json · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/768x1024/result.json(seq · seqStats)",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). 터치 연출 · 고정 코드 변경 없음 — 라운드 15(라운드 14 연속 밀기 390 53회 · 768 43회 튐 0) 이어씀. 하단 버튼 전환은 구간 판단(Landing BOTTOM_ZONES)에서 signup 항목만 빠짐",
       "finding": null
     },
     {
       "id": "qa-09",
       "at": "solution-steps.default",
       "result": "일부",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 3단계 폰 판독: 배너 둘째 줄 환산 390 ≈ 12.2(S ≥ 12 충족) · 768 ≈ 14.0(M ≥ 13 충족) · 360 ≈ 11.6(S 하한 아래) → rv-72. 확대 카드 글자 · 페이지 글자 최소 S 16 · M 14(frames[].minFont · small 0) · 하단 버튼 영역 76 그대로 · 화면 안 신청 버튼 1개(signBtns) · 가로 넘침 0. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa19/{360x740,390x844,768x1024}/result.json(minFont · cta.h · signBtns) · design/04-build/evidence/touch-r13--{360x740,390x844,768x1024}.json(rv66.frame · scale · bannerSecondLinePx — 환산 계산 근거)",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). 하단 고정 버튼: 첫 화면 숨음(390 · 768 top · hero-mid bottomOn 0) · show zone 에서만 켜짐 · 숨는 구간(hero-alert · solution-steps · records · closing · footer)에서 숨음 · 켜진 동안 상단 버튼 숨음 → 화면 안 앱 열기 버튼 1개(report.json visibleLinks). closing · hero 보조 줄 S 13px · 한 줄(측정 design/04-build/evidence/rv-73--closing--default@mobile--audit.json · rv-73--hero--default@mobile--audit.json). 360 3단계 배너 환산 ≈ 11.6 은 그대로 → rv-72 유지",
       "finding": "rv-72"
     },
     {
       "id": "qa-10",
-      "at": "hero-alert.default",
+      "at": "closing.default",
       "result": "보임",
-      "observation": "라운드 15 좁힌 재검수: 바뀐 곳(solution-steps 3단계 · 2단계 크롭 · hero-alert 알림 카드)은 빌더 운영 빌드 실제 스크롤 360 · 390 · 768 solution 진행 .5 · .75 · 1 9장을 직접 열어 새로 판정, 나머지 장면 · 크기는 라운드 14 결과 이어씀(근거 history/review-2nd-r14.json). 라운드 14 회귀 + 이어쓰기: 바뀐 파일(Landing · hero-alert · solution-steps · touch.css)이 닿는 장면 hero · hero-alert · background · solution-steps · closing · signup 을 390×844 · 768×1024 진행 5 지점 터치 스크롤로 새로 찍음(60 프레임) + 360×740 hero · solution-steps(10 프레임). 나머지 장면 · 1024 · PC 는 라운드 13 결과 이어씀(PC 코드 변경 없음 보고). 장면마다 진행 지점 사이 변하는 요소 > 0(hero 2 · hero-alert 3/4/2/1 · background 5 · solution 4~6 · closing 10/10/6/2 — 390 · 768). hero-alert 고정 1.9화면으로 세 박자가 나뉘어 보임(rv-64 해결). 터치 연속 밀기 튐 0(qa-08). 누름 반응은 이번 변경이 건드리지 않은 base.css 주 버튼 :active 규칙 그대로(라운드 13 측정 scale 0.977 · 150ms — 이번 스크립트의 합성 터치 누름은 :active 를 잡지 못해 라운드 13 press.json 을 이어씀). 움직임 줄이기 대조는 라운드 13 이어씀. 측정: ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa18/{390x844,360x740,768x1024}/result.json(frames[].changedFromPrev) · ~/AppData/Local/Temp/claude/8bf8f5df0344a5aa/3e47dc49-86da-48cd-b4af-24025d8e5d3a/scratchpad/qa17/press.json",
+      "observation": "라운드 16 (CTA 앱 링크 전환 · signup 제거) 범위 재검수: 바뀐 장면(nav · nav-mobile · 메뉴 시트 · hero · hero-alert · solution-steps · solution-principles · value-compare · closing · footer)은 정식 캡처(새 해시)와 빌더 운영 빌드 실제 스크롤(qa20: 1440 · 768 · 390 × top · hero-mid · background · problem · solution-steps · records · value · closing · end + 메뉴 열림 · 누른 뒤, report.json)을 직접 열어 판정, 변경이 닿지 않은 장면 · 크기(360 · 1024 · 1366 · 1280 · 1920 · 진행 5 지점)는 라운드 15 판정 이어씀(근거 history/review-2nd-r15.json — git diff 의 화면 코드 변경은 Landing · nav · nav-mobile · footer · MainCta · ScreenPage · shell.css · touch.css(signup 규칙 삭제) · scenes.css(cl__cta 간격 x3 → x2) 뿐, 장면 연출 · 배치 코드는 그대로). closing 보조 줄이 CTA 다음에 줄 드러남(RevealLine p .82~.94)으로 들어오고 하단 버튼 전환 · 메뉴 시트 닫힘 모션은 SEED 기본 그대로. 메뉴 시트 앱 링크 누름 → 시트 닫힘(390 · 768 sheetStillOpen false). 나머지 장면 연출 · 눌림 · 움직임 줄이기 대조는 라운드 15 이어씀",
       "finding": null
     }
   ],
   "verdict": "PASS",
-  "notes": "2차 리디자인 최종 검수 라운드 15 — 라운드 14 fix-list(rv-71 · rv-61 · rv-70) 좁힌 재검수(검수 한도 초과 · 사용자 결정 추가 라운드). 라운드 14 판정은 history/review-2nd-r14.json 으로 보관. 캡처 해시 = 현재 코드 해시(sha256:8e3b2c29…) · 계약 34칸 = reviewed. 범위: 바뀐 파일 solution-steps(ZOOM 크롭 · touch.css 3단계 마스크 제거) · hero-alert(알림 카드 splitDot) 이 닿는 곳만 — 빌더 운영 빌드(4791) 실제 스크롤 360 · 390 · 768 × solution 진행 .5 · .75 · 1 9장 전부와 정식 캡처 hero-alert desktop · mobile 을 직접 열어 판정, 나머지 장면 · 1024 · PC 는 라운드 14 이어씀. 해결 3건: rv-71(Major) · rv-61 · rv-70. 새 Minor 1: rv-72 — 3단계 전체 폭 크롭으로 360 배너 둘째 줄 환산 ≈ 11.6(< 12, rv-66 의 360 쪽 되돌아감). measure 는 터치 배치를 열지 못해(선택자 0) 환산은 라운드 14 빌더 측정 폭 × 코드 크롭 폭으로 계산. 미해결 Critical · Major 0 · 모든 차원 4점 이상 → PASS. rv-72 는 Minor 라 막지 않음(다음 손질 때 함께)."
+  "notes": "2차 리디자인 최종 검수 라운드 16 — CTA 앱 링크 전환 · signup 화면 · 신청 폼 · 개인정보 다이얼로그 제거(G2 · G3 재승인 2026-11-29) 뒤 재검수. 라운드 15 판정은 history/review-2nd-r15.json 으로 보관. 캡처 해시 = 현재 코드 해시(sha256:79c4a7dd…) · 계약 25칸(필수 상태 24 + 겹침 mobile-menu 1) = reviewed. signup · privacy 를 가리키던 지난 지적의 at 은 계약에서 빠진 칸이라 이어지는 칸(closing.default · footer.default)으로 옮기고 원래 값은 atHistory 로 남김. 중점 판정: ① 주 버튼 「먹었지 써보기 ↗」 5곳 같은 이름 · ↗ · 새 탭 · 스크린리더 안내 ② cta-note 한 줄 · 대비 hero ≈ 6.0:1 · closing ≈ 11.4:1(measure 색으로 계산) — 위치 · 간격 · PC 글자 단계는 L2 와 달라 rv-73(Minor) ③ M8 노출 구간: 코드가 7곳 그대로 · 빌더 보고의 「768 문제 구간에서만」은 표본 표식이 실제 장면과 어긋난 것(768 「background」= hero-alert · 「value」= principles→records 경계)이라 규칙 위반 아님 — 이번 표본은 768 show zone 중 problem 만 지나 나머지 켜짐은 코드(Landing BOTTOM_ZONES)로 확인 ④ 메뉴 시트 링크 → 새 탭 URL · 시트 닫힘 확인 ⑤ 「만들고 있어요」 문구는 hero-alert · closing 에서 자연스럽고, 단정형 제목과 붙은 solution-steps 3단계 · 원칙 2 · hero 둘째 줄은 시제가 부딪혀 rv-74(Minor · ux-writer). rv-72 유지(open · Minor). 미해결 Critical · Major 0 · 모든 차원 4점 이상 → PASS. 남은 Minor 3건(rv-72 · rv-73 · rv-74)은 막지 않음."
 }

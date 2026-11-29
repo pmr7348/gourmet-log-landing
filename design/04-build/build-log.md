@@ -437,3 +437,19 @@
 - 자체 확인(참고): 운영 빌드(vite preview 4791) 360·390·768 solution 진행 .5·.75·1 캡처에서 검은 빈 면 · 좌우 잘림 없음 — scratchpad\qa19\
 - 게이트: tsc 0 · build 0 · lint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (61장 · sha256:8e3b2c29575999eca41e126abc52efaf8a1298157b79e30d53bc4c0c5f749473)
 - 재작업: 1 (2단계 크롭 추가 수정)
+
+## 라운드 16 · 2026-11-29 · CTA 앱 링크 전환 (G2 18:43 · G3 18:47 재승인 · design-rules 부록 L1~L4)
+- 화면: 15개(signup 제거) · 화면×필수 상태 24칸 (routes.json 24줄 · 겹침 화면 mobile-menu 1종) · Custom 0개 추가
+- 설치: 없음
+- 변경: 주 버튼 6종(nav · nav-mobile 상단 · 하단 고정 · 메뉴 시트 · hero · closing)을 공용 `src/screens/shared/AppLink.tsx`(ActionButton asChild + `<a href="https://refeat-xi.vercel.app/home" target="_blank" rel="noopener">` · SuffixIcon ↗ 인라인 SVG · VisuallyHidden common."link.new-tab")로 교체. `MainCta` 는 AppLink 를 감싼다. APP_URL 은 `src/lib/nav.ts`. goSignup(스크롤 · 이메일 포커스) 삭제
+- L2: hero · closing 의 cta-note 한 줄은 기존 코드가 이미 content 키 `cta-note` 로 그리고 있어 유지 · closing 버튼-문구 간격 x3 → x2 (scenes.css `.cl__cta`)
+- L3: 메뉴 시트의 앱 열기 링크 onClick → setOpen(false) (시트 닫힘)
+- 제거: `src/screens/signup/` · `src/screens/shared/Dialogs.tsx`(privacy · app-pending) · 푸터 개인정보 버튼 · msw `/api/signup` 핸들러 · scenarios signup.* 5개 · `postSignup`/Draft 타입 · 루트 `api/signup.js`(백엔드 중지 · 사용자 결정) · shell.css/touch.css 의 signup · app-pending · privacy · footer__privacy · rv-67(data-signup-btn) 규칙 · routes.json signup 6줄 + footer overlay
+- M8: Landing.tsx OWNER · 숨김 구간 주석에서 signup 제거 · signupVisible 감시 삭제 · 노출 구간 7곳 유지 · 상단 숨김 = 하단 버튼 떠 있음 또는 본문 CTA 보임
+- 삭제된 content 키 참조: 0 (`signup.*` · `common.privacy.*` · `footer.privacy-link` · `common.dialog.close` 호출 코드 없음 · lint-code-copy PASS)
+- pc-51 확인: 분석 스크립트 · 외부 요청 없음 — src · index.html 에 외부 URL 은 APP_URL 1곳뿐. 운영 빌드 1440 · 768 · 390 전체 스크롤 동안 localhost 밖 요청 0 · /api 요청 0 · 콘솔 오류 0
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 운영 빌드(vite preview 4791) 실제 휠 스크롤. a[href] = https://refeat-xi.vercel.app/home · target=_blank · rel=noopener 6종 모두 확인. 하단 고정 버튼 노출 768: 문제 구간만 · 390: 배경 · 문제 · value-gains 구간 · hero · solution-steps/records · closing 끝에서는 숨김, 보이는 주 버튼 항상 1개. 메뉴 시트 링크 클릭 시 새 탭 https://refeat-xi.vercel.app/home + 시트 닫힘(768 · 390). 캡처: scratchpad\qa20\
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:79c4a7ddcc05ed6c5c61a512ac596d4af1b74f5212503f22dda7ad6b3025444c)
+- 재작업: 0
