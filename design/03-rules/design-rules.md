@@ -4,6 +4,8 @@ seedVersion: 2.6.1
 ---
 # 디자인 규칙 (SSOT) — 2차 리디자인
 
+> 2026-12-25(라운드 20): 맨 아래 「부록 — 실제 알림 모양 · 새 링크 · 보호 사실」을 더했다. 알림 문장 · 시점 · 푸터에 관해서는 이 부록이 위의 모든 문장보다 **우선**한다. status 는 draft — 사용자 `/approve G3` 재승인 대상.
+
 > 2026-11-13: 맨 아래 「부록 — 모바일 · 태블릿 배치 · 모션 규칙」을 더했다. 이 부록은 1 절 전환 지점 · 5.5 · 5.10 · 5.11 · 6 절의 모바일 문장보다 **우선**한다(충돌하는 옛 문장: 「모바일 = 정적 배치 + 진입 페이드 1종」 · 「고정 없음」 · 「가로 넘김 없이 세로」 · 「전환 지점은 하나」). 부록 변경은 사용자 `/approve G3` 재승인 대상이라 status 를 draft 로 되돌렸다.
 
 > **초안이다(status: draft · 확정은 사용자 `/approve G3`).** 방향은 **A 「스크럽」으로 선택**됐다(2026-11-06 · `direction.md`). B 「전환」 값은 이 문서에서 걷었다. 1차 규칙(A안 「점토 무대」 · confirmed)은 폐기했고 `design/03-rules/history/1st/` 에 보관했다. 값은 SEED 토큰 이름으로 적는다(근거 태그 포함). 컴포넌트 · 토큰 목록은 `seed-inventory.md`.
@@ -199,7 +201,7 @@ seedVersion: 2.6.1
    - 카드 = 「꿈결국수 · 지난 방문 8월 20일」 + 메뉴 줄 (1단계 영수증 4줄 들기름막국수 1 · 감자전 1 · 메밀전병 1 · 사이다 1 에서 온 값 · `list` · 줄 수 · 「외 n개」는 ux-writer — 어느 쪽이든 영수증과 어긋나지 않게).
    - 7절 이웃 장면 규칙: **notify 앱 캡처 = hero-alert 전용 · solution-steps 3단계 = 홈 화면 배너(잠금 화면 큰 카드 vs 홈 화면 위쪽 작은 배너)**. `nearby` 는 value-compare 후 타일과 무관해졌다(solution-steps 에서 빠짐).
 3. **solution-records** 카드 4장 순서 = 기록 목록(`home.webp`) → 지도(`map.webp`) → 검색 결과(`search-results.webp`) → 장소 상세(`place.webp`). 영수증 카드(`receipt-clear`)는 빠진다 — `receipt-clear.webp` 는 어느 장면에서도 쓰지 않는다. 모바일 세로 순서 · 가로 행 순서 · 움직임 줄이기 펼침 순서 모두 같다. 카드 이름(설명 키 순서)이 바뀐다(아래 content 변경). `pc-38`
-4. **solution-principles 원칙 2 카드**: hero-alert 알림 문장(「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 · 2026-11-12 pc-42)을 되풀이하지 않고 **알림 도착 시각 · 식당까지 거리**로 보여 준다. 값 바뀜 = 시작값 「앱을 열기 전」 → 끝값 「도착 시각 · 거리」(구조 · 글자 크기 · 롤링 규칙은 다른 두 카드와 같다 · `--seed-font-size-t8-static`). 문구 값은 ux-writer. `usability:이해가능성`
+4. **solution-principles 원칙 2 카드**: hero-alert 알림 문장(옛 pc-42 문장은 대체됨 · 지금 문장은 라운드 20 부록)을 되풀이하지 않고 **알림 도착 시각 · 식당까지 거리**로 보여 준다. 값 바뀜 = 시작값 「앱을 열기 전」 → 끝값 「도착 시각 · 거리」(구조 · 글자 크기 · 롤링 규칙은 다른 두 카드와 같다 · `--seed-font-size-t8-static`). 문구 값은 ux-writer. `usability:이해가능성`
 5. **build-log 라운드 6 반송 3건 처리**
    - ① **value-compare 정적 배치**(모바일 · 768 · 움직임 줄이기): 「지금은」 사진(`codex/value-compare-before.webp`) **한 장을 장면 맨 위에 한 번만** 두고(alt = `repeat-before-alt`, `explore-before-alt` 는 정적 배치에서 쓰지 않음) 두 페르소나는 제목(전 → 후) + 후 타일만 둔다. 반복 방문형 후 타일 = 「가본 곳 두 곳」 두 칸 가로 비교 카드(`repeat-tile-title` · `-1/2-name` · `-menu` · `-rating` · `repeat-tile-caption` · rv-23 그대로) 후 탐색 기록형 = 「다녀온 곳」 목록 타일. 실제 스크롤(≥1024) 배치는 그대로. 값은 5.1 의 p 고정 끝값과 같은 구성(구현 한 벌).
    - ② **closing 핀 y 좌표 조정**(메모 3 · 메모 2 · 평핀): 코드 판단으로 수용한다. 설계 값이 아니다 — 핀 좌표는 이미지 비율 기준이며 규칙 값은 바꾸지 않는다(규칙: 카드끼리 겹치지 않고 보이는 창 안, 핀은 문장 자리에 두지 않음).
@@ -246,6 +248,8 @@ seedVersion: 2.6.1
 - 키 추가는 (가) 선택 때만(`step-3-popout-item-3` · `4`). 삭제 없음.
 
 ## 부록 — 평가 되새김 반영 (2026-11-12 · 사용자 결정 pc-42)
+> **대체됨(2026-12-25 · pc-69 · pc-70).** 아래 1~5 의 알림 문장 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」 · 「앱은 현재 알림에 평가를 보여 주지 않음」 현황 메모 · 「앱에서 만나요」(앱 출시 뒤) 시점 규칙과 이 부록의 content.json 변경 목록 중 그에 해당하는 줄은 **기록으로만 남기며 적용하지 않는다.** 지금 규칙은 맨 아래 라운드 20 부록.
+
 승인된 구조(screens.json · flows.md 의 pc-42 수정 — 앞 결정 pc-41 을 고침)를 규칙에 옮긴다. 시안 2안(방향 A)은 다시 만들지 않는다. 장면 · 상태 · 주 행동 · 순서 · 토큰 · Custom 은 바뀌지 않는다(`seed-map.json` · `custom-registry.json` 변경 없음 — `phone-notify-card` · `AppCard` 그대로). 이 부록의 변경은 사용자 `/approve G3` 재승인 대상이다. 근거 `prd` · `usability:이해가능성`(문장과 폰 화면 일치).
 
 1. **재방문 알림 문장(pc-42)** — 「3번째 · 꿈결국수 / 지난번엔 들기름막국수 · 좋았어요」. 첫 줄 = 방문 횟수 + 가게 이름, 둘째 줄 = 지난 메뉴 + 그때 남긴 평가(꿈결국수 8월 20일 방문의 평가). 지난 메뉴만 알리던 옛 문장(「여기 3번째예요. 지난번엔 들기름막국수를 드셨어요」)을 대체한다. 같은 문장을 두 곳이 쓴다.
@@ -418,7 +422,7 @@ seedVersion: 2.6.1
 - 스크린리더: 링크 안에 `VisuallyHidden`(SEED export 확인) 으로 「새 탭에서 열림」(content.json `common."link.new-tab"`). 버튼 보이는 이름 + 안내가 이어 읽힌다(`usability:정확성`).
 - hover · focus · pressed: 6 절 · M9 의 눌림 규칙 그대로(`:active` scale .97 · SEED pressed 색 · focus ring 은 SEED 기본). 상태 id 는 늘리지 않는다(pc-53). 이동은 새 탭이라 이 탭의 포커스 · 스크롤 위치는 바뀌지 않는다.
 
-### L2. 주 버튼 곁 보조 줄 `cta-note` (hero · closing — 새 탭 · 가입 필요, `usability:오류예방`)
+### L2. 주 버튼 곁 보조 줄 `cta-note` (hero · closing — 새 탭 · 계정 없이도 씀(pc-63 이 「가입 필요」를 대체), `usability:오류예방`)
 - 위치: 주 버튼 **바로 아래 한 줄**, 버튼과 간격 `--seed-dimension-x2`, 가운데 정렬은 버튼과 같은 정렬 축.
 - 글자 단계: S · M `--seed-font-size-t3-static` · L · PC `--seed-font-size-t4-static`(M2 캡션 단계와 같은 값 · 본문보다 한 단계 아래) · 굵기 regular. **한 줄**(줄바꿈 없음 · 문구는 ux-writer 가 한 줄에 들어오게 쓴다 · `ui-detail:G`).
 - 색: hero(밝은 면) `--seed-color-fg-neutral-subtle` · closing(어두운 면) 같은 토큰을 **어두운 모드 값**으로(대비 4.5:1 이상 — P5 measure). 주 버튼보다 눈에 띄지 않는다(강조 하나, `ui-detail:F`). 보조 줄은 조작이 아니다(밑줄 · 테두리 없음, `ui-detail:H`).
@@ -430,5 +434,37 @@ seedVersion: 2.6.1
 ### L4. 제거된 것과 유지되는 것 (pc-49 · pc-52 · pc-53)
 - 제거: signup 화면 · 폼(TextField · Checkbox · 폼용 PageBanner · Callout) · form-* 상태 5개 · app-pending-dialog · privacy-dialog · 푸터 개인정보 링크. 겹침 화면은 `mobile-menu` 1종만(ResponsiveDialog). seed-map · visual-spec 에서 해당 항목을 지웠고 custom-registry 에는 원래 해당 항목이 없다.
 - 유지: M8 하단 고정 버튼(show zone 은 그대로 · 숨는 구간에서 신청 섹션 항목만 빠짐) · rv-67 「한 화면 주 버튼 1개」(첫 화면 이후 보이는 앱 열기 버튼 1개 · 보조는 주와 같은 바탕색을 쓰지 않음) · pc-06 변형 규칙(상단 `neutralWeak` ↔ `neutralSolid` · 어두운 장면 다크 모드 뒤집힘).
-- 푸터: 로고 · 서비스 이름 · 문의 이메일만. 개인정보 링크가 없으니 버튼 · 다이얼로그 규칙을 적용하지 않는다(되살림 조건은 pc-51).
+- 푸터: (2026-12-25 pc-66 이 고침 — 앱 처리방침 링크를 다시 둔다. 라운드 20 부록 R4) 로고 · 서비스 이름 · 문의 이메일. 다이얼로그는 두지 않는다.
 - content.json 변경 목록(ux-writer 용): CTA 라벨(앱 열기) · `cta-note`(hero · closing 한 줄) · 「새 탭에서 열림」 스크린리더 문구 · signup · form-* · 다이얼로그 · 푸터 개인정보 문구 키 삭제.
+
+## 부록 — 실제 알림 모양 · 새 링크 · 보호 사실 (2026-12-25 · 라운드 20 · pc-62 ~ pc-70)
+시안 2안은 다시 만들지 않는다(방향 A). 장면 순서 · 상태 · 주 행동 · Custom 개수(18)는 그대로다.
+
+### R1. 재방문 알림 = 실제 안드로이드 알림 (pc-69 · 「실제 알림에 맞추기」, pc-42 문장을 대체) — `prd` · `usability:정확성`
+- 제목 「꿈결국수」(식당 이름) · 본문 「지난번엔 들기름막국수 · 좋음 · 맛있었어요」 · 보조 글 「재방문 알림」(`hero-alert.default.notify-kind` 새 키) · 앱 마크(그릇) · **사진 없음 · 「3번째」 없음**. 문구는 content.json `notify-place` · `notify-body` · `notify-kind` · `notify-app-name` · `notify-time`.
+- 근거: 앱 `android/app/src/main/java/com/refeat/app/notify/NotifyEngine.java`(`setContentTitle` 식당 이름 · `setContentText` · `BigTextStyle` · `setSubText` · 색 `#B93901` · 작은 아이콘 `ic_stat_bowl`) · `src/lib/notify.ts`.
+- 모양: 머리줄(작은 앱 마크 · 앱 이름 · 보조 글 · 시각) → 제목 → 본문. 밝은 면 `--seed-color-bg-layer-default` · `--seed-radius-r4` · `--seed-shadow-s3`. 앱 마크 색은 `--seed-color-palette-carrot-800`(라이트 값 #b93901 — 앱 알림 색과 같음, 어두운 장면 안에서도 라이트 값). 글자: 머리줄 t3(M 이상 t4) muted · 제목 t5 bold · 본문 t5.
+- 두 곳이 같은 내용: hero-alert 잠금 화면 카드(폰 속 그림 + 폰 밖 코드 카드) · solution-steps ③ 홈 화면 위 배너.
+- **방문 횟수 카드(`visit-count` 2번째 → 3번째)는 유지** — 알림이 아니라 앱 기록함 도장(`nth-seal`)이다. 알림 카드 밖 별도 면, 간격 `--seed-dimension-x3` 이상, 앱 마크 · 알림 머리줄을 붙이지 않는다. 부록 M4 의 연출(알림 카드 뒤 1회 롤링)은 그대로.
+- **원칙 2 카드 「알림 도착 11:52 · 식당 앞 42m」 는 유지**(알림 문장을 되풀이하지 않는 시각 · 거리 표현. 현재 content 값은 앞에 「테스트 중」이 붙은 꼴 — 그대로 둔다). 11:52 는 hero-alert 잠금 화면 시계, 42m 는 앱 캡처 값.
+
+### R2. 알림 상태 말 (pc-64 · pc-70) — `usability:예측가능성`
+- 「안드로이드 앱에서 먼저(비공개 테스트 중) · 웹은 아직」. 「앱 출시 뒤에 만나요」 · 「준비 중」 시점 규칙은 폐기.
+- 받는 방법(플레이 스토어 버튼 · 테스터 모집 · 링크)은 이번에 말하지 않는다. 정식 출시 때 스토어 버튼을 더한다. 대상: hero-alert · solution-steps ③ · solution-principles 원칙 2.
+
+### R3. 에셋 (/build 에서 다시 만든다) — `prd` · `usability:일관성`
+| 에셋 | 새 모양 |
+|---|---|
+| `app-capture/notify.webp` (잠금 화면 큰 카드) → `public/assets/app/notify.webp` | R1 의 안드로이드 알림 틀 · 사진 없음 · 큰 「3번째」 없음. `notify-idle.webp`(알림 전 화면)는 그대로 |
+| `app-capture/home-alert-banner.webp` (홈 화면 위 배너) → `public/assets/app/home-alert-banner.webp` | 같은 안드로이드 알림 틀의 배너 · **사진 썸네일 없음** |
+| `blender/v2/solution-phone-step3-home-banner.webp`(.png) → `public/assets/render/phone-step3.webp` | 위 배너 캡처로 다시 렌더 |
+- 파일 이름 · 경로는 그대로(7절 에셋 표 변경 없음). `notify-rated.webp` 는 쓰지 않는 보관 파일.
+
+### R4. 새 요소 (pc-62 · pc-65 · pc-66) — `law:폰 레스토르프 효과` · `usability:사용자 통제`
+- **open-demo 보조 링크**(hero · closing 만): SEED `ActionButton` `variant="ghost"` `size="medium"` `asChild` `a` · `color="fg.neutralMuted"` · `fontWeight="medium"` · 글자 밑줄 · 바깥 링크 `SuffixIcon` · 스크린리더 「새 탭에서 열림」 · 새 탭. 바탕 · 테두리 없음이라 주 버튼(`brandSolid` large)보다 약하다. `data-testid` `hero-demo-link` · `closing-demo-link`. **S 순서: 주 버튼 → `cta-note` → 보조 링크**(간격 `--seed-dimension-x2`). M 은 주 버튼과 같은 줄. nav · 메뉴 시트 · 하단 고정 버튼에는 없다. 누르는 영역 44×44 이상(위아래 `--seed-dimension-x0_5` 확장).
+- **closing-my-records**: 4줄 문장 아래 · 주 버튼 위. 제목 `Text` t5Bold + SEED `List`(`List.Root` · `Item` · `Content` · `Title`) 3줄, 비조작 · 아이콘 · 자물쇠 없음. 4줄 문장보다 작은 위계, 최대 폭 36em, `data-testid="closing-my-records"`. 고정 무대에 넘치면 고정 거리를 늘리지 않고 일반 흐름으로 내린다(PC 는 낮은 노트북 높이에서 실제 스크롤 확인).
+- **footer-policy-link**: 보조 링크와 같은 ghost 링크 모양, `https://refeat-xi.vercel.app/policy-document` 새 탭, `data-testid="footer-policy-link"`, 누르는 영역 44×44 이상. S 는 문의 이메일 아래, M · PC 는 로고 ║ 링크 열.
+- SEED 에 링크 전용 부품은 없다(`LinkContent` 는 deprecated — ghost 권장). 새 Custom 없음. 밑줄과 누르는 영역 확장은 SEED 스펙 밖 결정이라 visual-spec `uncataloged` 에 올렸다(사용자 확인).
+
+### content.json (ux-writer)
+라운드 20 키(`notify-kind` · `demo-link` · `my-records-*` · `policy-link`)는 이미 들어가 있다. 이 부록으로 더 바꿀 키 없음.

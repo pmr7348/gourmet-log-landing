@@ -1,0 +1,66 @@
+{
+  "tool": "measure",
+  "tag": "rv-80",
+  "phase": "before",
+  "screen": "solution-steps",
+  "state": "default",
+  "overlay": null,
+  "url": "/solution-steps?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+  "measuredAt": "2026-12-25T06:19:41.768Z",
+  "screenshot": "design/04-build/evidence/rv-80--solution-steps--default@desktop--before.png",
+  "elements": [
+    {
+      "selector": "#solution",
+      "index": 0,
+      "tag": "section#solution.scene-static.scene-gray",
+      "text": "그래서 어떻게 풀었나요? 올리기만 하면, 나머지는 먹었지가 해요 1 사진",
+      "disabled": false,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 2253
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(185, 57, 1)",
+      "textFrom": "p.eyebrow",
+      "backgroundColor": "rgb(247, 248, 249)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(247, 248, 249)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 6,
+            "y": 1126.5
+          },
+          "rgb": "rgb(247, 248, 249)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 1444,
+            "y": 1126.5
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.41,
+        "surfaceOnBackdrop": 1.06,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

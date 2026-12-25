@@ -27,3 +27,6 @@ export function goTo(id: string) {
 
 /** 앱 열기 버튼이 여는 바깥 주소 (design-rules 부록 L1) */
 export const APP_URL = "https://refeat-xi.vercel.app/home";
+/** 앱 예시 모드(예시 기록 · 로그인 없이) */
+export const DEMO_URL = `${APP_URL}?demo=1`;
+export const POLICY_URL = "https://refeat-xi.vercel.app/policy-document";

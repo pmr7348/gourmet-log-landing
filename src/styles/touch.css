@@ -222,6 +222,7 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
   .vc-tile__body,
   .vc-tile--list li,
   [class].chip-info *,
+  .ha-notif__place,
   .ha-notif__body {
     font-size: var(--seed-font-size-t6-static);
   }
@@ -258,19 +259,11 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
   }
 
   .hero__s-copy .lead {
-    grid-row: 1 / span 2;
     grid-column: 1;
   }
 
-  .hero__s-copy .hero__s-cta {
+  .hero__s-copy .hero__s-set {
     grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .hero__s-copy .cap {
-    grid-column: 2;
-    grid-row: 2;
     justify-self: end;
   }
 }
@@ -335,6 +328,33 @@ html[data-motion="touch"] .rt--v .rt-card[data-rv="card"]:not([data-seen]) {
   display: flex;
   flex-direction: column;
   gap: var(--seed-dimension-x2);
+}
+
+/* rv-82: S 고정 무대 — 사진 틀(2:3 비율 그대로)을 창 높이에 맞춰 줄여 설명 마지막 줄까지 창 안에 둔다. 비율을 바꾸지 않아 폰 화면 합성 위치가 어긋나지 않는다 */
+@media (max-width: 767px) {
+  .tha__frame:not([data-wide]) {
+    width: min(100%, max(calc(var(--seed-dimension-x16) * 3.5), calc((100svh - var(--seed-dimension-x16) * 5 - var(--seed-dimension-x4)) * 2 / 3)));
+  }
+
+  .tha .ha-plate:not([data-wide]) .ha-pop {
+    top: var(--seed-dimension-x2);
+    gap: var(--seed-dimension-x2);
+  }
+
+  .tha .ha-plate:not([data-wide]) .ha-notif {
+    padding: var(--seed-dimension-x3);
+  }
+
+  /* 좁아진 카드에서도 머리줄은 한 줄 */
+  .tha .ha-plate:not([data-wide]) .ha-notif__head {
+    flex-wrap: nowrap;
+    gap: var(--seed-dimension-x1);
+    white-space: nowrap;
+  }
+
+  .tha .ha-plate:not([data-wide]) .ha-notif__meta::before {
+    margin-right: var(--seed-dimension-x1);
+  }
 }
 
 @media (min-width: 768px) {

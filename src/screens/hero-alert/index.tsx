@@ -13,6 +13,17 @@ import { splitDot } from "../shared/splitDot";
 const k = (key: string) => t(`screens.hero-alert.default.${key}`);
 const missing = () => t("screens.hero-alert.image-missing.photo-missing");
 
+/** 앱 알림의 작은 아이콘(그릇) — 흰 선, 바탕 원은 CSS */
+function BowlMark() {
+  return (
+    <svg viewBox="8 8 48 48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 32h40a20 16 0 0 1-40 0z" fill="currentColor" stroke="none" />
+      <path d="M25 52h14M27 21l4.5 4.5 8-11" strokeWidth="4" />
+      <path d="M17 27q-3-4 0-8M47 27q-3-4 0-8" strokeWidth="3.2" />
+    </svg>
+  );
+}
+
 interface PlateProps {
   wide: boolean;
   /** 폰 화면이 켜진 정도 0~1 */
@@ -48,11 +59,14 @@ function AlertPlate({ wide, wake, pop, rolled, both, zoom = 1, vars }: PlateProp
         </div>
       )}
       <div className="ha-pop" style={popStyle}>
-        <div className="ha-notif">
+        <div className="ha-notif" data-seed-color-mode="light-only">
           <div className="ha-notif__head">
-            <img src="/assets/brand/logo-mark.svg" alt={DECOR} width={20} height={20} />
+            <span className="ha-notif__mark" aria-hidden="true">
+              <BowlMark />
+            </span>
             <span>{k("notify-app-name")}</span>
-            <span className="ha-notif__time">{k("notify-time")}</span>
+            <span className="ha-notif__meta">{k("notify-kind")}</span>
+            <span className="ha-notif__meta">{k("notify-time")}</span>
           </div>
           <p className="ha-notif__place">{splitDot(k("notify-place"))}</p>
           <p className="ha-notif__body">{splitDot(k("notify-body"))}</p>

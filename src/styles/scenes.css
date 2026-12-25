@@ -223,41 +223,50 @@
   }
 
   .hero__s[data-wide] .hero__s-copy .lead {
-    grid-row: 1 / span 2;
     grid-column: 1;
   }
 
-  .hero__s[data-wide] .hero__s-copy .hero__s-cta {
+  .hero__s[data-wide] .hero__s-copy .hero__s-set {
+    grid-column: 2;
+  }
+}
+
+/* 주 버튼 → 보조 줄 → 예시 링크 (부록 R4). S 는 세로, M 이상은 버튼과 링크가 한 줄 · 보조 줄이 아래 */
+.cta-set {
+  display: grid;
+  justify-items: start;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+}
+
+.cta-set__link {
+  display: flex;
+}
+
+@media (max-width: 767px) {
+  .hero .cta-set__link {
+    margin-inline-start: calc(var(--seed-dimension-x4) * -1);
+  }
+}
+
+@media (min-width: 768px) {
+  .cta-set {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
+  .cta-set__note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .cta-set__link {
     grid-column: 2;
     grid-row: 1;
   }
-
-  .hero__s[data-wide] .hero__s-copy .cap {
-    grid-column: 2;
-    grid-row: 2;
-  }
 }
 
-/* rv-73: hero 버튼–보조 줄 간격 x4 → x2 · 1280 이상 보조 줄 t4 */
-.hero__side .cap {
-  margin-top: calc(var(--seed-dimension-x2) * -1);
-}
-
-.hero__s-copy .cap {
-  margin-top: calc(var(--seed-dimension-x2) * -1);
-}
-
-@media (min-width: 1024px) {
-  .hero__s[data-wide] .hero__s-copy .cap {
-    margin-top: 0;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hero__s-copy .cap {
-    margin-top: 0;
-  }
-}
+/* 1280 이상 보조 줄 t4 */
 
 @media (min-width: 1280px) {
   .hero .cap,
@@ -403,6 +412,16 @@
   width: 32%;
 }
 
+/* rv-79: 정적 배치 PC 알림 카드 머리줄은 한 줄 — 카드 최소 폭 x16×4 */
+.ha-static .ha-plate[data-wide] .ha-pop {
+  width: max(32%, calc(var(--seed-dimension-x16) * 4));
+}
+
+.ha-static .ha-plate[data-wide] .ha-notif__head {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 /* 낮은 창에서는 사진 판(3:2)이 창보다 커서 위쪽이 잘린다 — 알림 머리가 확대 끝(배율 1.38 · 기준점 세로 56%)에서도 내비 아래 여백 안에 오도록 세로 자리를 내린다 (rv-46) */
 @media (min-width: 1024px) {
   .ha-plate[data-wide] .ha-pop {
@@ -421,8 +440,8 @@
 .ha-notif {
   padding: var(--seed-dimension-x4);
   border-radius: var(--seed-radius-r4);
-  background: var(--seed-color-palette-static-white);
-  color: var(--seed-color-palette-static-black);
+  background: var(--seed-color-bg-layer-default);
+  color: var(--seed-color-fg-neutral);
   box-shadow: var(--seed-shadow-s3);
 }
 
@@ -430,21 +449,35 @@
   display: flex;
   align-items: center;
   gap: var(--seed-dimension-x2);
+  flex-wrap: wrap;
   font-size: var(--seed-font-size-t3-static);
-  color: var(--seed-color-palette-static-black-alpha-700);
+  color: var(--seed-color-fg-neutral-muted);
 }
 
-.ha-notif__head img {
-  border-radius: var(--seed-radius-r1_5);
+/* 앱 알림 색(carrot-800 · 라이트 값) 원 안 흰 그릇 */
+.ha-notif__mark {
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x5);
+  height: var(--seed-dimension-x5);
+  border-radius: 50%;
+  background: var(--seed-color-palette-carrot-800);
+  color: var(--seed-color-palette-static-white);
 }
 
-.ha-notif__time {
-  margin-left: auto;
+.ha-notif__mark svg {
+  width: 80%;
+  height: 80%;
+}
+
+.ha-notif__meta::before {
+  content: "•";
+  margin-right: var(--seed-dimension-x2);
 }
 
 .ha-notif__place {
   margin-top: var(--seed-dimension-x2);
-  font-size: var(--seed-font-size-t6-static);
+  font-size: var(--seed-font-size-t5-static);
   font-weight: var(--seed-font-weight-bold);
   line-height: 1.35;
 }
@@ -1143,6 +1176,23 @@
 
 .sol__list .step-list {
   margin-top: var(--seed-dimension-x10);
+}
+
+/* rv-80: 낮은 노트북 창(1280×609 · 1366×657)에서는 단계 사이 간격을 줄여 3단계 설명 전체와 폰 아래 예시 표시가 고정 무대 안에 들게 한다 (글자 크기는 그대로) */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .sol__list {
+    padding-block: var(--seed-dimension-x2);
+  }
+
+  .sol__list .step-list {
+    margin-top: var(--seed-dimension-x5);
+    gap: var(--seed-dimension-x5);
+  }
+
+  /* 예시 표시가 폰 아래 모서리에 겹치지 않게 폰을 조금 줄인다 */
+  .sol__grid .sol__phone .phone-mock {
+    height: 76vh;
+  }
 }
 
 .sol__phone {
@@ -2063,10 +2113,36 @@
 }
 
 .cl__cta {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--seed-dimension-x2);
+}
+
+.cta-set--center {
+  justify-items: center;
+  justify-content: center;
+}
+
+/* 보호 사실: 4줄 문장보다 작은 위계 · 왼쪽 정렬 묶음을 가운데 (부록 R4) */
+.cl__records {
+  width: 100%;
+  max-width: calc(var(--seed-dimension-x16) * 9);
+  margin-inline: auto;
+  margin-bottom: var(--seed-dimension-x4);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.cl__records h3 {
+  padding-inline: var(--seed-dimension-x4);
+}
+
+.cl-after {
+  padding-block: var(--seed-dimension-x10);
+  background: var(--seed-color-palette-blue-100);
+  color: var(--seed-color-fg-neutral);
 }
 
 .cl__note {

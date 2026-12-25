@@ -1,0 +1,66 @@
+{
+  "tool": "measure",
+  "tag": "r20-hero-demo-link-mobile",
+  "phase": "after",
+  "screen": "hero",
+  "state": "default",
+  "overlay": null,
+  "url": "/hero?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+  "measuredAt": "2026-12-25T05:53:18.607Z",
+  "screenshot": "design/04-build/evidence/r20-hero-demo-link-mobile--hero--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": "[data-testid=hero-demo-link]",
+      "index": 0,
+      "tag": "a.seed-action-button.seed-action-button--variant_ghost",
+      "text": "예시로 둘러보기 새 탭에서 열림",
+      "disabled": false,
+      "rect": {
+        "x": 4,
+        "y": 615.9,
+        "width": 146.1,
+        "height": 40
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "a.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 242, 236)",
+        "from": "section#hero.hero.hero--static"
+      },
+      "surface": "rgb(255, 242, 236)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 10,
+            "y": 635.9
+          },
+          "rgb": "rgb(255, 242, 236)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 154.1,
+            "y": 635.9
+          },
+          "rgb": "rgb(255, 242, 236)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.04,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

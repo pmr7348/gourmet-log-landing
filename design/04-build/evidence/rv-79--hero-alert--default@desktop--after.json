@@ -1,0 +1,165 @@
+{
+  "tool": "measure",
+  "tag": "rv-79",
+  "phase": "after",
+  "screen": "hero-alert",
+  "state": "default",
+  "overlay": null,
+  "url": "/hero-alert?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:996a4a6b9ce71f86e789db22151653ed174f68ba570e83810f36658eaad2da7c",
+  "measuredAt": "2026-12-25T06:36:31.156Z",
+  "screenshot": "design/04-build/evidence/rv-79--hero-alert--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": ".ha-notif__head >> nth=1",
+      "index": 0,
+      "tag": "div.ha-notif__head",
+      "text": "먹었지 재방문 알림 지금",
+      "disabled": false,
+      "rect": {
+        "x": 900.2,
+        "y": 359.6,
+        "width": 224,
+        "height": 20
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "div.ha-notif"
+      },
+      "surface": "rgb(255, 255, 255)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 906.2,
+            "y": 369.6
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 896.2,
+            "y": 369.6
+          },
+          "rgb": "rgb(255, 255, 255)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.62,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 5.76
+      }
+    },
+    {
+      "selector": ".ha-pop >> nth=1",
+      "index": 0,
+      "tag": "div.ha-pop",
+      "text": "먹었지 재방문 알림 지금 꿈결국수 지난번엔 들기름막국수 좋음 맛있었어요 ",
+      "disabled": false,
+      "rect": {
+        "x": 884.2,
+        "y": 343.6,
+        "width": 256,
+        "height": 236.9
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(85, 93, 109)",
+      "textFrom": "span",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(22, 23, 27)",
+        "from": "section#hero-alert.ha-static"
+      },
+      "surface": "rgb(22, 23, 27)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 890.2,
+            "y": 462
+          },
+          "rgb": "rgb(255, 255, 255)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 880.2,
+            "y": 462
+          },
+          "rgb": "rgb(38, 37, 42)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 2.71,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 15.21
+      }
+    }
+  ],
+  "compare": {
+    "against": "design/04-build/evidence/rv-79--hero-alert--default@desktop--before.json",
+    "beforeCodeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+    "changes": [
+      {
+        "element": ".ha-notif__head >> nth=1[0]",
+        "field": "rect.width",
+        "before": 169,
+        "after": 224
+      },
+      {
+        "element": ".ha-notif__head >> nth=1[0]",
+        "field": "rect.height",
+        "before": 43,
+        "after": 20
+      },
+      {
+        "element": ".ha-notif__head >> nth=1[0]",
+        "field": "rect.x",
+        "before": 955.3,
+        "after": 900.2
+      },
+      {
+        "element": ".ha-notif__head >> nth=1[0]",
+        "field": "pixel.surface",
+        "before": "rgb(255, 255, 255)",
+        "after": "rgb(185, 57, 1)"
+      },
+      {
+        "element": ".ha-pop >> nth=1[0]",
+        "field": "rect.width",
+        "before": 201,
+        "after": 256
+      },
+      {
+        "element": ".ha-pop >> nth=1[0]",
+        "field": "rect.height",
+        "before": 259.9,
+        "after": 236.9
+      },
+      {
+        "element": ".ha-pop >> nth=1[0]",
+        "field": "rect.x",
+        "before": 939.3,
+        "after": 884.2
+      },
+      {
+        "element": ".ha-pop >> nth=1[0]",
+        "field": "pixel.backdrop",
+        "before": "rgb(18, 14, 13)",
+        "after": "rgb(38, 37, 42)"
+      }
+    ]
+  }
+}

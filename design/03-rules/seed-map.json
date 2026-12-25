@@ -423,7 +423,35 @@
             "--seed-color-fg-neutral-subtle",
             "--seed-dimension-x2"
           ],
-          "note": "주 버튼 곁 한 줄 보조(새 탭 · 가입 필요) · 문구는 content.json"
+          "note": "주 버튼 곁 한 줄 보조(새 탭에서 열리는 웹 앱 · 계정 없이도 씀, pc-63) · 문구는 content.json"
+        },
+        {
+          "element": "open-demo-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium",
+            "asChild": true,
+            "color": "fg.neutralMuted",
+            "fontWeight": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-font-weight-medium",
+            "--seed-dimension-x2",
+            "--seed-dimension-x0_5"
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home?demo=1",
+            "target": "_blank",
+            "rel": "noopener",
+            "testid": "hero-demo-link",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\""
+          },
+          "note": "행동 id open-demo · 보조 링크(밑줄) · 누르는 영역 44×44 이상 · S 순서 primary-cta → cta-note → open-demo-link"
         }
       ],
       "image-missing": [
@@ -480,6 +508,48 @@
             "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표 인라인 SVG, aria-hidden)",
             "srOnly": "VisuallyHidden: common.\"link.new-tab\" (content.json)"
           }
+        },
+        {
+          "element": "cta-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-font-size-t3-static",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2"
+          ],
+          "note": "주 버튼 곁 한 줄 보조(새 탭에서 열리는 웹 앱 · 계정 없이도 씀, pc-63) · 문구는 content.json"
+        },
+        {
+          "element": "open-demo-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium",
+            "asChild": true,
+            "color": "fg.neutralMuted",
+            "fontWeight": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-font-weight-medium",
+            "--seed-dimension-x2",
+            "--seed-dimension-x0_5"
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home?demo=1",
+            "target": "_blank",
+            "rel": "noopener",
+            "testid": "hero-demo-link",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\""
+          },
+          "note": "행동 id open-demo · 보조 링크(밑줄) · 누르는 영역 44×44 이상 · S 순서 primary-cta → cta-note → open-demo-link"
         }
       ]
     },
@@ -510,8 +580,13 @@
           "tokens": [
             "--seed-radius-r4",
             "--seed-shadow-s3",
-            "--seed-color-bg-layer-default"
-          ]
+            "--seed-color-bg-layer-default",
+            "--seed-color-palette-carrot-800",
+            "--seed-color-palette-static-white",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "실제 안드로이드 알림 모양(pc-69): 머리줄 앱 마크 · notify-app-name · notify-kind · notify-time / 제목 notify-place / 본문 notify-body · 사진 · 방문 횟수 없음"
         },
         {
           "element": "visit-count-roll",
@@ -520,7 +595,8 @@
           "tokens": [
             "--seed-duration-d6",
             "--seed-radius-r4"
-          ]
+          ],
+          "note": "알림 밖 별개 요소(앱 기록함 도장 · 2번째 → 3번째) · 알림 카드 안에 넣지 않는다"
         },
         {
           "element": "title",
@@ -1164,6 +1240,29 @@
           ]
         },
         {
+          "element": "my-records-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold",
+            "as": "h3"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "closing-my-records",
+          "kind": "seed",
+          "component": "List",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "note": "data-testid closing-my-records · List.Root + List.Item + List.Content + List.Title 3줄 · 비조작(onClick · 링크 · 접두 아이콘 · 자물쇠 없음) · 문구 my-records-item-1..3"
+        },
+        {
           "element": "closing-cta",
           "kind": "seed",
           "component": "ActionButton",
@@ -1198,7 +1297,35 @@
             "--seed-color-fg-neutral-subtle",
             "--seed-dimension-x2"
           ],
-          "note": "주 버튼 곁 한 줄 보조(새 탭 · 가입 필요) · 어두운 면이라 밝은 모드 muted 대신 --seed-color-fg-neutral-subtle 을 어두운 면 값으로(대비 4.5 이상 measure)"
+          "note": "주 버튼 곁 한 줄 보조(새 탭에서 열리는 웹 앱 · 계정 없이도 씀, pc-63) · 어두운 면이라 밝은 모드 muted 대신 --seed-color-fg-neutral-subtle 을 어두운 면 값으로(대비 4.5 이상 measure)"
+        },
+        {
+          "element": "open-demo-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium",
+            "asChild": true,
+            "color": "fg.neutralMuted",
+            "fontWeight": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-font-weight-medium",
+            "--seed-dimension-x2",
+            "--seed-dimension-x0_5"
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home?demo=1",
+            "target": "_blank",
+            "rel": "noopener",
+            "testid": "closing-demo-link",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\""
+          },
+          "note": "행동 id open-demo · 보조 링크(밑줄) · 누르는 영역 44×44 이상 · S 순서 primary-cta → cta-note → open-demo-link"
         }
       ],
       "image-missing": [
@@ -1220,6 +1347,29 @@
           ]
         },
         {
+          "element": "my-records-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold",
+            "as": "h3"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ]
+        },
+        {
+          "element": "closing-my-records",
+          "kind": "seed",
+          "component": "List",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "note": "data-testid closing-my-records · List.Root + List.Item + List.Content + List.Title 3줄 · 비조작(onClick · 링크 · 접두 아이콘 · 자물쇠 없음) · 문구 my-records-item-1..3"
+        },
+        {
           "element": "closing-cta",
           "kind": "seed",
           "component": "ActionButton",
@@ -1255,6 +1405,34 @@
             "--seed-dimension-x2"
           ],
           "note": "주 버튼 곁 한 줄 보조(새 탭 · 가입 필요) · 어두운 면이라 밝은 모드 muted 대신 --seed-color-fg-neutral-subtle 을 어두운 면 값으로(대비 4.5 이상 measure)"
+        },
+        {
+          "element": "open-demo-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium",
+            "asChild": true,
+            "color": "fg.neutralMuted",
+            "fontWeight": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-font-weight-medium",
+            "--seed-dimension-x2",
+            "--seed-dimension-x0_5"
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/home?demo=1",
+            "target": "_blank",
+            "rel": "noopener",
+            "testid": "closing-demo-link",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\""
+          },
+          "note": "행동 id open-demo · 보조 링크(밑줄) · 누르는 영역 44×44 이상 · S 순서 primary-cta → cta-note → open-demo-link"
         }
       ]
     },
@@ -1277,6 +1455,33 @@
             "--seed-font-size-t4-static",
             "--seed-color-fg-neutral-muted"
           ]
+        },
+        {
+          "element": "footer-policy-link",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium",
+            "asChild": true,
+            "color": "fg.neutralMuted",
+            "fontWeight": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-font-weight-medium",
+            "--seed-dimension-x0_5"
+          ],
+          "link": {
+            "tag": "a",
+            "href": "https://refeat-xi.vercel.app/policy-document",
+            "target": "_blank",
+            "rel": "noopener",
+            "testid": "footer-policy-link",
+            "suffixIcon": "SuffixIcon(svg=바깥 링크 화살표, aria-hidden)",
+            "srOnly": "VisuallyHidden: common.\"link.new-tab\""
+          },
+          "note": "pc-66 · 앱 개인정보 처리방침 · 밑줄 링크 · 누르는 영역 44×44 이상 · 다이얼로그 없음"
         }
       ]
     }

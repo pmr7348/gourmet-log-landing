@@ -45,6 +45,19 @@
 - G2 · G3 · G5 재승인 후 같은 주소로 재배포 (2026-11-13)
 - 남은 지적: rv-61 Minor (데스크톱 정적 배치에서 알림 문장 「·」 줄 끝) · 폭 320 closing 메모 4px(점검 크기 밖)
 
+## 앱 최신 업데이트 반영 (2026-12-25 · 라운드 20 ~ 21)
+- 완료: 2026-12-25T17:51:10+09:00 G5 최종 승인 (check-phase — 모든 게이트 통과 · artifactsHash sha256:b1ddb2cc8d71…)
+- 계기: 사용자 요청 — 앱 서비스(Gourmet Log)의 최근 업데이트(11-25 ~ 12-24 커밋 · 플레이 스토어 출시 자료 · 배포 웹 앱 `?demo=1`)를 랜딩과 맞대 검토 → 사용자가 제안대로 진행 결정
+- 바뀐 것
+  - 어긋난 사실 고침: 재방문 알림 「준비 중」 → 「안드로이드 앱에서 먼저 · 정식 출시 전 테스트 중 · 웹은 아직」(12-22 지오펜스 알림) · cta 안내 「가입 · 로그인이 필요해요」 → 「계정 없이도 쓸 수 있어요」(로그인은 영수증 읽기 · 계정 보관에만)
+  - 새 요소: 「예시로 둘러보기」 보조 링크(hero · closing · 웹 앱 `?demo=1`) · closing 「내 기록은 내 것」 3줄 · footer 앱 개인정보 처리방침 링크 · 평가 이유(좋음·보통·별로 + 이유)
+  - 알림 예시를 실제 안드로이드 알림 모양으로(사용자 결정): 제목 식당 이름 · 본문 「지난번엔 {메뉴} · 좋음 · {이유}」 · 「3번째」 · 사진 뺌 → 알림 그림 3장(잠금 화면 · 홈 배너 · 3단계 폰 렌더) 다시 만듦
+  - 넣지 않은 것(사용자 결정): 알림 받는 방법(스토어 버튼 · 테스터 모집) — 정식 출시 때 플레이 스토어 버튼 추가
+- 게이트 흐름: precheck 회차 13 PASS(pc-67~71) → 14 PASS → G2 · G3 재승인 → /audit final 라운드 20 FAIL(Major rv-80 — 1280×609 에서 3단계 설명이 창 밖) → CSS 수정 → 라운드 21 PASS(모든 점수 5 · 미해결 0 · qa-01~10 보임)
+- 재승인: G2 1회 · G3 1회 · G5 1회 (설계 수정을 라운드 하나에 모아 한 번씩)
+- 남은 것: pc-72 Minor — 수정은 끝났지만 ux-precheck.md 에 「열림」으로 남음(다음 precheck 때 닫음) · 360×640 에서 방문 횟수 카드가 폰 테두리에 살짝 걸침(점검 크기 밖 · 지적 아님)
+- 출시 때 할 일: 안드로이드 정식 출시 시 「테스트 중」 문구 3곳(hero-alert · solution-steps ③ · 원칙 2) · 플레이 스토어 버튼 · 처리방침 12-31 개정판 링크 확인
+
 ## 에이전트 실행 기록
 | 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
 |---|---|---|---|---|---|
@@ -194,6 +207,19 @@
 | ux-auditor | /audit final (라운드 18 — 좁힌 재검수) | 2026-11-29T20:24:44+09:00 | 2026-11-29T20:30:02+09:00 | - | check-audit-output PASS · check-review PASS (Minor rv-78) |
 | prototype-builder | /build 라운드 19 (rv-78) | 2026-11-29T20:30:03+09:00 | 2026-11-29T20:34:06+09:00 | - | capture PASS 43장 · tsc/build/lint · coverage PASS |
 | ux-auditor | /audit final (라운드 19 — rv-78) | 2026-11-29T20:34:07+09:00 | 2026-11-29T20:36:26+09:00 | - | check-audit-output PASS · check-review PASS (미해결 0) |
+| structure-builder | /structure 라운드 20 (앱 최신 업데이트 반영) | 2026-12-25T13:26:17+09:00 | 2026-12-25T13:27:29+09:00 | 1 | check-contract PASS 9/9 |
+| ux-writer | /write-copy 라운드 20 | 2026-12-25T13:27:53+09:00 | 2026-12-25T13:29:44+09:00 | 2 | lint-copy FAIL 5/6 (G2 승인 뒤 구조 파일 변경 — 재승인 대기) |
+| ux-writer | /write-copy 라운드 20 보강 (step-1-desc 로그인 조건) | 2026-12-25T13:30:00+09:00 | 2026-12-25T13:30:30+09:00 | 1 | lint-copy FAIL 5/6 (같은 이유 — 재승인 대기) |
+| ux-auditor | /audit precheck (라운드 20) | 2026-12-25T13:29:44+09:00 | 2026-12-25T13:33:31+09:00 | 4 | check-audit-output PASS 4/4 · 검수 판정 PASS (미해결 Major 1 pc-67 · Minor 9) |
+| structure-builder | /structure 라운드 20 보강 (pc-68~70) | 2026-12-25T13:47:43+09:00 | 2026-12-25T13:49:53+09:00 | 2 | check-contract PASS 9/9 |
+| ux-writer | /write-copy 라운드 20 보강 2 (pc-69 · pc-71 — /structure 와 동시 배정) | 2026-12-25T13:47:43+09:00 | 2026-12-25T13:49:53+09:00 | 2 | lint-copy FAIL 5/6 (G2 재승인 대기) |
+| rules-builder | /rules 라운드 20 규칙 정리 | 2026-12-25T13:49:53+09:00 | 2026-12-25T13:52:18+09:00 | 2 | check-rules FAIL 14/15 (G2 재승인 대기) · design-rules draft 로 되돌림 |
+| ux-auditor | /audit precheck (라운드 20 재점검) | 2026-12-25T13:52:18+09:00 | 2026-12-25T13:54:39+09:00 | 2 | check-audit-output PASS 4/4 · 검수 판정 PASS (pc-67~71 닫음 · 새 Minor pc-72 · pc-73) |
+| structure-builder | /structure 라운드 20 보강 (pc-72) | 2026-12-25T13:54:48+09:00 | 2026-12-25T13:55:17+09:00 | 0 | check-contract PASS 9/9 |
+| prototype-builder | /build 라운드 20 (앱 최신 업데이트) | 직접 호출 — 세션 기록으로 채움 | 2026-12-25T14:55:40+09:00 | - | capture PASS 43장 · tsc/build/ESLint · lint-tokens(첫 FAIL 뒤 PASS) · lint-code-copy · coverage PASS |
+| ux-auditor | /audit final (라운드 20) | 2026-12-25T14:56:09+09:00 | 2026-12-25T15:18:44+09:00 | 23 | check-audit-output PASS 5/5 · check-review FAIL 9/11 (사용성 3 · Major rv-80 · Minor rv-79 · 81 · 82 · 83) |
+| prototype-builder | /build fix r20 (rv-79 · 80 · 81 · 82 · rv-83 반송) | 2026-12-25T15:18:57+09:00 | 2026-12-25T15:37:55+09:00 | 19 | capture PASS 43장 · tsc/build/eslint · lint-tokens · lint-code-copy · coverage PASS |
+| ux-auditor | /audit final (라운드 21 — r20 fix 재검수) | 2026-12-25T15:38:05+09:00 | 2026-12-25T16:01:28+09:00 | 23 | check-audit-output PASS 5/5 · check-review PASS 11/11 (미해결 0) |
 
 ## 하네스 개선 후보
 - capture-refs 에 스크롤 구간별 연속 캡처 모드가 없다. 스크롤 연출 사이트(premotio 등)는 전체 페이지 한 장으로는 히어로 아래가 비어 찍힌다. 이번에는 일회용 스크립트(휠 스크롤 · 스크롤 요소 자동 탐지(Lenis `main` 등) · 쿠키 동의 글자 클릭)로 찍어 inbox 에 직접 캡처로 넣었다.
@@ -212,3 +238,6 @@
 - 검수 한도(3라운드)를 넘긴 다듬기 라운드는 사용자 결정으로 열었다. 한도를 넘긴 라운드를 판정 파일 · check-phase 에 「추가 라운드」로 따로 표시하는 장치가 있으면 기록이 깔끔하다.
 - **정식 캡처를 dev 서버에서만 찍어 운영 빌드에서만 생기는 결함(CSS 압축이 개별 transform 속성을 지움)을 5라운드 동안 놓쳤다.** capture · 검수에 운영 빌드(`vite build` → `vite preview`) 실제 스크롤 점검을 기본 단계로 넣어야 한다. 이번 프로젝트는 audit-checks.project.md 로 고정했다.
 - 점검 크기에 낮은 노트북 높이(브라우저 안쪽 600~660)가 없었다. config 기본 점검 크기에 넣을 만하다.
+- (라운드 20) 연결된 앱의 사실이 바뀌어도 랜딩이 알 방법이 없어 한 달 가까이 「준비 중」 · 「로그인 필요」가 틀린 채 남았다. PRD 가정 로그에 「외부 사실의 출처 · 마지막 확인일」을 적게 하고, /status 가 오래된 확인일을 알려 주면 좋다.
+- (라운드 20) 설계 수정 중 rules-builder 가 게이트를 다른 폴더에서 돌려 `design/03-rules/design/` 을 만들었다(스스로 지움). 게이트 스크립트가 프로젝트 루트가 아니면 멈추게 하면 막을 수 있다.
+- (라운드 20) 고친 지적(pc-72)이 재점검 없이는 판정 파일에 「열림」으로 남는다. Minor 수정만 확인하는 가벼운 precheck 모드가 있으면 라운드 끝 정리가 깔끔하다.

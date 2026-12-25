@@ -1,0 +1,71 @@
+{
+  "tool": "measure",
+  "tag": "rv-82",
+  "phase": "after",
+  "screen": "hero-alert",
+  "state": "default",
+  "overlay": null,
+  "url": "/hero-alert?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:996a4a6b9ce71f86e789db22151653ed174f68ba570e83810f36658eaad2da7c",
+  "measuredAt": "2026-12-25T06:36:46.154Z",
+  "screenshot": "design/04-build/evidence/rv-82--hero-alert--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": "#hero-alert",
+      "index": 0,
+      "tag": "section#hero-alert.ha-static",
+      "text": "식당 앞 알림은 안드로이드 앱에서 먼저 만나요 켜 두면 가본 식당 근처를",
+      "disabled": false,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1535.3
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(243, 244, 245)",
+      "textFrom": "h2.h2",
+      "backgroundColor": "rgb(22, 23, 27)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 255, 255)",
+        "from": "body"
+      },
+      "surface": "rgb(22, 23, 27)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 6,
+            "y": 767.6
+          },
+          "rgb": "rgb(22, 23, 27)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 394,
+            "y": 767.6
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16.26,
+        "surfaceOnBackdrop": 17.91,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ],
+  "compare": {
+    "against": "design/04-build/evidence/rv-82--hero-alert--default@mobile--before.json",
+    "beforeCodeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+    "changes": []
+  }
+}

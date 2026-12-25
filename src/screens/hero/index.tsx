@@ -6,6 +6,8 @@ import { t } from "../../lib/content";
 import { useMinWidth, useMode, useWide } from "../../lib/env";
 import { useScrub } from "../../lib/touch";
 import { easeInOut, easeOut, lerp, seg } from "../../lib/motion";
+import { DEMO_URL } from "../../lib/nav";
+import { GhostLink } from "../shared/GhostLink";
 import { MainCta } from "../shared/MainCta";
 import { Rv, RvLine } from "../shared/Rv";
 
@@ -48,8 +50,13 @@ function HeroStage({ p }: { p: number }) {
         </div>
         <div className="hero__side">
           <p className="lead">{k("sub")}</p>
-          <MainCta id="hero-signup" label={k("primary-cta")} />
-          <p className="cap">{k("cta-note")}</p>
+          <div className="cta-set">
+            <MainCta id="hero-signup" label={k("primary-cta")} />
+            <p className="cap cta-set__note">{k("cta-note")}</p>
+            <div className="cta-set__link">
+              <GhostLink href={DEMO_URL} label={k("demo-link")} testId="hero-demo-link" />
+            </div>
+          </div>
         </div>
       </div>
       <ScenePhoto className="hero__photo" clip={cardClip(e, big ? "var(--seed-dimension-x10)" : "var(--seed-dimension-x8)")} zoom={lerp(1.12, 1, e)} src="/assets/img/hero-dining-wide.webp" alt={k("photo-alt")} position={[40, 66]} scrim eager missingLabel={missing()}>
@@ -90,12 +97,17 @@ function HeroStatic({ wide }: { wide: boolean }) {
           <Rv kind="line" as="p" className="lead">
             {k("sub")}
           </Rv>
-          <Rv kind="line" className="hero__s-cta">
-            <MainCta id="hero-signup" label={k("primary-cta")} />
-          </Rv>
-          <Rv kind="line" as="p" className="cap">
-            {k("cta-note")}
-          </Rv>
+          <div className="cta-set hero__s-set">
+            <Rv kind="line" className="hero__s-cta">
+              <MainCta id="hero-signup" label={k("primary-cta")} />
+            </Rv>
+            <Rv kind="line" as="p" className="cap cta-set__note">
+              {k("cta-note")}
+            </Rv>
+            <Rv kind="line" className="cta-set__link">
+              <GhostLink href={DEMO_URL} label={k("demo-link")} testId="hero-demo-link" />
+            </Rv>
+          </div>
         </div>
         <p className="hero__s-caption stmt-s">
           {CAPTION().map((line) => (

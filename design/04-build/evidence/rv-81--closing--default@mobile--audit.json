@@ -1,0 +1,156 @@
+{
+  "tool": "measure",
+  "tag": "rv-81",
+  "phase": "audit",
+  "screen": "closing",
+  "state": "default",
+  "overlay": null,
+  "url": "/closing?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+  "measuredAt": "2026-12-25T06:16:10.654Z",
+  "screenshot": "design/04-build/evidence/rv-81--closing--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=closing-my-records]",
+      "index": 0,
+      "tag": "div.cl__records",
+      "text": "내 기록은 내 것 계정 없이도 쓸 수 있고, 그때 기록은 쓰는 휴대폰이나",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 798.3,
+        "width": 350,
+        "height": 204
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(243, 244, 245)",
+      "textFrom": "h3.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": "rgb(32, 39, 66)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 900.3
+          },
+          "rgb": "rgb(32, 39, 66)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 900.3
+          },
+          "rgb": "rgb(32, 39, 66)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.33,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".cta-set",
+      "index": 0,
+      "tag": "div.cta-set.cta-set--center",
+      "text": "먹었지 써보기 새 탭에서 열림 먹었지 웹 앱이 새 탭에서 열려요. 계정 ",
+      "disabled": false,
+      "rect": {
+        "x": 47.8,
+        "y": 1026.3,
+        "width": 294.3,
+        "height": 127.5
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "a.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": "rgb(32, 39, 66)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 53.8,
+            "y": 1090.1
+          },
+          "rgb": "rgb(32, 39, 66)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 43.8,
+            "y": 1090.1
+          },
+          "rgb": "rgb(32, 39, 66)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".cl__lines",
+      "index": 0,
+      "tag": "h2.stmt.cl__lines",
+      "text": "남에게 보여줄 필요 없어요 솔직하게 적어도 돼요 공개 리뷰는 없고, 공유",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 597.3,
+        "width": 350,
+        "height": 169
+      },
+      "fontSize": "26px",
+      "fontWeight": "700",
+      "color": "rgb(243, 244, 245)",
+      "textFrom": "span.reveal-line",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": "rgb(32, 39, 66)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 26,
+            "y": 681.8
+          },
+          "rgb": "rgb(32, 39, 66)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 16,
+            "y": 681.8
+          },
+          "rgb": "rgb(32, 39, 66)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.33,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

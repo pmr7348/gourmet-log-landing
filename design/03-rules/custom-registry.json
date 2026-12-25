@@ -230,13 +230,18 @@
         "states": [
           "default",
           "image-missing",
-          "callout(S·M solution-steps 확대 카드)"
+          "callout(S·M solution-steps 확대 카드)",
+          "android-notify(hero-alert 폰 밖 알림 카드: 머리줄 앱 마크 · 앱 이름 · 보조 글 · 시각 + 제목 + 본문 · 사진 없음 · 밝은 면)"
         ]
       },
       "tokens": [
         "--seed-radius-r4",
         "--seed-shadow-s3",
-        "--seed-color-bg-layer-default"
+        "--seed-color-bg-layer-default",
+        "--seed-color-palette-carrot-800",
+        "--seed-color-palette-static-white",
+        "--seed-color-fg-neutral",
+        "--seed-color-fg-neutral-muted"
       ],
       "usedIn": [
         "background.default",

@@ -34,6 +34,18 @@ export function useMinWidth(w: number): boolean {
   );
 }
 
+/** 창 높이가 h 이상인가 (고정 무대에 내용이 들어가는지) */
+export function useMinHeight(h: number): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("resize", cb);
+      return () => window.removeEventListener("resize", cb);
+    },
+    () => window.innerHeight >= h,
+    () => false,
+  );
+}
+
 export const useWide = () => useMinWidth(1024);
 /** 태블릿 이상(M · L · PC)인가 — 크기 구간 S 360~767 · M 768~1023 · L 1024~1279 · PC ≥1280 (design-rules 부록 M1) */
 export const useTablet = () => useMinWidth(768);

@@ -1,0 +1,66 @@
+{
+  "tool": "measure",
+  "tag": "r20-footer-policy-link-mobile",
+  "phase": "after",
+  "screen": "footer",
+  "state": "default",
+  "overlay": null,
+  "url": "/footer?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+  "measuredAt": "2026-12-25T05:53:37.169Z",
+  "screenshot": "design/04-build/evidence/r20-footer-policy-link-mobile--footer--default@mobile--after.png",
+  "elements": [
+    {
+      "selector": "[data-testid=footer-policy-link]",
+      "index": 0,
+      "tag": "a.seed-action-button.seed-action-button--variant_ghost",
+      "text": "앱 개인정보 처리방침 새 탭에서 열림",
+      "disabled": false,
+      "rect": {
+        "x": 4,
+        "y": 159,
+        "width": 173.7,
+        "height": 40
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(220, 222, 227)",
+      "textFrom": "a.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(30, 51, 82)",
+        "from": "footer#footer.footer"
+      },
+      "surface": "rgb(30, 51, 82)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 10,
+            "y": 179
+          },
+          "rgb": "rgb(30, 51, 82)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 181.7,
+            "y": 179
+          },
+          "rgb": "rgb(30, 51, 82)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 9.45,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

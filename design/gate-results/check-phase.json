@@ -1,21 +1,13 @@
 {
   "script": "check-phase",
   "gate": "status",
-  "verdict": "FAIL",
-  "exitCode": 1,
-  "passed": 3,
+  "verdict": "PASS",
+  "exitCode": 0,
+  "passed": 6,
   "total": 6,
-  "failed": [
-    {
-      "label": "G3 👤 G3 승인 기록",
-      "errors": [
-        "승인 뒤 G3 산출물이 바뀜 — 다시 /approve G3",
-        "바뀐 파일: design/03-rules/content.json — 기존 값 변경 5개 (screens/solution-steps/default/mock-caption, screens/solution-principles/default/principle-2-card-before, screens/value-compare/default/repeat-tile-2-name, screens/value-compare/default/repeat-tile-2-menu, notes/global.unconfirmed) · 키 추가 3개 (notes/solution-steps.default.mock-caption, notes/solution-principles.default.principle-2-card-before, notes/value-compare.default.repeat-tile-2-name)"
-      ]
-    }
-  ],
+  "failed": [],
   "waiting": [],
   "held": [],
   "unverified": 0,
-  "at": "2026-11-29T20:19:04+09:00"
+  "at": "2026-12-25T17:51:34+09:00"
 }

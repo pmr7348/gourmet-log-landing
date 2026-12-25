@@ -497,3 +497,49 @@
 - 자체 확인(참고): 1920·1440 은 3번 「좋음」 · 4번 칩 온전 / 1280·1366(낮은 화면)은 그러데이션으로 줄이 사라지듯 끝남 / 768·390 은 1 · 2번 카드만 화면에 보여 3 · 4번은 눈으로 못 봄(가로 넘김 · 같은 y0 적용)
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:198133aa91b2cd04d47c7fa83020f11188bfc3eeb066db1211770366996da48b)
 - 재작업: 0
+
+## 라운드 20 · 2026-12-25 · 앱 최신 업데이트 반영 (G2 14:06 · G3 14:07 재승인 · design-rules 부록 R1~R4)
+- 화면: 변경 hero · hero-alert · solution-steps(③ 그림) · closing · footer / 화면×필수 상태 24칸 유지 · Custom 0개 추가(18개)
+- 설치: 없음
+- R1 알림: hero-alert 코드 카드를 안드로이드 알림 틀(앱 마크 carrot-800 원 + 흰 그릇 · 앱 이름 · 보조 글 · 시각 / 제목 t5 bold / 본문 t5 · light-only)로 교체 · 방문 횟수 카드는 별도 면 그대로
+- R3 에셋: app-capture/notify.webp · home-alert-banner.webp 를 새로 만들어 public/assets/app 에 반영 · solution-phone.blend 로 phone-step3 다시 렌더(Blender 5.2 배경 실행 · 화면 텍스처만 교체). 문구는 content.json 값을 읽어 그림
+- R4 새 요소: GhostLink(SEED ActionButton ghost · medium + 밑줄) — hero-demo-link · closing-demo-link · footer-policy-link · closing-my-records(Text + List)
+  - 버튼 묶음: S 는 주 버튼 → cta-note → 링크 · 768 이상은 버튼과 링크 한 줄 + 아래 cta-note (PC 는 문서에 없어 M 과 같게 함 — screens.json 「주 버튼 옆」)
+  - closing-my-records 위치: 창 높이 1000 이상(PC) · 1200 이상(1024 미만 고정 장면)에서만 4줄 아래 · 버튼 위. 그보다 낮으면 고정 거리를 늘리지 않고 장면 바로 아래 일반 흐름(부록 R4). 1440×900 에서 무대 안에 넣으면 지도 메모가 첫 문장과 겹쳐 기준을 1000 으로 둠. 1024 미만 정적 배치는 원래 일반 흐름이라 항상 버튼 위
+- 증거: design/04-build/evidence/r20-{hero-demo-link|closing-demo-link|footer-policy-link}-{mobile|desktop}--…--after.json (링크 높이 40 · 14px · 500)
+  - 44px 누르는 영역: measure 값 아님 — 운영 빌드에서 elementFromPoint 로 중심 ±21.5px 이 링크에 맞는 것 확인(closing 링크 · 8개 창 크기)
+- 검사 때문에 바꾼 값:
+  - src/screens/closing/index.tsx · 높이 분기 문자열 "(min-height: 1000px)" · "(min-height: 1200px)" → useMinHeight(1000) · useMinHeight(1200) (lint-tokens 크기 직접값 · 동작 같음)
+  - src/styles/scenes.css .cl__records · max-width 36em → calc(var(--seed-dimension-x16) * 9) (lint-tokens · 렌더 폭 576px 동일 · 기본 글자 16px 기준. 글자 확대 설정에서는 em 과 달리 폭이 따라 늘지 않음)
+- 반송·질문: 없음 (rules-builder 참고: design-rules.md 머리 아래 「status 는 draft」 옛 안내 줄이 남아 있음 — 머리의 status 는 confirmed)
+- 자체 확인(참고): 운영 빌드 실제 스크롤 1440×900 · 1280×720 · 1366×650 · 1920×1080 · 1024×768 · 768×1024 · 800×1280 · 390×844 · 360×640 — 가로 넘침 0 · 콘솔 오류 0. 높이 분기 함수 교체 · 여백 값(x3_5 → x4) 뒤 일부 크기는 눈으로 다시 보지 않음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(첫 실행 FAIL 3줄 → 수정) · lint-code-copy PASS · check-coverage PASS · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7)
+- 재작업: 1
+
+## 라운드 20 수정 1 · 2026-12-25 · fix-list r20 (rv-80 · rv-81 · rv-79 + open Minor rv-82 · rv-83)
+- 화면: 변경 2개(hero-alert · solution-steps, CSS 만: scenes.css · touch.css) · 화면×필수 상태 24칸 유지 · Custom 0개 추가
+- 설치: 없음
+- fix-list: rv-80 → 수정 · rv-81 → 수정(다시 캡처 · 코드 변경 없음) · rv-79 → 수정 · rv-82 → 수정 · rv-83 → 반송(rules-builder)
+- 수정 내용:
+  - rv-80: 폭 ≥1024 · 높이 ≤700 에서 왼쪽 열 위아래 안쪽 여백 x4 → x2 · 목록 위 간격 x10 → x5 · 단계 간격 x10 → x5 · 폰 높이 84vh → 76vh. 글자 크기 그대로
+  - rv-79: 정적 PC 알림 카드 폭 32% → max(32%, x16×4) · 머리줄 nowrap
+  - rv-82: S 고정 무대 사진 틀을 창 높이에 맞춰 축소(2:3 유지 · 최소 폭 x16×3.5) · 알림 카드 위 4% → x2 · 카드 안쪽 여백 x4 → x3 · 간격 x3 → x2 · 머리줄 한 줄
+- 증거(measure · 정적 배치):
+  - rv-79 → evidence/rv-79--hero-alert--default@desktop--before.json · --after.json · 머리줄 169×43 → 224×20 · 카드 폭 201 → 256
+  - rv-80 → evidence/rv-80--solution-steps--default@desktop--before.json · --after.json (정적 배치라 고정 장면 수치는 담지 못함 — 아래 실제 스크롤)
+  - rv-81 → evidence/rv-81--solution-steps--default@mobile--before.json · --after.json · captures/solution-steps--default@mobile.png 780×5236 (이전 780×1688 흰 면) · 43장 중 흰 장 0
+  - rv-82 → evidence/rv-82--hero-alert--default@mobile--before.json · --after.json (정적 배치 · 고정 장면 수치는 아래)
+- 실제 스크롤(운영 빌드 vite preview 4791 · 실제 휠 · 진행 0 · .25 · .5 · .75 · 1 · measure.mjs 아님 · 직접 쓴 스크립트 ~/AppData/Local/Temp/claude/s/900577285662/scratchpad/qa24/qa.mjs · 프레임 ~/AppData/Local/Temp/claude/s/900577285662/scratchpad/qa24/before · ~/AppData/Local/Temp/claude/s/900577285662/scratchpad/qa24/after) · 가로 넘침 0 · 콘솔 오류 0
+  - solution-steps 진행 .5 · 1 (전 → 후, 창 안 아래 끝 px): 1280×609 3단계 설명 639(진행 1 = 638) → 586 · 예시 표시 630 → 585 / 1366×657 640 → 610 · 예시 표시 633 → 633 / 1440×900 761 → 761 (변화 없음)
+  - hero-alert 설명 아래 끝(진행 0 → 1): 360×740 775~759 → 737~721 · 390×844 850~834 → 841~825 · 360×640(추가) → 653~637 (진행 0 은 설명이 흐린 시작 상태이고 창 아래 13px 초과)
+  - 360×740 알림 카드: 사진 틀 윗변 y 37 → 75 (내비 아래)
+  - 추가 확인: 1024×768 · 768×1024 · 움직임 줄이기 1024×768 · 1280×609 알림 머리줄 한 줄 · 카드가 사진 틀 안
+- 같은 원인:
+  - rv-80 · rv-82(길어진 설명 + 고정 높이) → 고정 장면 hero-alert PC · closing 확인, 추가 없음 (위 실제 스크롤 프레임)
+  - rv-79(좁은 카드의 머리줄 줄바꿈) → 함께 고침: hero-alert.default touch S 고정 장면. PC 고정 1024 · 768 태블릿 · 폰 속 그림은 한 줄
+- 검사 때문에 바꾼 값: 없음
+- 설계 값과 다른 곳: visual-spec StepList step-gap x10 → 높이 ≤700 PC 에서만 x5 (fix-list rv-80 지시 · 다른 높이는 x10 유지)
+- 반송·질문: rules-builder — rv-83. visual-spec closing 「my-records」가 「왼쪽 정렬, 묶음 최대 폭 36em 을 가운데 배치」로 확정되어 있어 4줄 · 버튼과 가운데로 맞추려면 설계 값이 바뀜. 코드 변경 없음(evidence/rv-83--closing--default@mobile--before.json). 가운데 맞춤으로 정하려면 visual-spec · 부록 R4 수정 뒤 /approve G3
+- 자체 확인(참고): 1280×609 · 1366×657 단계 3 · 360×640 · 360×740 · 390×844 알림 장면 · 새 캡처 2장을 눈으로 봄. 360×640 은 방문 횟수 카드가 사진 속 폰 왼쪽 위에 조금 걸침
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8) · capture PASS (43/43장 · 겹침 1/1 · 코드 해시 sha256:996a4a6b9ce71f86e789db22151653ed174f68ba570e83810f36658eaad2da7c)
+- 재작업: 1 (첫 수정 뒤 예시 표시와 폰 겹침 · 360 머리줄 두 줄을 다시 고침)

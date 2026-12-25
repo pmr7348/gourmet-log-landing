@@ -1,0 +1,66 @@
+{
+  "tool": "measure",
+  "tag": "r20-closing-demo-link-desktop",
+  "phase": "after",
+  "screen": "closing",
+  "state": "default",
+  "overlay": null,
+  "url": "/closing?state=default",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "colorMode": "light",
+  "codeHash": "sha256:cb1228c6441e91188aab7e740d897c06ec8e481048194133d487cbea1a9a79e7",
+  "measuredAt": "2026-12-25T05:53:59.174Z",
+  "screenshot": "design/04-build/evidence/r20-closing-demo-link-desktop--closing--default@desktop--after.png",
+  "elements": [
+    {
+      "selector": "[data-testid=closing-demo-link]",
+      "index": 0,
+      "tag": "a.seed-action-button.seed-action-button--variant_ghost",
+      "text": "예시로 둘러보기 새 탭에서 열림",
+      "disabled": false,
+      "rect": {
+        "x": 733.7,
+        "y": 785,
+        "width": 146.1,
+        "height": 40
+      },
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "color": "rgb(220, 222, 227)",
+      "textFrom": "a.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(32, 39, 66)",
+        "from": "section#closing.scene-static.cl"
+      },
+      "surface": "rgb(32, 39, 66)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 739.7,
+            "y": 805
+          },
+          "rgb": "rgb(4, 7, 13)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 729.7,
+            "y": 805
+          },
+          "rgb": "rgb(4, 7, 13)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 10.91,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}
